@@ -442,3 +442,16 @@ svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-
 .fire .fi{color:var(--dan-fg);}
 .chips button svg.ic,.chip svg.ic,.gmeta b svg.ic,.pbtitle svg.ic,.cprice svg.ic{margin-right:2px;}
 .th h3 > svg.ic:first-child{color:var(--muted);margin-right:3px;}
+
+/* ---- Rain / wind charts (storm weather UI) ----
+   Shared by /weather (full width) and the Home rain/wind tile (.compact).
+   Y axis on the left, plot, four x labels. Page-local layout lives in each page. */
+.wxchart{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px;color:var(--muted);}
+.wxchart.compact{grid-template-columns:38px minmax(0,1fr);}
+.wxchart-y{grid-column:1;grid-row:1;position:relative;font-size:11px;font-weight:650;}
+.wxchart-y span{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:right;padding-right:2px;white-space:nowrap;opacity:.8;line-height:1;}
+.wxchart-plot{grid-column:2;grid-row:1;width:100%;height:64px;display:block;}
+.wxchart.compact .wxchart-plot{height:44px;}
+.wxchart-x{grid-column:2;grid-row:2;display:flex;justify-content:space-between;margin-top:4px;font-size:11px;font-weight:600;}
+.wxchart-x span{opacity:.75;line-height:1;white-space:nowrap;}
+.wxchart-cap{grid-column:1 / -1;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4;}

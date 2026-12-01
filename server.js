@@ -3,7 +3,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const { demoPurpleair, demoHistory, demoForecast } = require("./scripts/weather-demo-payloads.js");
+const { demoPurpleair, demoHistory, demoForecast, demoTempest, demoScenario } = require("./scripts/weather-demo-payloads.js");
 
 // Halloween treat map and holiday lights map APIs, with an in-memory store so
 // /treats and /lights work locally. Local-only codes: TREAT_CODE (default
@@ -58,8 +58,17 @@ http
     if (p === "/api/business") return bizApi(req, res);
     if (p === "/api/power") return powerApi(req, res);
     if (!liveFeeds) {
+      // Storm-layout preview: /weather?wx=rain|wind|uv (default dry), or WEATHER_DEMO=rain.
+      // API calls carry no query, so the scenario comes from the page's own ?wx=
+      // (via Referer) unless the API URL itself has one.
+      const scen = demoScenario(
+        new URL(req.url || "/", "http://x").searchParams.get("wx") ||
+        (function () { try { return new URL(req.headers.referer || "").searchParams.get("wx"); } catch (e) { return null; } })() ||
+        process.env.WEATHER_DEMO
+      );
+      if (p === "/api/tempest") return sendJson(res, demoTempest(scen));
       if (p === "/api/purpleair") return sendJson(res, demoPurpleair());
-      if (p === "/api/tempest-forecast") return sendJson(res, demoForecast());
+      if (p === "/api/tempest-forecast") return sendJson(res, demoForecast(scen));
       if (p === "/purpleair-history.json") return sendJson(res, demoHistory());
     }
     if (p === "/" || p === "") p = "/index.html";
@@ -80,6 +89,6 @@ http
   })
   .listen(port, () => {
     console.log("Tesoro Highlands running on http://localhost:" + port);
-    if (!liveFeeds) console.log("Local dummy weather feeds on (WEATHER_LIVE=1 to disable)");
+    if (!liveFeeds) console.log("Local dummy weather feeds on (WEATHER_LIVE=1 to disable). Storm preview: /weather?wx=rain | wind | uv, or WEATHER_DEMO=rain");
     console.log("Treat map (/treats) and lights map (/lights) codes, local only: neighbor \"" + mapEnv.TREAT_CODE + "\", admin \"" + mapEnv.TREAT_ADMIN_CODE + "\"");
   });

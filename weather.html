@@ -97,6 +97,45 @@
   .demo-banner{display:none;margin:0 0 16px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);background:var(--neu-bg);border:1px dashed var(--muted);}
   .demo-banner.on{display:block;}
 
+  /* ---- Storm mode: rain / wind lead card (.wx-storm, .wx-lead — not .storm, that is the seasonal prep card) ---- */
+  .nowgrid.wx-storm{grid-template-columns:1fr;}
+  .nowgrid.wx-storm #wxNow{display:none;} /* folded into the lead card's upper-right */
+  .nowcard.wx-lead{background:var(--ok-bg);border-color:var(--ok-line);}
+  .nowcard.wx-lead.wind-only{background:var(--cau-bg);border-color:var(--cau-line);}
+  .nowcard.wx-lead > .ey,.nowcard.wx-lead .lead-main > .ey{color:var(--ok-fg);}
+  .nowcard.wx-lead.wind-only > .ey,.nowcard.wx-lead.wind-only .lead-main > .ey{color:var(--cau-fg);}
+  .lead-top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:4px;}
+  .lead-main{min-width:0;flex:1;}
+  .lead-wx{flex:none;text-align:right;max-width:42%;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);}
+  .lead-wx .ey{margin:0 0 6px;text-align:right;}
+  .lead-wx .wxhero{justify-content:flex-end;}
+  .lead-wx .wxhero .temp{font-size:28px;}
+  .lead-wx .wxhero .ico{font-size:24px;}
+  .lead-wx .feel,.lead-wx .cond{font-size:12.5px;}
+  .lead-wx .chips{justify-content:flex-end;margin-top:8px;}
+  .lead-wx .chip{padding:3px 8px;}
+  @media(max-width:560px){
+    .lead-top{flex-direction:column;}
+    .lead-wx{max-width:none;width:100%;text-align:left;}
+    .lead-wx .ey{text-align:left;}
+    .lead-wx .wxhero,.lead-wx .chips{justify-content:flex-start;}
+  }
+  .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;align-items:start;margin-top:2px;}
+  .metrics.one{grid-template-columns:1fr;}
+  .metrics.one .lab{display:none;} /* the card's eyebrow already says Wind */
+  @media(max-width:520px){.metrics{grid-template-columns:1fr 1fr;}}
+  .metric .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:0 0 4px;}
+  .metric .big{font-size:40px;font-weight:720;letter-spacing:-0.03em;line-height:1;}
+  .metric .unit{font-size:14px;font-weight:650;margin-left:5px;}
+  .metric.rain .big{color:var(--ok-fg);}
+  .metric.wind.elev .big{color:var(--cau-fg);}
+  .metric-sub{font-size:13px;font-weight:650;color:var(--ink);margin-top:6px;line-height:1.35;}
+  .metric-note{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.35;}
+  .dir-arrow{display:inline-block;margin-right:4px;transform:rotate(var(--dir,0deg));}
+  .lead-block{margin-top:14px;}
+  .lead-block .blab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:0 0 6px;}
+  #aqiNow{min-width:0;}
+
 /* ---- Storm season card (2026-09-30) ----
    Neutral surfaces on purpose: green, amber and red stay reserved for live status. */
 .storm{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
@@ -130,7 +169,8 @@
 
   <section id="now">
     <div class="sechead"><h2>Right now</h2><div class="line"></div></div>
-    <div class="nowgrid">
+    <div class="nowgrid" id="nowGrid">
+      <div class="nowcard wx-lead" id="stormCard" hidden></div>
       <div class="nowcard" id="wxNow"><p class="ey">Weather here</p><div class="band-unavail">Loading…</div></div>
       <div class="nowcard" id="aqiNow"><p class="ey">Air quality</p><div class="band-unavail">Loading…</div></div>
     </div>
@@ -355,6 +395,155 @@ function renderWx(fc){
     (cur.obsTime?'<div class="aqi-note">'+esc(timeAgo(cur.obsTime*1000))+' · from the backyard station</div>':"");
 }
 
+// ---- Storm mode (rain and/or elevated wind) -------------------------------------
+// Thresholds: wind lead mode at 25 mph sustained or 35 mph gusts (the same numbers the
+// Home "Fire weather" tile treats as Elevated). Rain: the station's rainingNow, any rain
+// today, or >= 0.01 in in the last hour.
+const WIND_MPH = 25, GUST_MPH = 35;
+function finite(v){ return v!=null && Number.isFinite(Number(v)); }
+function stationNow(tx, fc){
+  const s = tx && tx.ok && tx.station ? tx.station : null;
+  const cur = fc && fc.ok && fc.current && !fc.currentStale ? fc.current : null;
+  const pick = (a,b) => finite(a) ? Number(a) : (finite(b) ? Number(b) : null);
+  return {
+    station: s,
+    rainingNow: !!(s && s.rainingNow),
+    rainTodayIn: pick(s && s.rainTodayIn, cur && cur.precipTodayIn),
+    rainLastHourIn: pick(s && s.rainLastHourIn, null),
+    windMph: pick(s && s.windMph, cur && cur.windMph),
+    gustMph: pick(s && s.gustMph, cur && cur.gustMph),
+    wdir: pick(s && s.wdir, cur && cur.wdir)
+  };
+}
+function isRaining(n){ return !!(n && (n.rainingNow || (n.rainTodayIn!=null && n.rainTodayIn>0) || (n.rainLastHourIn!=null && n.rainLastHourIn>=0.01))); }
+function isWindy(n){ return !!(n && ((n.windMph!=null && n.windMph>=WIND_MPH) || (n.gustMph!=null && n.gustMph>=GUST_MPH))); }
+
+function chartTick(t){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",hour:"numeric",hour12:true}).formatToParts(t*1000);
+  const g = k => (p.find(x=>x.type===k)||{}).value||"";
+  const h = g("hour"), ap = g("dayPeriod").charAt(0).toLowerCase();
+  return h==="12" && ap==="a" ? g("weekday")+" 12a" : h+ap;
+}
+function guideLevels(max, kind){
+  const c = kind==="wind" ? [5,10,15,20,25,30,35,40,50] : [0.02,0.05,0.1,0.25,0.5,1,2];
+  let picked = c.filter(g => g>=max*0.22 && g<=max*0.9);
+  if(!picked.length){ const soft=c.filter(g=>g<=max).pop(); picked=[soft!=null?soft:c[0]]; }
+  if(picked.length>1){ const lo=picked[0], hi=picked[picked.length-1]; picked = hi/lo<1.8 ? [hi] : [lo,hi]; }
+  return picked;
+}
+function fmtGuide(n, kind){
+  if(kind==="wind") return n+" mph";
+  if(n===0.25) return "¼ in";
+  if(n===0.5) return "½ in";
+  return (n>=1 ? String(n) : n.toFixed(2).replace(/0$/,"")) + " in";
+}
+// vals/times are parallel; firstFuture marks where "ahead of now" starts (bars there are lighter).
+function seriesChart(vals, times, o){
+  const kind=o.kind, color=o.color, line=o.mode==="line", w=300, plotH=64, padX=1, padY=4;
+  const gap = vals.length>48 ? 0.35 : 1;
+  const ceil = Math.max.apply(null, vals.concat([kind==="wind" ? 10 : 0.02]))*1.12;
+  const bw = (w-padX*2-gap*(vals.length-1))/vals.length;
+  const yFor = v => padY+(1-v/ceil)*(plotH-padY*2);
+  const xAt = i => padX+i*(bw+gap);
+  const guides = guideLevels(ceil, kind);
+  let svg = guides.map(g => '<line x1="'+padX+'" y1="'+yFor(g).toFixed(1)+'" x2="'+(w-padX)+'" y2="'+yFor(g).toFixed(1)+'" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.35"/>').join("");
+  if(line){
+    svg += '<polyline fill="none" stroke="'+color+'" stroke-width="1.75" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+vals.map((v,i)=>(xAt(i)+bw/2).toFixed(1)+","+yFor(v).toFixed(1)).join(" ")+'"/>';
+  }else{
+    svg += vals.map((v,i)=>{
+      const bh = Math.max(v>0?1.2:0, v/ceil*(plotH-padY*2));
+      const ahead = o.firstFuture!=null && i>=o.firstFuture;
+      return '<rect x="'+xAt(i).toFixed(1)+'" y="'+(plotH-padY-bh).toFixed(1)+'" width="'+Math.max(bw,0.55).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="0.5" fill="'+color+'" opacity="'+(v>0?(ahead?0.45:0.92):0.1)+'"/>';
+    }).join("");
+  }
+  if(o.firstFuture>0 && o.firstFuture<vals.length){
+    const nx = (xAt(o.firstFuture)-gap/2).toFixed(1);
+    svg += '<line x1="'+nx+'" y1="0" x2="'+nx+'" y2="'+plotH+'" stroke="currentColor" stroke-width="1" opacity="0.55" vector-effect="non-scaling-stroke"/>';
+  }
+  const y = guides.map(g => '<span style="top:'+(yFor(g)/plotH*100).toFixed(2)+'%">'+esc(fmtGuide(g,kind))+'</span>').join("");
+  const L = vals.length-1, ix = [0, Math.floor(L/3), Math.floor(2*L/3), L];
+  const x = ix.map(i => '<span>'+esc(chartTick(times[i]))+'</span>').join("");
+  return '<div class="wxchart"><div class="wxchart-y" style="height:'+plotH+'px">'+y+'</div>'+
+    '<svg class="wxchart-plot" viewBox="0 0 '+w+' '+plotH+'" preserveAspectRatio="none" aria-hidden="true">'+svg+'</svg>'+
+    '<div class="wxchart-x">'+x+'</div><div class="wxchart-cap">'+esc(o.cap)+'</div></div>';
+}
+// Hourly forecast rows around now (past ~24 h if the forecast carries them, plus next ~24 h).
+// This is Better Forecast model output, NOT measured 15-minute station history — captions say so.
+function stormRows(fc){
+  if(!(fc && fc.ok && Array.isArray(fc.hourly))) return [];
+  const now=Math.floor(Date.now()/1000);
+  return fc.hourly.filter(h=>finite(h.time) && h.time>=now-24*3600-1800 && h.time<=now+24*3600);
+}
+
+function leadWeatherHtml(fc, s){
+  const cur = fc && fc.ok && fc.current && !fc.currentStale ? fc.current : null;
+  const temp = cur && finite(cur.tempF) ? cur.tempF : (s && finite(s.tempF) ? s.tempF : null);
+  if(temp==null) return "";
+  const feels = cur && finite(cur.feelsLikeF) ? cur.feelsLikeF : null;
+  const rh = cur && finite(cur.rh) ? cur.rh : (s && finite(s.rh) ? s.rh : null);
+  const hl = todayHighLow(fc && fc.daily);
+  const uvv = cur && finite(cur.uv) ? Number(cur.uv) : null;
+  const uv = uvClass(uvv);
+  const chips = [];
+  if(rh!=null) chips.push('<span class="chip">Humidity '+Math.round(rh)+'%</span>');
+  if(uvv!=null && Math.round(uvv)>=3) chips.push('<span class="chip uv '+uv.cls+'">UV '+Math.round(uvv)+' · '+uv.label+'</span>');
+  return '<div class="lead-wx"><p class="ey">Weather here</p><div class="wxhero"><span class="ico" aria-hidden="true">'+esc(wxIcon(cur&&cur.icon))+'</span><div>'+
+    '<div class="temp">'+Math.round(temp)+'°</div>'+
+    (cur&&cur.conditions?'<div class="cond">'+esc(cur.conditions)+'</div>':'')+
+    (feels!=null||hl?'<div class="feel">'+(feels!=null?'Feels like '+Math.round(feels)+'°':'')+(feels!=null&&hl?' · ':'')+(hl?hl.lo+'° / '+hl.hi+'°':'')+'</div>':'')+
+    '</div></div>'+(chips.length?'<div class="chips">'+chips.join("")+'</div>':'')+'</div>';
+}
+
+function renderStorm(tx, fc){
+  const grid=$("#nowGrid"), card=$("#stormCard");
+  const n=stationNow(tx, fc), rain=isRaining(n), wind=isWindy(n);
+  const on = rain || wind;
+  grid.classList.toggle("wx-storm", on);
+  card.hidden = !on;
+  if(!on){ card.innerHTML=""; return false; }
+  card.classList.toggle("wind-only", !rain);
+
+  const ws = n.windMph!=null ? Math.round(n.windMph) : null;
+  const windMetric =
+    '<div class="metric wind'+(wind?' elev':'')+'"><div class="lab">Wind</div>'+
+    '<div><span class="big">'+(ws!=null?ws:"—")+'</span><span class="unit">mph</span></div>'+
+    (n.gustMph!=null?'<div class="metric-sub">Gusts '+Math.round(n.gustMph)+' mph</div>':'')+
+    (n.wdir!=null?'<div class="metric-note"><span class="dir-arrow" style="--dir:'+Math.round(n.wdir)+'deg" aria-hidden="true">↑</span>From '+compass(n.wdir)+' ('+Math.round(n.wdir)+'°)</div>':'')+
+    '</div>';
+  const inch = v => v==null ? "—" : v.toFixed(2);
+  const metrics = rain
+    ? '<div class="metrics">'+
+        '<div class="metric rain"><div class="lab">Today</div><div><span class="big">'+inch(n.rainTodayIn)+'</span><span class="unit">in</span></div><div class="metric-note">since midnight</div></div>'+
+        '<div class="metric rain"><div class="lab">Last hour</div><div><span class="big">'+inch(n.rainLastHourIn)+'</span><span class="unit">in</span></div><div class="metric-note">'+(n.rainingNow?'raining now':'not raining now')+'</div></div>'+
+        windMetric+'</div>'
+    : '<div class="metrics one">'+windMetric+'</div>';
+
+  const rows=stormRows(fc), now=Math.floor(Date.now()/1000);
+  let blocks="";
+  if(rows.length>=2){
+    const times=rows.map(r=>r.time);
+    let ff=rows.findIndex(r=>r.time>now); if(ff<0) ff=null;
+    const hasPast=rows.some(r=>r.time<=now-3600);
+    const span=hasPast?"past and next 24 hours":"next 24 hours";
+    if(rain){
+      blocks+='<div class="lead-block"><div class="blab">Rain · inches per hour (forecast model)</div>'+
+        seriesChart(rows.map(r=>finite(r.precipIn)?Number(r.precipIn):0), times, {kind:"rain", color:"var(--ok-fg)", mode:"bars", firstFuture:ff,
+          cap:"Hourly forecast model (Better Forecast), "+span+", Pacific"+(ff!=null?" — lighter bars are ahead":"")+". Not measured 15-minute readings yet."})+'</div>';
+    }
+    blocks+='<div class="lead-block"><div class="blab">Wind · mph (forecast model)</div>'+
+      seriesChart(rows.map(r=>finite(r.windMph)?Number(r.windMph):0), times, {kind:"wind", color:wind?"var(--cau-fg)":"var(--ink-2)", mode:"line", firstFuture:ff,
+        cap:"Hourly forecast model (Better Forecast), "+span+", Pacific. Not measured 15-minute readings yet."})+'</div>';
+  }else{
+    blocks='<div class="lead-block"><div class="aqi-note">Hourly forecast charts unavailable right now.</div></div>';
+  }
+  const ago = n.station && n.station.obsTime ? timeAgo(n.station.obsTime*1000) : "";
+  card.innerHTML =
+    '<div class="lead-top"><div class="lead-main"><p class="ey">'+(rain?'Rainfall &amp; wind':'Wind')+'</p>'+metrics+
+    (ago?'<div class="aqi-note">'+esc(ago)+' · from the backyard station</div>':'')+'</div>'+
+    leadWeatherHtml(fc, n.station)+'</div>'+blocks;
+  return true;
+}
+
 // The EPA AirNow monitor nearest us: the fallback when the backyard sensor is down
 // or failing its own quality check. Same query and rules as the Fire page.
 function milesBetween(la1, lo1, la2, lo2){
@@ -465,27 +654,51 @@ function renderDaily(fc){
   }).join("")+'</div>';
 }
 
+function renderWeatherBands(tx, fc){
+  try { renderWx(fc); } catch (e) { $("#wxNow").innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>'; }
+  try { renderStorm(tx, fc); } catch (e) { $("#nowGrid").classList.remove("wx-storm"); $("#stormCard").hidden=true; }
+  try { renderHourly(fc); } catch (e) { $("#hourlyBand").innerHTML='<div class="band-unavail">Hourly forecast unavailable</div>'; }
+  try { renderDaily(fc); } catch (e) { $("#dailyBand").innerHTML='<div class="band-unavail">10-day forecast unavailable</div>'; }
+}
+function markDemo(){
+  const b = $("#demoBanner");
+  if (b) b.classList.add("on");
+}
+
 (async function(){
-  const [paR, histR, fcR, anR] = await Promise.allSettled([
+  const [paR, histR, fcR, anR, txR] = await Promise.allSettled([
     loadJson("/api/purpleair"),
     // Live 24h history from the edge-cached endpoint; the hourly-committed file
     // is the fallback for the times that endpoint cannot answer.
     loadJson("/api/purpleair-history").then(h => (h && h.ok && h.history && h.history.length) ? h : loadJson("/purpleair-history.json")),
     loadJson("/api/tempest-forecast"),
-    loadAirNow()
+    loadAirNow(),
+    loadJson("/api/tempest")
   ]);
   const pa = paR.status==="fulfilled"?paR.value:null;
   const hist = histR.status==="fulfilled"?histR.value:null;
-  const fc = fcR.status==="fulfilled"?fcR.value:null;
+  let fc = fcR.status==="fulfilled"?fcR.value:null;
   const an = anR.status==="fulfilled"?anR.value:null;
-  if (pa && pa.demo || hist && hist.demo || fc && fc.demo) {
-    const b = $("#demoBanner");
-    if (b) b.classList.add("on");
-  }
-  try { renderWx(fc); } catch (e) { $("#wxNow").innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>'; }
+  let tx = txR.status==="fulfilled"?txR.value:null;
+  if ((pa && pa.demo) || (hist && hist.demo) || (fc && fc.demo) || (tx && tx.demo)) markDemo();
+  renderWeatherBands(tx, fc);
   try { renderAqi(pa, hist, an); } catch (e) { $("#aqiNow").innerHTML='<p class="ey">Air quality</p><div class="band-unavail">Air quality unavailable</div>'; }
-  try { renderHourly(fc); } catch (e) { $("#hourlyBand").innerHTML='<div class="band-unavail">Hourly forecast unavailable</div>'; }
-  try { renderDaily(fc); } catch (e) { $("#dailyBand").innerHTML='<div class="band-unavail">10-day forecast unavailable</div>'; }
+
+  // Keep a tab that stays open fresh: re-read the (edge-cached, ~1/min) station and
+  // forecast every 60 s while visible; do nothing while hidden. No token in the browser.
+  let busy=false;
+  async function refresh(){
+    if(busy || document.visibilityState!=="visible") return;
+    busy=true;
+    try{
+      const [f2, t2] = await Promise.all([loadJson("/api/tempest-forecast"), loadJson("/api/tempest")]);
+      if(f2 && f2.ok) fc=f2;
+      if(t2 && t2.ok) tx=t2;
+      if((f2 && f2.ok) || (t2 && t2.ok)) renderWeatherBands(tx, fc);
+    }finally{ busy=false; }
+  }
+  setInterval(refresh, 60000);
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") refresh(); });
 })();
 </script>
 </body>

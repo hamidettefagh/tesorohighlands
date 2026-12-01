@@ -54,7 +54,9 @@ functions (some need repo secrets on Vercel).
              checklist, road closures, power outages, earthquakes
 /weather     backyard weather — Tempest + PurpleAir now readings, EPA-corrected AQI
              with 24h sparkline, hourly and 10-day Better Forecast (labeled model,
-             not measured); links back to Fire for emergency context
+             not measured); links back to Fire for emergency context. While raining or
+             windy (>=25 mph / gusts >=35) a rain+wind lead card takes over the top; preview
+             locally with `node server.js` and /weather?wx=rain|wind|uv
 /events      community events + auto-built local feed + AI-found extras (merged into
              one list) + the Friday AI weekend roundup with Copy-for-WhatsApp
 /living      utilities, trash, schools, health, fire-zone insurance, amenities,

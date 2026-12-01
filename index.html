@@ -33,6 +33,27 @@
 <meta name="twitter:image" content="https://tesorohighlands.com/og-image.jpg" />
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/th.css" />
+<style>
+  /* Storm / UV third tile. Page-local; reuses th.css tokens (.tcell.ok/.caution/.danger).
+     Never .storm — weather.html owns that class. */
+  .today{align-items:start;}
+  .today.wx-storm{grid-template-columns:.72fr .72fr 1.7fr;grid-template-areas:"air fire wx";}
+  .today.wx-uv{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"air fire wx";}
+  .today.wx-storm #tdAirCell,.today.wx-uv #tdAirCell{grid-area:air;}
+  .today.wx-storm #tdFwCell,.today.wx-uv #tdFwCell{grid-area:fire;}
+  .today.wx-storm #tdWxCell,.today.wx-uv #tdWxCell{grid-area:wx;}
+  .today.wx-storm #tdAirCell,.today.wx-storm #tdFwCell,.today.wx-uv #tdAirCell,.today.wx-uv #tdFwCell{padding:10px 12px;}
+  .today.wx-storm #tdAirCell .tbig,.today.wx-storm #tdFwCell .tbig,.today.wx-uv #tdAirCell .tbig,.today.wx-uv #tdFwCell .tbig{font-size:18px;}
+  .today.wx-storm #tdAirCell .tsub,.today.wx-storm #tdFwCell .tsub,.today.wx-uv #tdAirCell .tsub,.today.wx-uv #tdFwCell .tsub{font-size:12px;}
+  #thToday .tcell.wxtile .tval{min-height:0;}
+  #thToday .tcell.wxtile{padding:12px 14px;}
+  .today.wx-storm #tdWxCell .tbig{font-size:26px;}
+  .today.wx-uv #tdWxCell .tbig{font-size:26px;}
+  .tcell.wxtile .wxspark{margin-top:8px;}
+  @media(max-width:640px){
+    .today.wx-storm,.today.wx-uv{grid-template-columns:1fr 1fr;grid-template-areas:"wx wx" "air fire";}
+  }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,8 +124,9 @@
     </div>
 
     <div class="today" id="thToday">
-      <a class="tcell" href="/fire"><span class="tico"><svg class="ic" aria-hidden="true"><use href="#i-air"/></svg></span><span class="tlab">Air today</span><span class="tval" id="tdAir">—</span></a>
-      <a class="tcell" href="/fire"><span class="tico"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg></span><span class="tlab">Fire weather</span><span class="tval" id="tdFw">—</span></a>
+      <a class="tcell" id="tdAirCell" href="/fire"><span class="tico"><svg class="ic" aria-hidden="true"><use href="#i-air"/></svg></span><span class="tlab">Air today</span><span class="tval" id="tdAir">—</span></a>
+      <a class="tcell" id="tdFwCell" href="/fire"><span class="tico"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg></span><span class="tlab">Fire weather</span><span class="tval" id="tdFw">—</span></a>
+      <a class="tcell wxtile" id="tdWxCell" href="/weather" hidden><span class="tico" id="tdWxIco" aria-hidden="true"></span><span class="tlab" id="tdWxLab"></span><span class="tval" id="tdWx"></span></a>
     </div>
     <div class="asof"><span class="livedot"></span><span id="asof">checking live data…</span></div>
 
@@ -134,6 +156,7 @@
         <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-weather"/></svg></div>
         <h3>Weather</h3>
         <p>Live backyard temp, wind, and corrected AQI from our neighborhood sensors, plus a 10-day forecast.</p>
+        <span class="cardlive" id="clWeather" hidden></span>
         <span class="tag live">Live</span>
       </a>
       <a class="hub-card" href="/living">
@@ -260,18 +283,132 @@
       asofDone(true);
     }).catch(function () { $("#tdAir").textContent = "unavailable right now"; asofDone(false); });
 
-    withTimeout(Promise.all([
-      fetch("/api/tempest").then(function (r) { return r.json(); }).catch(function () { return null; }),
-      fetch("https://api.open-meteo.com/v1/forecast?latitude=" + L.lat + "&longitude=" + L.lon + "&current=relative_humidity_2m,wind_speed_10m,wind_gusts_10m&wind_speed_unit=mph&timezone=America%2FLos_Angeles").then(function (r) { return r.json(); }).catch(function () { return null; })
-    ]), 12000).then(function (res) {
-      var tx = res[0] && res[0].ok && res[0].station ? res[0].station : null;
-      var c = res[1] && res[1].current ? res[1].current : null;
+    // ---- Backyard station: fire-weather tile, plus the rain / wind / UV tile ----
+    // One tick fetches the (edge-cached) station + forecast; it repeats every 60 s while
+    // the tab is visible and pauses while hidden. No token ever reaches the browser.
+    var omCache = null, lastFc = null, lastTickAt = 0, ticking = false;
+    var WIND_MPH = 25, GUST_MPH = 35, UV_HOME = 6;
+    var fin = function (v) { return v != null && isFinite(Number(v)); };
+    var pick = function (a, b) { return fin(a) ? Number(a) : (fin(b) ? Number(b) : null); };
+    var DIRS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+    var compass = function (d) { return DIRS[Math.round(d / 22.5) % 16]; };
+    function uvLabel(n) { return n <= 2 ? "Low" : n <= 5 ? "Moderate" : n <= 7 ? "High" : n <= 10 ? "Very high" : "Extreme"; }
+    function stationNow(tx, fc) {
+      var s = tx && tx.ok && tx.station ? tx.station : null;
+      var cur = fc && fc.ok && fc.current && !fc.currentStale ? fc.current : null;
+      return {
+        s: s, cur: cur,
+        rainingNow: !!(s && s.rainingNow),
+        rainTodayIn: pick(s && s.rainTodayIn, cur && cur.precipTodayIn),
+        rainLastHourIn: pick(s && s.rainLastHourIn, null),
+        windMph: pick(s && s.windMph, cur && cur.windMph),
+        gustMph: pick(s && s.gustMph, cur && cur.gustMph),
+        wdir: pick(s && s.wdir, cur && cur.wdir),
+        tempF: pick(cur && cur.tempF, s && s.tempF),
+        uv: cur && fin(cur.uv) ? Number(cur.uv) : null
+      };
+    }
+    function isRaining(n) { return n.rainingNow || (n.rainTodayIn != null && n.rainTodayIn > 0) || (n.rainLastHourIn != null && n.rainLastHourIn >= 0.01); }
+    function isWindy(n) { return (n.windMph != null && n.windMph >= WIND_MPH) || (n.gustMph != null && n.gustMph >= GUST_MPH); }
+
+    // Compact chart (forecast hourly: past ~24 h if present + next ~24 h). Model output, not 15-min readings.
+    function tick(t) {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", hour12: true }).formatToParts(t * 1000), o = {};
+      p.forEach(function (x) { o[x.type] = x.value; });
+      var ap = String(o.dayPeriod || "").charAt(0).toLowerCase();
+      return o.hour === "12" && ap === "a" ? o.weekday + " 12a" : o.hour + ap;
+    }
+    function guides(max, wind) {
+      var c = wind ? [5, 10, 15, 20, 25, 30, 35, 40, 50] : [0.02, 0.05, 0.1, 0.25, 0.5, 1, 2];
+      var pk = c.filter(function (g) { return g >= max * 0.22 && g <= max * 0.9; });
+      if (!pk.length) { var soft = c.filter(function (g) { return g <= max; }).pop(); pk = [soft != null ? soft : c[0]]; }
+      if (pk.length > 1) pk = (pk[pk.length - 1] / pk[0] < 1.8) ? [pk[pk.length - 1]] : [pk[0], pk[pk.length - 1]];
+      return pk;
+    }
+    function gLab(g, wind) {
+      if (wind) return g + " mph";
+      return g === 0.25 ? "¼ in" : g === 0.5 ? "½ in" : (g >= 1 ? String(g) : g.toFixed(2).replace(/0$/, "")) + " in";
+    }
+    function miniChart(rows, wind, color, cap) {
+      var vals = rows.map(function (r) { var v = wind ? r.windMph : r.precipIn; return fin(v) ? Number(v) : 0; });
+      var w = 300, h = 44, px = 1, py = 4, gap = vals.length > 48 ? 0.35 : 1, now = Math.floor(Date.now() / 1000);
+      var ceil = Math.max.apply(null, vals.concat([wind ? 10 : 0.02])) * 1.12;
+      var bw = (w - px * 2 - gap * (vals.length - 1)) / vals.length;
+      var yF = function (v) { return py + (1 - v / ceil) * (h - py * 2); }, xA = function (i) { return px + i * (bw + gap); };
+      var gs = guides(ceil, wind);
+      var svg = gs.map(function (g) { return '<line x1="' + px + '" y1="' + yF(g).toFixed(1) + '" x2="' + (w - px) + '" y2="' + yF(g).toFixed(1) + '" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.35"/>'; }).join("");
+      var ff = -1;
+      rows.some(function (r, i) { if (r.time > now) { ff = i; return true; } return false; });
+      if (wind) {
+        svg += '<polyline fill="none" stroke="' + color + '" stroke-width="1.75" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="' + vals.map(function (v, i) { return (xA(i) + bw / 2).toFixed(1) + "," + yF(v).toFixed(1); }).join(" ") + '"/>';
+      } else {
+        svg += vals.map(function (v, i) {
+          var bh = Math.max(v > 0 ? 1.2 : 0, v / ceil * (h - py * 2));
+          return '<rect x="' + xA(i).toFixed(1) + '" y="' + (h - py - bh).toFixed(1) + '" width="' + Math.max(bw, 0.55).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="0.5" fill="' + color + '" opacity="' + (v > 0 ? (ff >= 0 && i >= ff ? 0.45 : 0.92) : 0.1) + '"/>';
+        }).join("");
+      }
+      if (ff > 0) { var nx = (xA(ff) - gap / 2).toFixed(1); svg += '<line x1="' + nx + '" y1="0" x2="' + nx + '" y2="' + h + '" stroke="currentColor" stroke-width="1" opacity="0.55" vector-effect="non-scaling-stroke"/>'; }
+      var L = vals.length - 1, ix = [0, Math.floor(L / 3), Math.floor(2 * L / 3), L];
+      return '<div class="wxchart compact"><div class="wxchart-y" style="height:' + h + 'px">' +
+        gs.map(function (g) { return '<span style="top:' + (yF(g) / h * 100).toFixed(2) + '%">' + esc(gLab(g, wind)) + "</span>"; }).join("") + '</div>' +
+        '<svg class="wxchart-plot" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' + svg + '</svg>' +
+        '<div class="wxchart-x">' + ix.map(function (i) { return "<span>" + esc(tick(rows[i].time)) + "</span>"; }).join("") + '</div>' +
+        '<div class="wxchart-cap">' + esc(cap) + "</div></div>";
+    }
+    function hourlyRows(fc) {
+      if (!(fc && fc.ok && fc.hourly && fc.hourly.length)) return [];
+      var now = Math.floor(Date.now() / 1000);
+      return fc.hourly.filter(function (h) { return fin(h.time) && h.time >= now - 24 * 3600 - 1800 && h.time <= now + 24 * 3600; });
+    }
+
+    // Rain tile (rain) > Wind tile (elevated wind) > UV tile (UV >= 6). Weather hub card line follows.
+    function renderWxTile(tx, fc) {
+      var n = stationNow(tx, fc), strip = $("#thToday"), cell = $("#tdWxCell"), cl = $("#clWeather");
+      var rain = isRaining(n), wind = !rain && isWindy(n);
+      var uvN = n.uv != null ? Math.round(n.uv) : null, uv = !rain && !wind && uvN != null && uvN >= UV_HOME;
+      strip.classList.toggle("wx-storm", rain || wind);
+      strip.classList.toggle("wx-uv", uv);
+      var from = n.wdir != null ? "from " + compass(n.wdir) : "";
+      var rows = hourlyRows(fc), span = rows.some(function (r) { return r.time <= Date.now() / 1000 - 3600; }) ? "past and next 24 h" : "next 24 h";
+      if (rain) {
+        cell.className = "tcell wxtile ok";
+        $("#tdWxIco").textContent = "🌧️"; $("#tdWxLab").textContent = "Rain today";
+        var spark = rows.length >= 2 ? '<div class="wxspark">' + miniChart(rows, false, "var(--ok-fg)", "Hourly forecast, " + span + " (model, not measured)") + "</div>" : "";
+        $("#tdWx").innerHTML = '<b class="tbig">' + (n.rainTodayIn != null ? n.rainTodayIn.toFixed(2) : "—") + ' in</b>' +
+          '<span class="tsub">' + (n.rainLastHourIn != null ? n.rainLastHourIn.toFixed(2) + " in last hour" : (n.rainingNow ? "Raining now" : "")) + (from ? " · " + from : "") + "</span>" + spark;
+        cell.hidden = false;
+        cl.innerHTML = "🌧️ <b>" + (n.rainTodayIn != null ? n.rainTodayIn.toFixed(2) + " in today" : "Raining now") + "</b>" + (n.rainLastHourIn != null ? " · " + n.rainLastHourIn.toFixed(2) + " in last hour" : "") + (n.wdir != null ? " · wind " + compass(n.wdir) : "");
+        cl.hidden = false;
+      } else if (wind) {
+        cell.className = "tcell wxtile caution";
+        $("#tdWxIco").textContent = "💨"; $("#tdWxLab").textContent = "Wind";
+        var wsp = rows.length >= 2 ? '<div class="wxspark">' + miniChart(rows, true, "var(--cau-fg)", "Hourly forecast, " + span + " (model, not measured)") + "</div>" : "";
+        $("#tdWx").innerHTML = '<b class="tbig">' + (n.windMph != null ? Math.round(n.windMph) : "—") + ' mph</b>' +
+          '<span class="tsub">' + (n.gustMph != null ? "Gusts " + Math.round(n.gustMph) + " mph" : "") + (from ? (n.gustMph != null ? " · " : "") + from : "") + "</span>" + wsp;
+        cell.hidden = false;
+        cl.innerHTML = "💨 <b>" + Math.round(n.windMph != null ? n.windMph : n.gustMph) + " mph</b>" + (n.gustMph != null ? " · gusts " + Math.round(n.gustMph) : "") + (from ? " · " + from : "");
+        cl.hidden = false;
+      } else if (uv) {
+        cell.className = "tcell wxtile " + (uvN >= 8 ? "danger" : "caution");
+        $("#tdWxIco").textContent = "☀️"; $("#tdWxLab").textContent = "UV now";
+        $("#tdWx").innerHTML = '<b class="tbig">' + uvN + '</b><span class="tsub">' + uvLabel(uvN) + " · shade / sunscreen</span>";
+        cell.hidden = false;
+        cl.innerHTML = "☀️ " + (n.tempF != null ? "<b>" + Math.round(n.tempF) + "°</b> · " : "") + "UV " + uvN + " " + uvLabel(uvN);
+        cl.hidden = false;
+      } else {
+        cell.hidden = true; cl.hidden = true;
+      }
+    }
+
+    function renderFireWx(txr, omr, first) {
+      var tx = txr && txr.ok && txr.station ? txr.station : null;
+      var c = omr && omr.current ? omr.current : null;
       // Per-field fallback — a Tempest with null humidity must not coerce
       // (null < 15 === true) into a false "Extreme" or blank a good model reading.
       var rh = (tx && tx.rh != null) ? tx.rh : (c ? c.relative_humidity_2m : null);
       var wind = (tx && tx.windMph != null) ? tx.windMph : (c ? c.wind_speed_10m : null);
       var gust = (tx && tx.gustMph != null) ? tx.gustMph : (c ? c.wind_gusts_10m : null);
-      if (rh == null && wind == null) { $("#tdFw").textContent = "unavailable right now"; asofDone(false); return; }
+      if (rh == null && wind == null) { if (first) { $("#tdFw").textContent = "unavailable right now"; asofDone(false); } return; }
       var lvl = "Normal";
       if (rh != null && wind != null) {
         if ((rh < 15 && (wind >= 25 || (gust != null && gust >= 35))) || (rh <= 10 && (wind >= 15 || (gust != null && gust >= 25)))) lvl = "Extreme";
@@ -289,8 +426,34 @@
       // Green is reserved for rain — Normal is baseline, not good news.
       $("#tdFw").parentNode.className = "tcell" + (lvl === "Extreme" ? " danger" : lvl === "Elevated" ? " caution" : rain ? " ok" : "");
       $("#tdFw").innerHTML = '<b class="tbig">' + lvl + '</b><span class="tsub">' + rain + windTxt + " wind · " + rhTxt + ' humidity <span class="tsrc">· ' + src + "</span></span>";
-      asofDone(true);
-    }).catch(function () { $("#tdFw").textContent = "unavailable right now"; asofDone(false); });
+      if (first) asofDone(true);
+    }
+
+    function wxTick(first) {
+      if (ticking) return Promise.resolve();
+      ticking = true; lastTickAt = Date.now();
+      return withTimeout(Promise.all([
+        fetch("/api/tempest").then(function (r) { return r.json(); }).catch(function () { return null; }),
+        fetch("/api/tempest-forecast").then(function (r) { return r.json(); }).catch(function () { return null; }),
+        omCache ? Promise.resolve(omCache) : fetch("https://api.open-meteo.com/v1/forecast?latitude=" + L.lat + "&longitude=" + L.lon + "&current=relative_humidity_2m,wind_speed_10m,wind_gusts_10m&wind_speed_unit=mph&timezone=America%2FLos_Angeles").then(function (r) { return r.json(); }).catch(function () { return null; })
+      ]), 12000).then(function (res) {
+        if (res[2] && res[2].current) omCache = res[2];
+        if (res[1] && res[1].ok) lastFc = res[1];
+        // On a refresh that failed, keep what is on screen rather than blanking it.
+        if (first || (res[0] && res[0].ok)) {
+          renderFireWx(res[0], res[2], first);
+          renderWxTile(res[0], lastFc);
+        }
+      }).catch(function () {
+        if (first) { $("#tdFw").textContent = "unavailable right now"; asofDone(false); }
+      }).then(function () { ticking = false; });
+    }
+    wxTick(true);
+    // Re-read every 60 s only while the tab is visible; catch up when it returns.
+    setInterval(function () { if (document.visibilityState === "visible") wxTick(false); }, 60000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && Date.now() - lastTickAt > 55000) wxTick(false);
+    });
 
     withTimeout(Promise.all([
       fetch("/events.json").then(function (r) { return r.json(); }).catch(function () { return null; }),

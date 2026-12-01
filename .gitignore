@@ -7,6 +7,7 @@ Thumbs.db
 node_modules/
 .vercel/
 scripts/package-lock.json
+.superpowers/
 
 # local secrets (Vercel env in prod)
 .env
