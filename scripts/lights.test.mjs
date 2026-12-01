@@ -4,7 +4,9 @@
 // nothing touches Redis. The shared rules themselves (the code, who can change
 // which pin, the limits) are covered by scripts/treats.test.mjs.
 //
-//   node scripts/lights.test.mjs
+//   TESORO_HOMES_FIXTURE=1 node scripts/lights.test.mjs
+
+process.env.TESORO_HOMES_FIXTURE = "1";
 
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -12,9 +14,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
+const FIXTURE = require(path.join(ROOT, "scripts/fixtures/homes-mini.js"));
 const api = require(path.join(ROOT, "api", "lights.js"));
 const treats = require(path.join(ROOT, "api", "treats.js"));
-const DATA = require(path.join(ROOT, "api", "_treat-homes.js"));
 
 let failed = 0;
 function check(name, cond, detail) {
@@ -28,7 +30,7 @@ const clock = () => now;
 const ENV = { TREAT_CODE: "pumpkin", TREAT_ADMIN_CODE: "big-pumpkin" };
 
 function fresh(store) {
-  return api.makeHandler({ env: ENV, store: store || api.memoryStore(clock), now: clock });
+  return api.makeHandler({ env: ENV, store: store || api.memoryStore(clock), now: clock, homes: FIXTURE });
 }
 async function call(h, { method = "GET", code, token, body, ip = "10.0.0.1", url = "/api/lights" } = {}) {
   const headers = { "x-forwarded-for": ip };
@@ -42,29 +44,31 @@ async function call(h, { method = "GET", code, token, body, ip = "10.0.0.1", url
   return { status: res.statusCode, headers: res.headers, json: JSON.parse(res.body) };
 }
 const A = "phone-a-0123456789abcdef", B = "phone-b-0123456789abcdef", ADMIN_PHONE = "phone-z-0123456789abcdef";
-const ids = DATA.homes.map(h => h[0]);
+const ids = FIXTURE.homes.map(h => h[0]);
 const set = (home, extra) => ({ action: "set", home, how: "lights", music: false, until: "", ...extra });
 
-// --- no code needed; the admin code still works
+// --- neighbor code required (same as treats); lot list only after auth
 {
   const h = fresh();
-  const ok = await call(h, {});
-  check("no code opens the lights map as a neighbor", ok.status === 200 && ok.json.role === "neighbor" && ok.json.phase === "open", ok.json);
-  check("it serves the same houses", ok.json.homes && ok.json.homes.homes.length === DATA.homes.length);
+  const probe = await call(h, {});
+  check("no code is a probe: 401, no homes", probe.status === 401 && !probe.json.homes, probe.status);
+  const ok = await call(h, { code: "pumpkin" });
+  check("neighbor code opens the lights map", ok.status === 200 && ok.json.role === "neighbor" && ok.json.phase === "open", ok.json);
+  check("it serves the house list only after the code", ok.json.homes && ok.json.homes.homes.length === FIXTURE.homes.length);
   check("no Halloween 'night' in the answer", !("night" in ok.json), Object.keys(ok.json));
   check("responses are never cached and never indexed", ok.headers["cache-control"] === "no-store" && ok.headers["x-robots-tag"] === "noindex");
-  const saved = await call(h, { code: "pumpkin" });
-  check("a phone with the treat-map code saved is still a neighbor", saved.status === 200 && saved.json.role === "neighbor", saved.json);
   const wrong = await call(h, { code: "guess" });
-  check("a wrong code (an admin guess) is refused", wrong.status === 401 && wrong.json.error === "code", wrong.status);
+  check("a wrong code is refused", wrong.status === 401 && wrong.json.error === "code", wrong.status);
   const admin = await call(h, { code: "big-pumpkin" });
   check("the admin code is recognized", admin.json.role === "admin");
-  const noNeighborCode = await call(api.makeHandler({ env: { TREAT_ADMIN_CODE: "big-pumpkin" }, store: api.memoryStore(clock), now: clock }), {});
-  check("works without a neighbor code configured", noNeighborCode.status === 200 && noNeighborCode.json.role === "neighbor", noNeighborCode.status);
-  const noStore = await call(api.makeHandler({ env: ENV, store: null, now: clock }), {});
+  const noTreatCode = await call(api.makeHandler({ env: { TREAT_ADMIN_CODE: "big-pumpkin" }, store: api.memoryStore(clock), now: clock, homes: FIXTURE }), { code: "big-pumpkin" });
+  check("TREAT_CODE must be configured even for admin", noTreatCode.status === 503 && noTreatCode.json.error === "setup", noTreatCode.status);
+  const noStore = await call(api.makeHandler({ env: ENV, store: null, now: clock, homes: FIXTURE }), { code: "pumpkin" });
   check("no store configured: 503 setup", noStore.status === 503 && noStore.json.error === "setup", noStore.status);
-  const add = await call(h, { method: "POST", token: A, body: set(ids[30]) });
-  check("adding a house needs no code either", add.status === 200 && add.json.pins[ids[30]], add.status);
+  const add = await call(h, { method: "POST", code: "pumpkin", token: A, body: set(ids[30]) });
+  check("adding a house needs the neighbor code", add.status === 200 && add.json.pins[ids[30]], add.status);
+  const addOpen = await call(h, { method: "POST", token: A, body: set(ids[31]) });
+  check("adding without a code is refused", addOpen.status === 401, addOpen.status);
 }
 
 // --- a lights pin
@@ -97,8 +101,8 @@ const set = (home, extra) => ({ action: "set", home, how: "lights", music: false
 {
   const october = PT("2026-10-20T18:00:00-07:00");
   const store = api.memoryStore(() => october);
-  const lights = api.makeHandler({ env: ENV, store, now: () => PT("2026-12-10T18:00:00-08:00") });
-  const tmap = treats.makeHandler({ env: ENV, store, now: () => october });
+  const lights = api.makeHandler({ env: ENV, store, now: () => PT("2026-12-10T18:00:00-08:00"), homes: FIXTURE });
+  const tmap = treats.makeHandler({ env: ENV, store, now: () => october, homes: FIXTURE });
   await call(tmap, { method: "POST", code: "pumpkin", token: A, body: { action: "set", home: ids[5], how: "knock", until: "" }, url: "/api/treats" });
   await call(lights, { method: "POST", code: "pumpkin", token: A, body: set(ids[6]) });
   const t = await call(tmap, { code: "pumpkin", token: A, url: "/api/treats" }), l = await call(lights, { code: "pumpkin", token: A });

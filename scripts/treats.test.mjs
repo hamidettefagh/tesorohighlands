@@ -2,7 +2,9 @@
 // can change which pin, the limits, and the season edges. Runs the real handler
 // against its in-memory store with a fake clock, so nothing touches Redis.
 //
-//   node scripts/treats.test.mjs
+//   TESORO_HOMES_FIXTURE=1 node scripts/treats.test.mjs
+
+process.env.TESORO_HOMES_FIXTURE = "1";
 
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -10,8 +12,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
+const DATA = require(path.join(ROOT, "scripts/fixtures/homes-mini.js"));
 const api = require(path.join(ROOT, "api", "treats.js"));
-const DATA = require(path.join(ROOT, "api", "_treat-homes.js"));
 
 let failed = 0;
 function check(name, cond, detail) {
@@ -25,7 +27,7 @@ const clock = () => now;
 const ENV = { TREAT_CODE: "pumpkin", TREAT_ADMIN_CODE: "big-pumpkin" };
 
 function fresh(env = ENV) {
-  return api.makeHandler({ env, store: api.memoryStore(clock), now: clock });
+  return api.makeHandler({ env, store: api.memoryStore(clock), now: clock, homes: DATA });
 }
 async function call(h, { method = "GET", code, token, body, ip = "10.0.0.1", url = "/api/treats" } = {}) {
   const headers = { "x-forwarded-for": ip };
@@ -42,8 +44,8 @@ const A = "phone-a-0123456789abcdef", B = "phone-b-0123456789abcdef", ADMIN_PHON
 const ids = DATA.homes.map(h => h[0]);
 const set = (home, extra) => ({ action: "set", home, how: "knock", teal: false, decor: false, until: "", ...extra });
 
-// --- the house list
-check("368 house lots behind the gate", DATA.homes.length === 368, DATA.homes.length);
+// --- the house list (fixture — real lots live in encrypted api/_treat-homes.enc)
+check("fixture has house lots", DATA.homes.length >= 20, DATA.homes.length);
 check("house ids are unique", new Set(ids).size === ids.length);
 check("every lot outline has at least 3 corners", DATA.homes.every(h => h[4].length >= 6));
 check("no parcel numbers in the house list", !/\b3244\d{6}\b/.test(JSON.stringify(DATA)));
@@ -53,10 +55,12 @@ check("every street with houses gets drawn", [...homeStreets].every(n => DATA.ro
 
 // --- not set up yet
 {
-  const r = await call(api.makeHandler({ env: {}, store: api.memoryStore(clock), now: clock }), { code: "pumpkin" });
+  const r = await call(api.makeHandler({ env: {}, store: api.memoryStore(clock), now: clock, homes: DATA }), { code: "pumpkin" });
   check("no code configured: 503 setup", r.status === 503 && r.json.error === "setup", r);
-  const r2 = await call(api.makeHandler({ env: ENV, store: null, now: clock }), { code: "pumpkin" });
+  const r2 = await call(api.makeHandler({ env: ENV, store: null, now: clock, homes: DATA }), { code: "pumpkin" });
   check("no store configured: 503 setup", r2.status === 503 && r2.json.error === "setup", r2);
+  const r3 = await call(api.makeHandler({ env: ENV, store: api.memoryStore(clock), now: clock, homes: { homes: [] } }), { code: "pumpkin" });
+  check("no homes data: 503 setup", r3.status === 503 && r3.json.error === "setup", r3);
 }
 
 // --- the code
@@ -66,7 +70,7 @@ check("every street with houses gets drawn", [...homeStreets].every(n => DATA.ro
   check("no code is a probe: 401, no homes", probe.status === 401 && !probe.json.homes, probe.status);
   const ok = await call(h, { code: "  PumpKin " });
   check("code ignores case and spaces", ok.status === 200 && ok.json.role === "neighbor", ok.status);
-  check("a good code gets the houses and an open map", ok.json.homes && ok.json.homes.homes.length === 368 && ok.json.phase === "open");
+  check("a good code gets the houses and an open map", ok.json.homes && ok.json.homes.homes.length === DATA.homes.length && ok.json.phase === "open");
   check("responses are never cached and never indexed", ok.headers["cache-control"] === "no-store" && ok.headers["x-robots-tag"] === "noindex");
   check("no CORS header: other sites can't read the map", !("access-control-allow-origin" in ok.headers));
   const lean = await call(h, { code: "pumpkin", url: "/api/treats?homes=0" });

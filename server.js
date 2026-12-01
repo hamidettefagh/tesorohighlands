@@ -7,9 +7,12 @@ const { demoPurpleair, demoHistory, demoForecast } = require("./scripts/weather-
 
 // Halloween treat map and holiday lights map APIs, with an in-memory store so
 // /treats and /lights work locally. Local-only codes: TREAT_CODE (default
-// "pumpkin"; the lights map needs none), TREAT_ADMIN_CODE (default "pumpkin-admin").
-// TREAT_NOW=2026-11-01T00:30:00-07:00 sets the server clock, to try a map before
-// it opens or after it closes.
+// "pumpkin"), TREAT_ADMIN_CODE (default "pumpkin-admin"). Both maps need the
+// neighbor code. Lot outlines: set HOMES_DATA_KEY (decrypts api/_treat-homes.enc)
+// or TESORO_HOMES_FIXTURE=1 for the tiny test fixture. TREAT_NOW=… sets the clock.
+if (!process.env.HOMES_DATA_KEY && process.env.TESORO_HOMES_FIXTURE !== "1") {
+  process.env.TESORO_HOMES_FIXTURE = "1";
+}
 const treatNow = process.env.TREAT_NOW ? () => Date.parse(process.env.TREAT_NOW) : Date.now;
 const mapEnv = { TREAT_CODE: process.env.TREAT_CODE || "pumpkin", TREAT_ADMIN_CODE: process.env.TREAT_ADMIN_CODE || "pumpkin-admin" };
 const treatsMod = require("./api/treats.js");

@@ -12,3 +12,9 @@ scripts/package-lock.json
 .env
 .env.*
 !.env.example
+
+# plaintext lot dumps (only the encrypted api/_treat-homes.enc is committed)
+api/_treat-homes.plain.js
+api/_treat-homes.json
+**/tesoro-homes-data.keys
+.superpowers/

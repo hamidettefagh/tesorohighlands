@@ -194,20 +194,36 @@
       <p>Lights up? Neighbors behind the gate: put your house on the map so families know which streets to walk. Add it whenever your display is ready, and take it off when the lights come down.</p>
     </div>
 
-    <section id="gate" class="card pad" hidden>
-      <h2>Admin</h2>
-      <p class="sub">The map itself needs no code. The admin code lets you fix or remove any house.</p>
-      <form id="gateForm" autocomplete="off">
-        <label for="code">Admin code</label>
+    <!-- Same pattern as /treats: code box in the first paint so tips below don't jump. -->
+    <section id="gate" class="card pad">
+      <h2>Neighbors only</h2>
+      <p class="sub">Enter the neighbor code from the community WhatsApp group. Same code as the Halloween treat map.</p>
+      <form id="gateForm" autocomplete="off" onsubmit="this.setAttribute('data-early','1');return false">
+        <label for="code">Neighbor code</label>
         <input id="code" name="code" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required />
-        <button class="btn primary" type="submit">Sign in</button>
+        <button class="btn primary" type="submit">Open the map</button>
       </form>
       <p class="msg" id="gateMsg" role="alert"></p>
+      <p class="note">Only a pin shows on the map: no names, addresses or phone numbers. Everything clears after New Year's Day.</p>
     </section>
 
-    <!-- In the page from the start, not added by the script: the browser can draw the page
-         before the map script has run, and everything below then dropped a screen's height. -->
-    <section id="notice" class="card pad opening" role="status"><p class="sub">Opening the map…</p></section>
+    <section id="notice" class="card pad" hidden role="status"></section>
+    <script>
+    var lightsSkew = (function () { var m = /[?&]at=([^&]+)/.exec(location.search); var t = m ? Date.parse(decodeURIComponent(m[1])) : NaN; return isNaN(t) ? 0 : t - Date.now(); })();
+    (function () {
+      var code = ""; try { code = localStorage.getItem("tesoro.treats.code") || ""; } catch (e) {}
+      if (!code) return;
+      var box = document.getElementById("notice"), now = Date.now() + lightsSkew;
+      var y = new Date(now - 8 * 3600e3).getUTCFullYear();
+      var janClose = Date.parse(y + "-01-02T00:00:00-08:00");
+      var open = now < janClose
+        ? true
+        : now >= Date.parse(y + "-11-01T00:00:00-07:00");
+      box.className = "card pad" + (open ? " opening" : "");
+      box.innerHTML = '<p class="sub">Opening the map…</p>';
+      document.getElementById("gate").hidden = true; box.hidden = false;
+    })();
+    </script>
 
     <section id="app" hidden>
       <div class="tally" aria-live="polite"><b id="count">0</b><span id="countLbl">houses lit so far</span><span class="done" id="doneLbl"></span><span class="admin" id="adminTag" hidden>Admin</span></div>
@@ -282,7 +298,7 @@
         <li><span class="ic">🏡</span><span><b>Enjoy it from the street.</b> Lawns, driveways and porches are someone's home, however good the photo would be.</span></li>
       </ul>
     </div>
-    <p class="note">No code needed: this map is open to anyone with the link, and it's kept off search engines. A pin only says a house has its lights up, which anyone on the street can see; there are no names, addresses or phone numbers. Add your house only if you're happy for people to walk by. Only the phone that added a house can change it, and the map clears itself after New Year's Day. A pin in the wrong place, or a question? Tell me in the group chat. <button class="linkbtn" type="button" id="adminLink">Admin</button></p>
+    <p class="note">Neighbors only (WhatsApp code), and kept off search engines. A pin only says a house has its lights up; there are no names, addresses or phone numbers. Add your house only if you're happy for neighbors to walk by. Only the phone that added a house can change it, and the map clears itself after New Year's Day. A pin in the wrong place, or a question? Tell me in the group chat.</p>
   </main>
   <footer class="thfoot"><p>Unofficial, resident-run. Lot outlines from LA County Assessor parcel maps; streets © OpenStreetMap contributors. &nbsp;<a href="/holidays">← Holidays 2026: outings and Santa's number</a></p></footer>
 
@@ -339,7 +355,7 @@
       }, function () { return { ok: false, error: "net", status: 0 }; }).then(function (j) { if (timer) clearTimeout(timer); if (method === "POST") busy--; return j; });
     }
     var ERR = {
-      code: "That's not the admin code.",
+      code: "That code didn't work. Check the community WhatsApp group for the current one.",
       slow: "Too many tries. Wait 15 minutes, then try again.",
       net: "Couldn't reach the map. Check your connection and try again.",
       store: "The map is having trouble saving right now. Try again in a minute.",
@@ -354,12 +370,12 @@
     };
     function errText(j) { return ERR[j.error] || ERR.net; }
 
-    function show(id) { ["notice", "app"].forEach(function (x) { $(x).hidden = x !== id; }); }
+    function show(id) { ["gate", "notice", "app"].forEach(function (x) { $(x).hidden = x !== id; }); }
     function notice(html) { $("notice").innerHTML = html; show("notice"); }
 
     function apply(j) {
       S.role = j.role; S.phase = j.phase; S.pins = j.pins || {}; S.mine = j.mine || [];
-      if (j.homes) setHomes(j.homes);
+      if (j.homes && j.homes.homes) setHomes(j.homes);
       if (S.phase === "closed") {
         notice('<h2>That’s a wrap for this season <span class="em">🎄</span></h2><p class="sub">Thanks to every house that lit up the hill. The map has been cleared, and it’ll be back next November.</p>');
         return false;
@@ -372,41 +388,32 @@
       return true;
     }
 
-    // ---- boot: open the map. A saved code (the admin's, or the treat map's) rides
-    // along; a stale one is simply dropped, since the map needs none.
+    // ---- boot: probe / open with the saved neighbor code (shared with /treats)
     function boot() {
-      // A map-sized placeholder, so the page doesn't jump when the server answers.
-      // The HTML already starts this way; this puts it back for anything that
-      // calls boot() again.
-      $("notice").className = "card pad opening"; notice('<p class="sub">Opening the map…</p>');
+      var bootCode = code;
       api("GET").then(function (j) {
-        if (!j.ok && j.error === "code" && code) { code = ""; return api("GET"); }
-        return j;
-      }).then(function (j) {
+        if (code !== bootCode) return;
         $("notice").className = "card pad";
         if (j.ok) { if (apply(j)) { show("app"); initMap(); render(); panelDefault(); startRefresh(); } return; }
         if (j.error === "setup") return notice('<h2>The lights map isn’t open yet</h2><p class="sub">Check back soon. It’ll be announced in the community WhatsApp groups.</p>');
+        if (j.error === "code") {
+          if (code) { save("tesoro.treats.code", ""); $("gateMsg").textContent = "The neighbor code has changed. Enter the new one from the WhatsApp group."; code = ""; }
+          show("gate"); return;
+        }
         notice('<h2>Couldn’t open the map</h2><p class="sub">' + esc(errText(j)) + '</p><div class="row"><button class="btn" type="button" onclick="location.reload()">Try again</button></div>');
       });
     }
-    // The admin code, through the small link under the map. Anyone else never sees the box.
-    $("adminLink").onclick = function () {
-      $("gate").hidden = false;
-      $("gate").scrollIntoView({ behavior: "smooth", block: "center" });
-      $("code").focus();
-    };
     $("gateForm").addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var btn = ev.target.querySelector("button"), val = $("code").value.trim(), was = code;
+      var btn = ev.target.querySelector("button"), val = $("code").value.trim();
       if (!val) { $("gateMsg").textContent = "Enter the code first."; return; }
       code = val; btn.disabled = true; $("gateMsg").textContent = "";
-      api("GET", null, !!S.homes.length).then(function (j) {
+      api("GET").then(function (j) {
         btn.disabled = false;
-        if (!j.ok) { code = was; $("gateMsg").textContent = errText(j); return; }
-        if (j.role !== "admin") { code = was; $("gateMsg").textContent = "That's the neighbor code. This map needs no code; the admin code is different."; return; }
+        if (!j.ok) { code = ""; $("gateMsg").textContent = j.error === "setup" ? "The lights map isn't open yet. Check back soon." : errText(j); return; }
         save("tesoro.treats.code", val);
-        $("gate").hidden = true; $("code").value = "";
-        if (apply(j)) { if (!map) { show("app"); initMap(); startRefresh(); } render(); panelDefault(); $("app").scrollIntoView({ behavior: "smooth", block: "start" }); }
+        $("code").value = "";
+        if (apply(j)) { show("app"); initMap(); render(); panelDefault(); startRefresh(); }
       });
     });
     $("code").addEventListener("input", function () { $("gateMsg").textContent = ""; });
@@ -843,12 +850,17 @@
         if (apply(j)) { render(); if (!editing) panelDefault(); }
       });
     }
+    var refreshOn = false;
     function startRefresh() {
+      if (refreshOn) return;
+      refreshOn = true;
       setInterval(function () { if (Date.now() - lastPull >= 300e3) pull(); }, 15e3);
       document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && Date.now() - lastPull > 30e3) pull(); });
     }
 
     boot();
+    // "Open the map" was pressed before this script was ready (the form held it).
+    if ($("gateForm").getAttribute("data-early")) $("gateForm").dispatchEvent(new Event("submit", { cancelable: true }));
   })();
   </script>
   <script src="/nav.js?v=27" defer></script>

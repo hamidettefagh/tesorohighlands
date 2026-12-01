@@ -98,8 +98,10 @@ api/_pins.js          the house-pin map handler shared by treats.js and lights.j
 api/power.js          live power status for our circuit from SCE's outage map (strip, home, Fire page)
 api/_power.js         which SCE shutoff is ours (street points, SCE's steps), shared with the alert bot
 api/treats.js         Halloween treat map pins, in Upstash Redis, behind TREAT_CODE
-api/lights.js         holiday lights map pins: the same handler and code, its own choices, season and Redis key
-api/_treat-homes.js   the house lots behind the gate, built by scripts/treat-homes.mjs
+api/lights.js         holiday lights map pins: same handler + TREAT_CODE, own choices/season/Redis key
+api/_treat-homes.enc  encrypted lot outlines (AES-GCM); decrypt with HOMES_DATA_KEY
+api/_treat-homes.js   loader for that blob (or TESORO_HOMES_FIXTURE=1 for tests)
+api/_homes-crypto.js  encrypt/decrypt helpers for the lot blob
 server.js             tiny static server for LOCAL dev only (mimics clean URLs)
 vendor/leaflet/       self-hosted Leaflet 1.9.4 — no CDN dependency in an emergency
 scripts/*.mjs         the data builders (see below)
@@ -358,28 +360,32 @@ Camino Oceano gate and the Camino Los Robles entrance.
   pins expire then on their own, and the map reopens by itself the next October.
 - **Setup, once:** in Vercel, Storage → create an Upstash Redis database (free plan)
   and connect it to this project with the default `KV` prefix. Then add `TREAT_CODE`,
-  plus optionally `TREAT_ADMIN_CODE` (it can edit or remove any pin), and redeploy.
-  Until both exist, the page says the map isn't open yet.
-- **Every year, before October:** run `node scripts/treat-homes.mjs` to rebuild the
-  house list from LA County parcels (the newest phase is still being built), and update
-  the count in `scripts/treats.test.mjs`. Lot ids are hashes of the parcel number, so
-  re-running mid-season keeps every pin on its house.
+  `HOMES_DATA_KEY` (decrypts `api/_treat-homes.enc`), plus optionally
+  `TREAT_ADMIN_CODE` (it can edit or remove any pin), and redeploy. Until those exist,
+  the page says the map isn't open yet.
+- **Every year, before October:** with `HOME_ID_SALT` and `HOMES_DATA_KEY` set, run
+  `node scripts/treat-homes.mjs` to rebuild the encrypted house list from LA County
+  parcels. Lot ids are `sha256(HOME_ID_SALT + "|" + AIN)[:8]` — the salt stays offline,
+  so public GIS alone cannot reverse an id. Re-running with the **same** salt mid-season
+  keeps pins on the same houses; rotating the salt clears the season's pins.
 - **Wrong street on a house?** The county has no addresses for these homes yet, so each
   lot's street is worked out from its shape against the street centrelines (corner lots
-  follow their row). When a neighbor reports a wrong one, add the parcel to `OVERRIDES`
-  in `scripts/treat-homes.mjs` and re-run it; the pin stays where it is.
+  follow their row). When a neighbor reports a wrong one, add a lat/lon override in
+  `OVERRIDES` in `scripts/treat-homes.mjs` (no parcel numbers in the repo) and re-run;
+  with the same salt the pin stays where it is.
 - **The look:** a night map. The street map is tinted purple, the streets with houses
-  glow orange (their lines come from OpenStreetMap, saved in `api/_treat-homes.js`),
-  and Gardens Park is drawn on Avenida Sierra Madre, below the water-tank hill. While the Halloween party in
+  glow orange (OpenStreetMap lines inside the encrypted lot blob), and Gardens Park is
+  drawn on Avenida Sierra Madre, below the water-tank hill. While the Halloween party in
   `community-events.json` (place "Gardens Park") is still ahead, the park shows the
   party: a 🎉 badge zoomed out, and the jumper, ice cream, pizza, beer and wine, DJ and
   costume contest zoomed in. Its date and time come from that entry.
 - **Locally,** `node server.js` serves it with an in-memory store and the codes
-  `pumpkin` / `pumpkin-admin`. Add `?at=2026-10-31T20:45:00-07:00` to the page URL to
-  see it at another moment (display only).
+  `pumpkin` / `pumpkin-admin`. Without `HOMES_DATA_KEY` it uses the tiny test fixture
+  lots. Add `?at=2026-10-31T20:45:00-07:00` to the page URL to see it at another moment
+  (display only).
 - **Share card:** `node scripts/make-og.mjs --treats` writes `og-treats.jpg`, the link
   preview for /treats. Re-run it if the card's wording changes.
-- **Test:** `node scripts/treats.test.mjs`.
+- **Test:** `TESORO_HOMES_FIXTURE=1 node scripts/treats.test.mjs`.
 
 ## Holiday lights map
 
@@ -392,11 +398,10 @@ the two maps never see each other's pins, but everything else is shared through
 phone, the limits, and the rule that only the phone that added a house (or the admin)
 can change it. A phone's token and saved code are shared with the treat map too.
 
-- **No neighbor code.** The lights map is open to anyone with the link (`open: true`
-  in `api/lights.js`): a pin only says a house has its lights up, which anyone on
-  the street can see. The page stays `noindex` and out of the nav; the Home card
-  links it. The admin signs in through the small "Admin" link under the map; a
-  phone that saved the treat-map code is still just a neighbor here.
+- **Neighbors only.** Same `TREAT_CODE` as `/treats` (WhatsApp). The lot outlines are
+  not a public dataset; a pin alone still reveals which hashed lot is lit, so the map
+  stays behind the code. The page is `noindex` and out of the nav; the Home card links
+  it. A phone that saved the treat-map code is already signed in here.
 - **Season:** opens Nov 1 (there's no set date to decorate, so a house goes on when
   its lights are up) and closes at midnight after New Year's Day, Pacific time. Pins
   expire then on their own. The season is named for the year it opens in, so Jan 1,

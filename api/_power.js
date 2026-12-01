@@ -11,13 +11,16 @@ const PSPS = "https://sce-outage-ags.esriemcs.com/arcgis/rest/services/43/psps/M
 const OUTAGES = "https://sce-outage-ags.esriemcs.com/arcgis/rest/services/43/outage/MapServer/0"; // repair outages (points)
 // What SCE called our circuit in Oct 2026; named in messages when SCE's data doesn't name one.
 const OUR_CIRCUIT = "Orion";
-// One point per street behind the gate (street centres from api/_treat-homes.js).
-// A shutoff is ours when SCE's area covers any of them: by place, not by name,
-// so a renamed circuit still counts and a far-off section of Orion doesn't.
-const STREETS = [[-118.5581,34.4878],[-118.5573,34.4878],[-118.559,34.4876],[-118.5627,34.487],[-118.5588,34.487],[-118.5565,34.487],
-  [-118.5578,34.4869],[-118.5624,34.4865],[-118.5596,34.4863],[-118.5584,34.4861],[-118.5578,34.4858],[-118.5607,34.4856],[-118.559,34.4853],
-  [-118.5592,34.4845],[-118.561,34.4843],[-118.5623,34.4841],[-118.5673,34.484],[-118.5707,34.484],[-118.5632,34.4837],[-118.5674,34.4837],
-  [-118.5657,34.4834],[-118.569,34.4834],[-118.5581,34.4833],[-118.5608,34.4833],[-118.5634,34.4828],[-118.5686,34.4827]];
+// Coarse sample points inside the community footprint (not one-per-street). A
+// shutoff is ours when SCE's area covers any of them: by place, not by name, so
+// a renamed circuit still counts and a far-off section of Orion doesn't.
+const STREETS = [
+  [-118.564, 34.4845],
+  [-118.5581, 34.4878],
+  [-118.5707, 34.484],
+  [-118.5581, 34.4833],
+  [-118.5686, 34.4827],
+];
 const MID = { lat: 34.4845, lon: -118.564 };   // middle of those houses
 const ENVELOPE = "-118.5727,34.4807,-118.5545,34.4898";   // the streets above, padded ~200 m
 

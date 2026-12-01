@@ -16,7 +16,9 @@
     }
   ],
   "functions": {
-    "api/og-events.js": { "includeFiles": "og-events*.jpg" }
+    "api/og-events.js": { "includeFiles": "og-events*.jpg" },
+    "api/treats.js": { "includeFiles": "api/_treat-homes.enc" },
+    "api/lights.js": { "includeFiles": "api/_treat-homes.enc" }
   },
   "headers": [
     {

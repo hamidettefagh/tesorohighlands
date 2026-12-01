@@ -228,9 +228,15 @@ Listings live in the site's database, not in the repo, so a pull request can't a
 Don't loosen the API's checks that keep home addresses out, or let anything a visitor
 submits show before it has been approved.
 
-**The treat map's neighbor code never goes in the repo, the site, or a commit message.**
-It lives in Vercel env (`TREAT_CODE`) and the WhatsApp groups. The map shows a pin per
-house and nothing about who lives there; keep it that way.
+**The treat/lights neighbor code never goes in the repo, the site, or a commit message.**
+It lives in Vercel env (`TREAT_CODE`) and the WhatsApp groups. Both `/treats` and
+`/lights` require it. The map shows a pin per house and nothing about who lives there;
+keep it that way.
+
+**Lot outlines stay encrypted; decryption keys stay offline.**
+`api/_treat-homes.enc` is the committed blob. `HOMES_DATA_KEY` and `HOME_ID_SALT` never
+go in git, PR text, or screenshots. Do not re-introduce a plaintext `_treat-homes.js`
+data dump, `cfg.open` on the pin maps, or assessor parcel numbers (AINs) in scripts.
 
 **Never slice a string containing emoji by character count.**
 Compound emoji (like 🧑‍🌾) span multiple units, and cutting one in half produces
