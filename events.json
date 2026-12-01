@@ -1,125 +1,7 @@
 {
-  "generatedAt": "2026-12-01T01:59:58.141Z",
+  "generatedAt": "2026-12-01T22:36:05.064Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Wolfcreek Brewery Trivia Night",
-      "url": "https://calendar.santaclarita.gov/event/wolfcreek-brewery-trivia-night",
-      "start": "2026-11-30T00:00",
-      "dates": [
-        "2026-11-30T00:00"
-      ],
-      "repeats": 0,
-      "venue": null,
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Fore Newhall Charity Open",
-      "url": "https://calendar.santaclarita.gov/event/fore-newhall-charity-open",
-      "start": "2026-11-30T10:00",
-      "dates": [
-        "2026-11-30T10:00"
-      ],
-      "repeats": 0,
-      "venue": "Oaks Club at Valencia",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "250",
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Teen Experience (Afterschool)",
-      "url": "https://calendar.santaclarita.gov/event/teen-experience-afterschool",
-      "start": "2026-11-30T15:00",
-      "dates": [
-        "2026-11-30T15:00"
-      ],
-      "repeats": 0,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "teens"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Youth Afterschool Program",
-      "url": "https://calendar.santaclarita.gov/event/youth-afterschool-program-328",
-      "start": "2026-11-30T15:00",
-      "dates": [
-        "2026-11-30T15:00"
-      ],
-      "repeats": 0,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Line Dancing",
-      "url": "https://calendar.santaclarita.gov/event/line-dancing-4264",
-      "start": "2026-11-30T16:00",
-      "dates": [
-        "2026-11-30T16:00"
-      ],
-      "repeats": 0,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Holiday Gift Wrapping",
-      "url": "https://www.valenciatowncenter.com/event/46729-holiday-gift-wrapping",
-      "start": "2026-11-30T16:00",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "teens"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-12-01T01:59:58.140Z"
-    },
-    {
-      "title": "Community Jazz Band: College Of The Canyons Music",
-      "url": "https://pac.canyons.edu/shows/doo-wop.php",
-      "start": "2026-11-30T19:00",
-      "venue": "Santa Clarita Performing Arts Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Performing Arts Center",
-      "added": "2026-09-03T04:32:35.375Z"
-    },
     {
       "title": "Spice Travels!",
       "url": "https://santaclarita.librarycalendar.com/event/placeheld-spice-travels-36269",
@@ -172,24 +54,6 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Valencia TAB",
-      "url": "https://santaclarita.librarycalendar.com/event/valencia-tab-26816",
-      "start": "2026-12-01T16:30",
-      "venue": "Valencia Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-01T16:30"
-      ],
-      "added": "2026-11-19T13:03:27.051Z"
     },
     {
       "title": "Work In Progress Writing Club",
@@ -1136,6 +1000,23 @@
         "2026-12-08T15:30"
       ],
       "added": "2026-11-29T13:22:15.339Z"
+    },
+    {
+      "title": "Read to a Dog",
+      "url": "https://santaclarita.librarycalendar.com/event/read-dog-31633",
+      "start": "2026-12-08T16:00",
+      "venue": "Old Town Newhall Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-08T16:00"
+      ],
+      "added": "2026-12-01T22:36:05.063Z"
     },
     {
       "title": "Retinal Imaging Meeting",
