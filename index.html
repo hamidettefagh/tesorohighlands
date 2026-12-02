@@ -281,7 +281,11 @@
       } else if (rh != null && rh < 15) {
         lvl = "Elevated";
       }
-      var windTxt = wind != null ? Math.round(wind) + " mph" : "—";
+      // When the gusts are the story (25 mph and up, the number the wet-day tile uses), they
+      // take the place of the steady wind. "Elevated" used to sit over "18 mph wind" on a
+      // day it was 38 mph gusts that had raised it. About the same length either way, so
+      // the tile keeps its height.
+      var windTxt = gust != null && gust >= 25 ? "Gusts " + Math.round(gust) + " mph" : (wind != null ? Math.round(wind) + " mph" : "—") + " wind";
       var rhTxt = rh != null ? Math.round(rh) + "%" : "—";
       var src = (tx && (tx.rh != null || tx.windMph != null || tx.tempF != null)) ? "neighbor station" : "modeled";
       if (src === "neighbor station" && tx.ageSec >= 600) src += " · " + Math.round(tx.ageSec / 60) + " min old";
@@ -305,7 +309,7 @@
       }
       // Green is reserved for rain — Normal is baseline, not good news.
       cell.className = "tcell" + (lvl === "Extreme" ? " danger" : lvl === "Elevated" ? " caution" : rain ? " ok" : "");
-      $("#tdFw").innerHTML = '<b class="tbig">' + lvl + '</b><span class="tsub">' + rain + windTxt + " wind · " + rhTxt + ' humidity <span class="tsrc">· ' + src + "</span></span>";
+      $("#tdFw").innerHTML = '<b class="tbig">' + lvl + '</b><span class="tsub">' + rain + windTxt + " · " + rhTxt + ' humidity <span class="tsrc">· ' + src + "</span></span>";
       asofDone(true);
     }).catch(function () { $("#tdFw").textContent = "unavailable right now"; asofDone(false); });
 

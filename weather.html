@@ -44,6 +44,20 @@
   .wxhero .feel{font-size:13px;color:var(--ink-2);margin-top:2px;}
   .wxhero .cond{font-size:13.5px;color:var(--ink);margin-top:4px;font-weight:560;}
   .wxhero .hilo{font-size:11.5px;color:var(--muted);margin-top:6px;}
+  /* Today's rain beside the temperature on a wet day (2026-12-01): in a storm the rain
+     leads the page, which is what Alex's pull request #4 asked for. That corner is empty
+     on a dry day and the block is shorter than the temperature next to it, so the card
+     is the same height wet or dry. A card under 290px wide inside (a 320px phone, or the
+     two columns at their narrowest) has no room for it: there it is left out, and the
+     rain card below still carries the number. */
+  #wxNow{container-type:inline-size;}
+  .wxhero > div{min-width:0;}
+  .wxrain{flex:none;margin-left:auto;min-height:44px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;text-decoration:none;font-size:12.5px;line-height:1.35;color:var(--ink-2);}
+  .wxrain b{font-size:28px;font-weight:720;letter-spacing:-0.02em;line-height:1;color:var(--rain);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .wxrain b small{font-size:14px;font-weight:640;letter-spacing:0;}
+  .wxrain span{margin-top:6px;}
+  .wxrain em{font-style:normal;font-weight:640;color:var(--ink);}
+  @container (max-width:289px){.wxrain{display:none;}}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
   .chip{font-size:11px;font-weight:600;color:var(--ink-2);background:var(--neu-bg);border:1px solid var(--line-2);border-radius:999px;padding:4px 9px;white-space:nowrap;}
   .chip.uv{color:#111417;border-color:transparent;}
@@ -435,13 +449,22 @@ function filterHourly24(hourly){
   return hourly.filter(h=>h.time>=now-1800&&h.time<=end).slice(0,24);
 }
 
-function renderWx(fc){
+function renderWx(fc, rain){
   const el=$("#wxNow");
   const cur=fc&&fc.ok&&fc.current&&!fc.currentStale?fc.current:null;
   if(!cur||cur.tempF==null||!Number.isFinite(cur.tempF)){
     el.innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>';
     return;
   }
+  // On a wet day, today's rain sits beside the temperature and opens the rain card below.
+  // The station's own total if it is answering, otherwise the one the forecast feed carries.
+  const rt=rain&&rain.ok&&rain.today?rain.today:null;
+  const wetIn=rt&&rt.in!=null?rt.in:cur.precipTodayIn;
+  const rainCard=$("#rainNow"), toCard=rainCard&&!rainCard.hidden;
+  const lead=!(wetIn>=0.01)?"":
+    (toCard?'<a class="wxrain" href="#rainNow">':'<div class="wxrain">')+
+    '<b>'+fmtRain(wetIn)+'<small> in</small></b><span>rain today</span>'+(rt&&rt.rainingNow?'<em>Raining now</em>':"")+
+    (toCard?'</a>':'</div>');
   const hl=todayHighLow(fc.daily);
   const uv=uvClass(cur.uv);
   const chips=[];
@@ -461,7 +484,7 @@ function renderWx(fc){
     (cur.feelsLikeF!=null?'<div class="feel">Feels like '+Math.round(cur.feelsLikeF)+'°</div>':"")+
     (cur.conditions?'<div class="cond">'+esc(cur.conditions)+'</div>':"")+
     (hl?'<div class="hilo">Today '+hl.lo+'° / '+hl.hi+'°</div>':"")+
-    '</div></div>'+
+    '</div>'+lead+'</div>'+
     (chips.length?'<div class="chips">'+chips.map(c=>c.startsWith("<")?c:'<span class="chip">'+c+'</span>').join("")+'</div>':"")+
     (cur.obsTime?'<div class="aqi-note">'+esc(timeAgo(cur.obsTime*1000))+' · from the backyard station</div>':"");
 }
@@ -780,8 +803,10 @@ function renderDaily(fc, rain){
 // forecast bands. Drawn together because the rain card and today's forecast amount each
 // need both feeds.
 function renderStation(fc, rain){
-  try { renderWx(fc); } catch (e) { $("#wxNow").innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>'; }
+  // The rain card first: out of season it un-hides itself when rain has fallen, and the
+  // weather card links to it only when it is there.
   try { renderRain(rain, fc); } catch (e) { $("#rainNow").innerHTML='<p class="ey">Rain here</p><div class="band-unavail">Rain totals unavailable</div>'; }
+  try { renderWx(fc, rain); } catch (e) { $("#wxNow").innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>'; }
   try { renderHourChart(fc); } catch (e) { $("#hourChart").innerHTML='<div class="band-unavail">Hour-by-hour chart unavailable</div>'; }
   try { renderHourly(fc); } catch (e) { $("#hourlyBand").innerHTML='<div class="band-unavail">Hourly forecast unavailable</div>'; }
   try { renderDaily(fc, rain); } catch (e) { $("#dailyBand").innerHTML='<div class="band-unavail">10-day forecast unavailable</div>'; }
