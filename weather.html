@@ -701,10 +701,11 @@ function renderHourChart(fc){
   const rows=fc&&fc.ok&&fc.hourly?filterHourly24(fc.hourly):[];
   if(rows.length<6){ el.innerHTML='<div class="band-unavail">Hour-by-hour chart unavailable</div>'; return; }
   const W=240, H=46, n=rows.length, step=W/n;
-  // Rain: bars against at least a tenth of an inch an hour, so drizzle does not draw
-  // like a downpour.
+  // Rain: bars against at least a quarter inch an hour, so light rain draws low and only
+  // a downpour fills the plot. (At a tenth of an inch, the first live evening's 0.05 to
+  // 0.09 in an hour stood as tall as the 0.6 of the night before.)
   const rain=rows.map(h=>h.precipIn>0?h.precipIn:0);
-  const rTop=Math.max(0.1, ...rain), rSum=Math.round(rain.reduce((a,b)=>a+b,0)*100)/100;
+  const rTop=Math.max(0.25, ...rain), rSum=Math.round(rain.reduce((a,b)=>a+b,0)*100)/100;
   let rPeak=0; rain.forEach((v,i)=>{ if(v>rain[rPeak]) rPeak=i; });
   const rainSay=rSum<0.01?"none expected":rSum<0.1?"under 0.1 in":"about "+fmtFc(rSum)+(rain[rPeak]>=0.03?", heaviest near "+LA.hour(rows[rPeak].time):"");
   const bars=rain.map((v,i)=>{
