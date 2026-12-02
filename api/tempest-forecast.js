@@ -113,6 +113,7 @@ function mapHourly(items) {
     }
     addNum(row, "precipIn", h.precip);
     addNum(row, "windMph", h.wind_avg, roundWind);
+    addNum(row, "gustMph", h.wind_gust, roundWind); // for the hour-by-hour chart on /weather
     addNum(row, "uv", h.uv);
     return row;
   });

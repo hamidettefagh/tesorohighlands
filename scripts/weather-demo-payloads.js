@@ -62,6 +62,7 @@ function demoHistory() {
 //   storm    the first hour of a 4-inch day, modeled on December 1, 2026
 //   after    the day after that storm, with showers still around
 //   dry      rainy season, but no rain behind us or ahead
+//   wind     a dry Santa Ana day: gusts in the 40s that ease by morning, no rain
 //   down     the rain feed is failing (the forecast still answers)
 // Each day is [icon, high, low, chance of rain, inches].
 const STORM_HOURS = [0.09, 0.08, 0.17, 0.25, 0.4, 0.55, 0.6, 0.45, 0.35, 0.3, 0.25, 0.2, 0.2, 0.15, 0.12, 0.1, 0.08, 0.05, 0.04, 0.03, 0.02, 0.01, 0, 0];
@@ -80,7 +81,8 @@ const SCENES = {
     current: { conditions: "Heavy Rain", icon: "rainy", tempF: 57, feelsLikeF: 57, rh: 98, windMph: 4, gustMph: 7, wdir: 114, uv: 0, pressureMb: 1005.8, dewpointF: 56, pressureTrend: "falling" },
     hour: function (i) {
       const r = STORM_HOURS[i] || 0;
-      return { icon: r >= 0.15 ? "thunderstorm" : r > 0 ? "rainy" : "cloudy", conditions: r >= 0.15 ? "Thunderstorms Likely" : r > 0 ? "Rain Likely" : "Cloudy", temp: 57 - Math.round(i / 6), pop: r >= 0.05 ? 95 : r > 0 ? 70 : 25, rain: r };
+      const w = Math.round(9 + 9 * Math.exp(-Math.pow((i - 6) / 5, 2)));
+      return { icon: r >= 0.15 ? "thunderstorm" : r > 0 ? "rainy" : "cloudy", conditions: r >= 0.15 ? "Thunderstorms Likely" : r > 0 ? "Rain Likely" : "Cloudy", temp: 57 - Math.round(i / 6), pop: r >= 0.05 ? 95 : r > 0 ? 70 : 25, rain: r, wind: w, gust: Math.round(w * 2.1) };
     },
     days: [["thunderstorm", 57, 53, 100, 4.49], ["rainy", 63, 48, 70, 0.03], ["possibly-rainy-day", 60, 47, 30, 0], ["thunderstorm", 57, 45, 50, 0.06], ["clear-day", 60, 40, 0, 0],
       ["partly-cloudy-day", 58, 40, 10, 0], ["clear-day", 59, 40, 0, 0], ["clear-day", 61, 40, 0, 0], ["clear-day", 61, 41, 0, 0], ["clear-day", 62, 42, 0, 0]],
@@ -101,6 +103,16 @@ const SCENES = {
     hour: function (i) { return { icon: "clear-day", conditions: "Clear", temp: 62 + Math.round(8 * Math.sin((i - 4) / 4)), pop: 0, rain: 0 }; },
     days: [["clear-day", 72, 45, 0, 0], ["clear-day", 74, 46, 0, 0], ["clear-day", 75, 47, 0, 0], ["partly-cloudy-day", 71, 46, 5, 0], ["clear-day", 70, 44, 0, 0],
       ["clear-day", 72, 45, 0, 0], ["clear-day", 73, 46, 0, 0], ["clear-day", 74, 47, 0, 0], ["clear-day", 73, 46, 0, 0], ["clear-day", 72, 45, 0, 0]],
+    rain: { today: 0, lastHour: 0, minutes: 0, raining: false, past: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], season: 1.85, rainDays: 8, lastRain: [19, 0.31] }
+  },
+  wind: {
+    current: { conditions: "Windy", icon: "windy", tempF: 74, feelsLikeF: 72, rh: 9, windMph: 28, gustMph: 44, wdir: 40, uv: 5, pressureMb: 1022, dewpointF: 12, pressureTrend: "rising" },
+    hour: function (i) {
+      const w = Math.round(i < 14 ? 26 - i * 0.3 : Math.max(8, 22 - (i - 14) * 2.2));
+      return { icon: i < 14 ? "windy" : "clear-day", conditions: i < 14 ? "Windy" : "Clear", temp: 70 + Math.round(7 * Math.sin((i - 3) / 4)), pop: 0, rain: 0, wind: w, gust: Math.round(w * 1.65) };
+    },
+    days: [["windy", 78, 52, 0, 0], ["clear-day", 80, 50, 0, 0], ["clear-day", 79, 49, 0, 0], ["clear-day", 76, 48, 0, 0], ["clear-day", 74, 47, 0, 0],
+      ["clear-day", 73, 46, 0, 0], ["clear-day", 72, 45, 0, 0], ["partly-cloudy-day", 70, 45, 10, 0], ["clear-day", 71, 45, 0, 0], ["clear-day", 72, 46, 0, 0]],
     rain: { today: 0, lastHour: 0, minutes: 0, raining: false, past: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], season: 1.85, rainDays: 8, lastRain: [19, 0.31] }
   }
 };
@@ -126,7 +138,8 @@ function demoForecast(name) {
       feelsLikeF: h.temp - 1,
       precipProbability: h.pop,
       precipIn: h.rain,
-      windMph: 4 + (i % 5),
+      windMph: h.wind != null ? h.wind : 4 + (i % 5),
+      gustMph: h.gust != null ? h.gust : 9 + (i % 5),
       uv: i >= 8 && i <= 16 ? Math.max(0, 9 - Math.abs(i - 13)) : 0
     });
   }

@@ -137,6 +137,20 @@
 .rlink{display:inline-flex;align-items:center;min-height:40px;font-size:13.5px;font-weight:600;color:var(--accent);}
 #rainNow:has(> .band-unavail){min-height:465px;}
 @media(min-width:680px){#rainNow:has(> .band-unavail){min-height:273px;}}
+/* The next 24 hours at a glance: rain by the hour as bars, wind as a line with the gusts
+   shaded above it. One plot, two sentences, always the same height. */
+.hchart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;box-shadow:var(--shadow);margin:0 0 10px;}
+.hchart:has(> .band-unavail){min-height:160px;}
+.hsay{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink-2);min-height:19px;}
+.hsay b{color:var(--ink);font-weight:640;margin-right:3px;}
+.hplot{display:block;width:100%;height:46px;margin:8px 0 4px;border-bottom:2px solid var(--line);color:var(--ink-2);overflow:visible;}
+.hplot rect{fill:var(--rain);}
+.hplot polygon{fill:currentColor;fill-opacity:.13;}
+.hplot polyline{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+.hticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.3;}
+.hcap{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4;}
+/* On a narrow phone the note under the plot takes two lines. */
+@media(max-width:359px){.hchart:has(> .band-unavail){min-height:177px;}}
 /* Inches of rain under each hour and each day of the forecast. The line is always there,
    empty on a dry hour, so a wet forecast is the same height as a dry one. */
 .hcell .amt,.dcell .amt{font-size:12.5px;font-weight:640;color:var(--rain);margin-top:2px;min-height:1.3em;line-height:1.3;white-space:nowrap;}
@@ -220,6 +234,7 @@
   <section id="hourly">
     <div class="sechead"><h2>Next 24 hours</h2><div class="line"></div></div>
     <p class="fcsub">A neighborhood forecast — not a reading from the backyard station.</p>
+    <div class="hchart" id="hourChart"><div class="band-unavail">Loading…</div></div>
     <div id="hourlyBand"><div class="band-unavail">Loading…</div></div>
   </section>
 
@@ -265,7 +280,7 @@
     <b>Sources.</b> Right-now weather is a backyard WeatherFlow Tempest in Tesoro Highlands.
     Air quality is a backyard PurpleAir, shown as EPA-corrected US AQI; when it's down or fails its quality check, the nearest EPA monitor stands in.
     Rain totals are measured by that same station. WeatherFlow checks each day&rsquo;s total against radar and nearby gauges and may adjust it, so a recent day can change a little; <a href="https://pw.lacounty.gov/core-service-areas/water-resources/precipitation/" target="_blank" rel="noopener">LA County&rsquo;s official rain gauges ↗</a> are there to compare.
-    The 24-hour and 10-day bands, and every &ldquo;still to come&rdquo; amount, are WeatherFlow&rsquo;s Better Forecast for that same station — a model, not something the sensors measured.
+    The 24-hour chart and bands, the 10-day band, and every forecast amount are WeatherFlow&rsquo;s Better Forecast for that same station — a model, not something the sensors measured.
     Alerts under the title are from the National Weather Service.
     For fires, evacuation, and official alerts, see <a href="/fire">Fire &amp; Emergency</a>.
   </div>
@@ -676,6 +691,49 @@ function renderAqi(pa, hist, an){
     floor;
 }
 
+// ---- The next 24 hours at a glance ----
+// Rain by the hour as bars and wind as a line, with the gusts shaded above it, on one
+// plot. The sentences carry the numbers; the plot shows when. The chart, and the wish to
+// see wind here at all, came from Alex's pull request #4. It is always drawn, calm or
+// stormy, so it is one height and nothing below it moves.
+function renderHourChart(fc){
+  const el=$("#hourChart"); if(!el) return;
+  const rows=fc&&fc.ok&&fc.hourly?filterHourly24(fc.hourly):[];
+  if(rows.length<6){ el.innerHTML='<div class="band-unavail">Hour-by-hour chart unavailable</div>'; return; }
+  const W=240, H=46, n=rows.length, step=W/n;
+  // Rain: bars against at least a tenth of an inch an hour, so drizzle does not draw
+  // like a downpour.
+  const rain=rows.map(h=>h.precipIn>0?h.precipIn:0);
+  const rTop=Math.max(0.1, ...rain), rSum=Math.round(rain.reduce((a,b)=>a+b,0)*100)/100;
+  let rPeak=0; rain.forEach((v,i)=>{ if(v>rain[rPeak]) rPeak=i; });
+  const rainSay=rSum<0.01?"none expected":rSum<0.1?"under 0.1 in":"about "+fmtFc(rSum)+(rain[rPeak]>=0.03?", heaviest near "+LA.hour(rows[rPeak].time):"");
+  const bars=rain.map((v,i)=>{
+    if(!v) return "";
+    const h=Math.max(2, v/rTop*(H-3));
+    return '<rect x="'+(i*step+1).toFixed(1)+'" y="'+(H-h).toFixed(1)+'" width="'+(step-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1"/>';
+  }).join("");
+  // Wind: against at least 30 mph, so a breeze stays low on the plot.
+  const wind=rows.map(h=>h.windMph>0?h.windMph:0), gust=rows.map((h,i)=>h.gustMph>wind[i]?h.gustMph:wind[i]);
+  const wTop=Math.max(30, ...gust);
+  let gPeak=0; gust.forEach((v,i)=>{ if(v>gust[gPeak]) gPeak=i; });
+  const gMax=Math.round(gust[gPeak]);
+  let lastStrong=-1; gust.forEach((v,i)=>{ if(v>=25) lastStrong=i; });
+  const windSay=gMax<15?"light, gusts under 15 mph"
+    :gMax<25?"gusts to "+gMax+" mph near "+LA.hour(rows[gPeak].time)
+    :lastStrong>=n-1?"gusts to "+gMax+" mph, all 24 hours"
+    :"gusts to "+gMax+" mph until about "+LA.hour(rows[lastStrong].time+3600);
+  const x=i=>(i*step+step/2).toFixed(1), y=v=>(H-1-v/wTop*(H-4)).toFixed(1);
+  const band="0,"+H+" 0,"+y(gust[0])+" "+gust.map((v,i)=>x(i)+","+y(v)).join(" ")+" "+W+","+y(gust[n-1])+" "+W+","+H;
+  const line="0,"+y(wind[0])+" "+wind.map((v,i)=>x(i)+","+y(v)).join(" ")+" "+W+","+y(wind[n-1]);
+  const ticks=[0, Math.round((n-1)/3), Math.round(2*(n-1)/3), n-1].map(i=>'<span>'+esc(LA.hour(rows[i].time))+'</span>').join("");
+  el.innerHTML=
+    '<p class="hsay"><b>Rain</b> '+esc(rainSay)+'</p>'+
+    '<p class="hsay"><b>Wind</b> '+esc(windSay)+'</p>'+
+    '<svg class="hplot" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+band+'"/>'+bars+'<polyline points="'+line+'"/></svg>'+
+    '<div class="hticks" aria-hidden="true">'+ticks+'</div>'+
+    '<p class="hcap">Bars are rain. The line is wind, with gusts shaded.</p>';
+}
+
 function renderHourly(fc){
   const el=$("#hourlyBand");
   const rows=fc&&fc.ok&&fc.hourly?filterHourly24(fc.hourly):[];
@@ -723,6 +781,7 @@ function renderDaily(fc, rain){
 function renderStation(fc, rain){
   try { renderWx(fc); } catch (e) { $("#wxNow").innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>'; }
   try { renderRain(rain, fc); } catch (e) { $("#rainNow").innerHTML='<p class="ey">Rain here</p><div class="band-unavail">Rain totals unavailable</div>'; }
+  try { renderHourChart(fc); } catch (e) { $("#hourChart").innerHTML='<div class="band-unavail">Hour-by-hour chart unavailable</div>'; }
   try { renderHourly(fc); } catch (e) { $("#hourlyBand").innerHTML='<div class="band-unavail">Hourly forecast unavailable</div>'; }
   try { renderDaily(fc, rain); } catch (e) { $("#dailyBand").innerHTML='<div class="band-unavail">10-day forecast unavailable</div>'; }
 }

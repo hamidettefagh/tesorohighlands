@@ -124,4 +124,11 @@ if (wetOut.daily[2].precipIn !== 0) throw new Error("a dry day with hourly rows 
 if (wetOut.daily[3].precipIn !== undefined) throw new Error("a day with no hourly rows has no amount");
 if (out.daily[0].precipIn !== undefined) throw new Error("no hourly rows in that day: no amount");
 
+// ---- hourly gusts, for the hour-by-hour chart (2026-12-01)
+const gusty = JSON.parse(JSON.stringify(raw));
+gusty.forecast.hourly[0].wind_gust = 31.26;
+const gustOut = mapForecast(gusty);
+if (gustOut.hourly[0].gustMph !== 31.3) throw new Error("hourly gust: " + gustOut.hourly[0].gustMph);
+if (out.hourly[0].gustMph !== undefined) throw new Error("no gust given: no gust field");
+
 console.log("tempest-forecast.test.mjs ok");
