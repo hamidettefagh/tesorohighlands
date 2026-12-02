@@ -1,111 +1,7 @@
 {
-  "generatedAt": "2026-12-01T22:36:05.064Z",
+  "generatedAt": "2026-12-02T21:31:41.551Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Spice Travels!",
-      "url": "https://santaclarita.librarycalendar.com/event/placeheld-spice-travels-36269",
-      "start": "2026-12-01T09:00",
-      "venue": "Old Town Newhall Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-01T09:00"
-      ],
-      "added": "2026-11-19T13:03:27.051Z"
-    },
-    {
-      "title": "Teen Experience (Afterschool)",
-      "url": "https://calendar.santaclarita.gov/event/teen-experience-afterschool",
-      "start": "2026-12-01T15:00",
-      "dates": [
-        "2026-12-01T15:00"
-      ],
-      "repeats": 0,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "teens"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Youth Afterschool Program",
-      "url": "https://calendar.santaclarita.gov/event/youth-afterschool-program-328",
-      "start": "2026-12-01T15:00",
-      "dates": [
-        "2026-12-01T15:00"
-      ],
-      "repeats": 0,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Work In Progress Writing Club",
-      "url": "https://santaclarita.librarycalendar.com/event/work-progress-writing-club-36341",
-      "start": "2026-12-01T17:30",
-      "venue": "Old Town Newhall Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-01T17:30",
-        "2026-12-15T17:30"
-      ],
-      "repeats": 1,
-      "added": "2026-11-19T13:03:27.051Z"
-    },
-    {
-      "title": "Open Mic Night @ Route 66",
-      "url": "https://calendar.santaclarita.gov/event/open-mic-night-route-66",
-      "start": "2026-12-01T18:00",
-      "dates": [
-        "2026-12-01T18:00"
-      ],
-      "repeats": 0,
-      "venue": "Route 66 Classic Grill",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-11-28T03:20:31.991Z"
-    },
-    {
-      "title": "Santa Clarita Social Club Monthly | Foodies + New Friends",
-      "url": "https://www.eventbrite.com/e/santa-clarita-social-club-monthly-foodies-new-friends-tickets-1992160276013",
-      "start": "2026-12-01T19:00",
-      "venue": "Restaurant of the Month",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$12.51",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-11-05T12:19:18.682Z"
-    },
     {
       "title": "Play N Learn",
       "url": "https://calendar.santaclarita.gov/event/play-n-learn-2944",
@@ -880,20 +776,6 @@
       "added": "2026-11-20T07:16:59.302Z"
     },
     {
-      "title": "Chanukah Festival",
-      "url": "https://www.valenciatowncenter.com/event/46699-chanukah",
-      "start": "2026-12-06T17:00",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-11-30T08:19:10.018Z"
-    },
-    {
       "title": "A Holiday To Remember: Santa Clarita Master Chorale",
       "url": "https://pac.canyons.edu/shows/holiday-remember.php",
       "start": "2026-12-06T19:00",
@@ -1045,6 +927,44 @@
       ],
       "source": "SC Performing Arts Center",
       "added": "2026-09-03T04:32:35.375Z"
+    },
+    {
+      "title": "Cuenta Cuentos",
+      "url": "https://santaclarita.librarycalendar.com/event/cuenta-cuentos-36305",
+      "start": "2026-12-09T09:30",
+      "venue": "Old Town Newhall Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers",
+        "kids"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-09T09:30",
+        "2026-12-16T09:30"
+      ],
+      "repeats": 1,
+      "added": "2026-12-02T21:31:41.550Z"
+    },
+    {
+      "title": "Teen Crafts and Stuff: Sew What?! Tote Bags",
+      "url": "https://santaclarita.librarycalendar.com/event/teen-crafts-and-stuff-sew-what-tote-bags-37501",
+      "start": "2026-12-09T16:00",
+      "venue": "Old Town Newhall Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-09T16:00"
+      ],
+      "added": "2026-12-02T21:31:41.550Z"
     },
     {
       "title": "Studio Jazz Ensemble: College Of The Canyons Music",
