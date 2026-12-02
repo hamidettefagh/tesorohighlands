@@ -37,7 +37,7 @@ is this site.
 *(Live copy: [tesorohighlands.com/stack.svg](https://tesorohighlands.com/stack.svg))*
 
 Plain HTML/CSS/JS. No framework, no build step, no bundler. **Four** Vercel serverless
-route handlers under `api/` (`calfire`, `purpleair`, `tempest`, `tempest-forecast`), plus
+route handlers under `api/` (`calfire`, `purpleair`, `tempest`, `tempest-forecast`, `tempest-rain`), plus
 shared `api/_epa.js` (not a route). Data refreshes come from scheduled GitHub Actions
 that commit JSON back to the repo, which redeploys the site. Everything a visitor's
 browser fetches is either a static file, a proxied government API, or one of those
@@ -90,7 +90,8 @@ api/purpleair.js      neighbor PurpleAir — EPA-corrected 10-min AQI (Fire/nav)
                       (needs PURPLEAIR_API_KEY + PURPLEAIR_SENSOR_INDEX on Vercel)
 api/tempest.js        neighbor Tempest fire weather
                       (needs TEMPEST_TOKEN + TEMPEST_STATION_ID on Vercel)
-api/tempest-forecast.js  WeatherFlow Better Forecast hourly + 10-day (/weather)
+api/tempest-forecast.js  WeatherFlow Better Forecast hourly + 10-day, with inches per day (/weather)
+api/tempest-rain.js   rain the station has measured: today, the last 14 days, the season (/weather)
 api/_epa.js           shared EPA ATM correction math (used by purpleair.js)
 api/business.js       neighbor-owned businesses: submissions, the approval queue, the public list
 api/_kv.js            the Upstash Redis store (and its in-memory stand-in) shared by business.js, treats.js and lights.js
@@ -167,6 +168,8 @@ cleanly and commit nothing. The PurpleAir history job needs `PURPLEAIR_API_KEY` 
 | Air quality (US AQI) on Fire / Home / nav | **Neighbor PurpleAir** EPA-corrected 10-min (`primary.aqi`), then EPA AirNow, Open-Meteo fallback | **Live** (`/api/purpleair`) |
 | Air quality on `/weather` | **Backyard PurpleAir** EPA Oct 2021 ATM 60-min (`primary.aqiEpa`), or the nearest EPA AirNow monitor when the sensor is down or fails its confidence check; 24h sparkline from `purpleair-history.json`, dropping hours where the sensor's two counters disagree (>5 µg/m³ and >70%) | **Live** + **Auto** history |
 | Backyard weather now (`/weather`) | Neighbor **Tempest** via WeatherFlow (`/api/tempest-forecast` current block) | **Live** (needs `TEMPEST_TOKEN` + `TEMPEST_STATION_ID`) |
+| Rain measured (`/weather`, Home) | The same **Tempest**: its live reading plus its daily history (`/api/tempest-rain`) | **Live** (same two secrets) |
+| Weather alerts on `/weather` | National Weather Service, `api.weather.gov` | **Live**, no key |
 | Hourly + 10-day forecast (`/weather`) | WeatherFlow **Better Forecast** model for that station — labeled forecast, not measured | **Live** (same Tempest keys) |
 | Fire weather (wind, gusts, humidity, temp) | **Neighbor Tempest** near Tesoro Highlands, Open-Meteo as fallback + 7-day outlook | **Live** (`/api/tempest`) |
 | Active alerts (Red Flag, heat, wind, smoke) | NWS `api.weather.gov` | **Live**, no key |

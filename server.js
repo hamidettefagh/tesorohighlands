@@ -3,7 +3,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const { demoPurpleair, demoHistory, demoForecast } = require("./scripts/weather-demo-payloads.js");
+const { demoPurpleair, demoHistory, demoForecast, demoRain, demoStation } = require("./scripts/weather-demo-payloads.js");
 
 // Halloween treat map and holiday lights map APIs, with an in-memory store so
 // /treats and /lights work locally. Local-only codes: TREAT_CODE (default
@@ -58,8 +58,16 @@ http
     if (p === "/api/business") return bizApi(req, res);
     if (p === "/api/power") return powerApi(req, res);
     if (!liveFeeds) {
+      // Which weather to pretend it is: ?demo=storm (or after, dry, down) on the page that
+      // asked, or WEATHER_DEMO for every request. See scripts/weather-demo-payloads.js.
+      let demo = process.env.WEATHER_DEMO || "";
+      try { demo = new URL(req.headers.referer || "http://x/").searchParams.get("demo") || demo; } catch (e) {}
       if (p === "/api/purpleair") return sendJson(res, demoPurpleair());
-      if (p === "/api/tempest-forecast") return sendJson(res, demoForecast());
+      if (p === "/api/tempest-forecast") return sendJson(res, demoForecast(demo));
+      if (p === "/api/tempest-rain") return sendJson(res, demoRain(demo));
+      // The station snapshot stays a 404 here unless a scenario is named, so Home and Fire
+      // keep showing their model fallback the way they always have locally.
+      if (p === "/api/tempest" && demo) return sendJson(res, demoStation(demo));
       if (p === "/purpleair-history.json") return sendJson(res, demoHistory());
     }
     if (p === "/" || p === "") p = "/index.html";

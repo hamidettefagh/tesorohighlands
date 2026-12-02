@@ -2,6 +2,8 @@
 //
 // Fetches neighbor-station forecast server-side (token has no browser CORS).
 // Returns trimmed current + hourly + daily without station identity or coordinates.
+// Rain measured so far (today, the last 14 days, the season) is a separate endpoint:
+// api/tempest-rain.js.
 
 const MAX_AGE_SEC = 30 * 60;
 
@@ -72,9 +74,13 @@ function mapCurrent(cc, isOnline) {
   const precipMinutes = num(cc.precip_minutes_local_day);
   if (precipMinutes != null) current.precipMinutesToday = Math.floor(precipMinutes);
 
-  if (!cc.is_precip_local_day_rain_check) {
-    addNum(current, "precipTodayIn", cc.precip_accum_local_day);
-  }
+  // Today's rain, always. This used to be dropped whenever WeatherFlow's Rain Check had
+  // touched the number, and for this station that is every rainy day: the page showed no
+  // rain total through the first hours of a 4-inch storm (2026-12-01). The flag is passed
+  // along instead. Rain Check is WeatherFlow's correction against radar and nearby gauges,
+  // and its number is the one the station's owner sees in the app.
+  addNum(current, "precipTodayIn", cc.precip_accum_local_day);
+  if (cc.is_precip_local_day_rain_check) current.precipRainCheck = true;
 
   if (cc.pressure_trend != null) {
     const trend = String(cc.pressure_trend).toLowerCase();
@@ -112,9 +118,33 @@ function mapHourly(items) {
   });
 }
 
-function mapDaily(items) {
+// Forecast rain for each day, in inches. The daily rows carry only a chance of rain; the
+// amounts are in the hourly rows (240 of them, ten days), so each day's total is the sum of
+// its hours. The hourly list starts at the next hour, which makes the first day's number
+// "still to come today", not the whole day. Null when a day has no hourly rows at all.
+function dayPrecip(items, hourly) {
+  const starts = items.map((d) => num(d && d.day_start_local));
+  const hours = Array.isArray(hourly) ? hourly : [];
+  return starts.map((start, i) => {
+    if (start == null) return null;
+    const next = starts[i + 1];
+    const end = next != null && next > start ? next : start + 86400;
+    let sum = 0, n = 0;
+    for (const h of hours) {
+      const t = num(h && h.time);
+      if (t == null || t < start || t >= end) continue;
+      n++;
+      const p = num(h.precip);
+      if (p != null && p > 0) sum += p;
+    }
+    return n ? Math.round(sum * 100) / 100 : null;
+  });
+}
+
+function mapDaily(items, hourly) {
   if (!Array.isArray(items)) return [];
-  return items.map((d) => {
+  const rain = dayPrecip(items, hourly);
+  return items.map((d, i) => {
     const row = {};
     addNum(row, "dayStart", d.day_start_local);
     if (d.icon != null) row.icon = String(d.icon);
@@ -126,6 +156,7 @@ function mapDaily(items) {
     } else {
       row.precipProbability = null;
     }
+    if (rain[i] != null) row.precipIn = rain[i];
     addNum(row, "sunrise", d.sunrise);
     addNum(row, "sunset", d.sunset);
     return row;
@@ -172,7 +203,7 @@ function mapForecast(raw) {
   const { current, currentStale } = mapCurrent(cc, isOnline);
 
   const hourly = mapHourly(forecast.hourly);
-  const daily = mapDaily(forecast.daily);
+  const daily = mapDaily(forecast.daily, forecast.hourly);
 
   return {
     ok: true,

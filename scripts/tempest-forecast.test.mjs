@@ -92,4 +92,36 @@ const emptyForecast = mapForecast({
 });
 if (emptyForecast.ok !== true) throw new Error("empty forecast arrays");
 
+// ---- rain: today's total and forecast inches per day (2026-12-01)
+// Today's rain must come through when WeatherFlow's Rain Check has adjusted it. It used to
+// be dropped then, which hid the total on every rainy day.
+const wet = JSON.parse(JSON.stringify(raw));
+wet.current_conditions.precip_accum_local_day = 0.19;
+wet.current_conditions.is_precip_local_day_rain_check = true;
+const D0 = 1796112000; // midnight Pacific, Tuesday, December 1, 2026
+wet.forecast.daily = [
+  { day_start_local: D0, icon: "thunderstorm", conditions: "Thunderstorms Likely", air_temp_high: 57, air_temp_low: 53, precip_probability: 100 },
+  { day_start_local: D0 + 86400, icon: "rainy", conditions: "Rain Likely", air_temp_high: 63, air_temp_low: 48, precip_probability: 70 },
+  { day_start_local: D0 + 2 * 86400, icon: "clear-day", conditions: "Clear", air_temp_high: 60, air_temp_low: 47, precip_probability: 0 },
+  { day_start_local: D0 + 3 * 86400, icon: "clear-day", conditions: "Clear", air_temp_high: 60, air_temp_low: 47, precip_probability: 0 }
+];
+wet.forecast.hourly = [
+  { time: D0 + 3600, precip_probability: 95, precip: 0.09 },        // 1 AM today
+  { time: D0 + 2 * 3600, precip_probability: 95, precip: 0.17 },
+  { time: D0 + 23 * 3600, precip_probability: 80, precip: 0.3 },    // 11 PM today
+  { time: D0 + 86400, precip_probability: 65, precip: 0.02 },       // midnight belongs to tomorrow
+  { time: D0 + 86400 + 5 * 3600, precip_probability: 20, precip: 0.011 },
+  { time: D0 + 2 * 86400 + 3600, precip_probability: 0, precip: 0 },
+  { time: D0 + 2 * 86400 + 7200, precip_probability: 0 }             // no amount given: counts as none
+];
+const wetOut = mapForecast(wet);
+if (wetOut.current.precipTodayIn !== 0.19) throw new Error("today's rain with Rain Check on");
+if (wetOut.current.precipRainCheck !== true) throw new Error("Rain Check flag");
+if (out.current.precipTodayIn !== 0 || out.current.precipRainCheck !== undefined) throw new Error("a dry day reads 0 with no flag");
+if (wetOut.daily[0].precipIn !== 0.56) throw new Error("today's hours summed: " + wetOut.daily[0].precipIn);
+if (wetOut.daily[1].precipIn !== 0.03) throw new Error("tomorrow's hours summed: " + wetOut.daily[1].precipIn);
+if (wetOut.daily[2].precipIn !== 0) throw new Error("a dry day with hourly rows is 0");
+if (wetOut.daily[3].precipIn !== undefined) throw new Error("a day with no hourly rows has no amount");
+if (out.daily[0].precipIn !== undefined) throw new Error("no hourly rows in that day: no amount");
+
 console.log("tempest-forecast.test.mjs ok");

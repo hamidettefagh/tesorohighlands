@@ -201,7 +201,7 @@
     if (el && open) el.hidden = false;
   })();
   </script>
-  <script src="/nav.js?v=27" defer></script>
+  <script src="/nav.js?v=28" defer></script>
   <script>
   // "Today" digest: air, fire weather, next events — small live glances.
   (function () {
@@ -286,8 +286,25 @@
       var src = (tx && (tx.rh != null || tx.windMph != null || tx.tempF != null)) ? "neighbor station" : "modeled";
       if (src === "neighbor station" && tx.ageSec >= 600) src += " · " + Math.round(tx.ageSec / 60) + " min old";
       var rain = (tx && tx.rainingNow) ? "🌧️ Raining now · " : "";
+      var cell = $("#tdFw").parentNode, lab = cell.querySelector(".tlab"), ico = cell.querySelector("use");
+      // A wet day (2026-12-01): once the station has measured rain today and the air is
+      // still damp, this tile is the day's rain total, and it opens the rain card on
+      // Weather. Fire weather has nothing to say on such a day, and a gusty storm used
+      // to read "Elevated" here with 3.8 inches in the gauge. If the air has dried out
+      // again (under 30% humidity) the fire-weather reading comes back.
+      var rainIn = tx && tx.rainTodayIn != null ? Number(tx.rainTodayIn) : 0;
+      if (rainIn >= 0.01 && !(rh != null && rh < 30)) {
+        var hour = tx.rainLastHourIn != null && tx.rainLastHourIn >= 0.01 ? tx.rainLastHourIn.toFixed(2) + " in over the last hour" : "None in the last hour";
+        var gusty = gust != null && gust >= 25 ? " · gusts " + Math.round(gust) + " mph" : "";
+        cell.className = "tcell"; cell.setAttribute("href", "/weather#rainNow");
+        if (lab) lab.textContent = "Rain today";
+        if (ico) ico.setAttribute("href", "#i-weather");
+        $("#tdFw").innerHTML = '<b class="tbig">' + rainIn.toFixed(2) + ' in</b><span class="tsub">' + hour + gusty + ' <span class="tsrc">· ' + src + "</span></span>";
+        asofDone(true);
+        return;
+      }
       // Green is reserved for rain — Normal is baseline, not good news.
-      $("#tdFw").parentNode.className = "tcell" + (lvl === "Extreme" ? " danger" : lvl === "Elevated" ? " caution" : rain ? " ok" : "");
+      cell.className = "tcell" + (lvl === "Extreme" ? " danger" : lvl === "Elevated" ? " caution" : rain ? " ok" : "");
       $("#tdFw").innerHTML = '<b class="tbig">' + lvl + '</b><span class="tsub">' + rain + windTxt + " wind · " + rhTxt + ' humidity <span class="tsrc">· ' + src + "</span></span>";
       asofDone(true);
     }).catch(function () { $("#tdFw").textContent = "unavailable right now"; asofDone(false); });

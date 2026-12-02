@@ -54,51 +54,104 @@ function demoHistory() {
   };
 }
 
-function demoForecast() {
+// ---- Scenarios -------------------------------------------------------------------------
+// The weather pages change a lot with the weather, so the dummy feeds come in a few kinds.
+// Pick one with ?demo=<name> on the page address (server.js reads it from the Referer), or
+// set WEATHER_DEMO for every request:
+//   (none)   a warm, mostly sunny week with one small shower: the everyday look
+//   storm    the first hour of a 4-inch day, modeled on December 1, 2026
+//   after    the day after that storm, with showers still around
+//   dry      rainy season, but no rain behind us or ahead
+//   down     the rain feed is failing (the forecast still answers)
+// Each day is [icon, high, low, chance of rain, inches].
+const STORM_HOURS = [0.09, 0.08, 0.17, 0.25, 0.4, 0.55, 0.6, 0.45, 0.35, 0.3, 0.25, 0.2, 0.2, 0.15, 0.12, 0.1, 0.08, 0.05, 0.04, 0.03, 0.02, 0.01, 0, 0];
+const SCENES = {
+  "": {
+    current: { conditions: "Partly cloudy", icon: "partly-cloudy-day", tempF: 89, feelsLikeF: 87, rh: 28, windMph: 6.2, gustMph: 11.4, wdir: 225, uv: 8, pressureMb: 1011, dewpointF: 51, pressureTrend: "falling" },
+    hour: function (i) {
+      const icons = ["clear-day", "clear-day", "partly-cloudy-day", "partly-cloudy-day", "partly-cloudy-day", "cloudy", "possibly-rainy-day", "rainy"];
+      return { icon: icons[i % 8], conditions: i % 8 === 7 ? "Rain likely" : "Partly cloudy", temp: 78 + Math.round(10 * Math.sin((i - 4) / 4)), pop: i % 8 === 7 ? 55 : i % 8 === 6 ? 30 : 5, rain: i % 8 === 7 ? 0.04 : 0 };
+    },
+    days: [["clear-day", 97, 68, 0, 0], ["clear-day", 99, 70, 0, 0], ["partly-cloudy-day", 95, 67, 10, 0], ["possibly-rainy-day", 88, 64, 40, 0.12], ["cloudy", 86, 63, 20, 0],
+      ["clear-day", 92, 65, 0, 0], ["clear-day", 98, 69, 0, 0], ["partly-cloudy-day", 101, 72, 5, 0], ["clear-day", 100, 71, 0, 0], ["clear-day", 96, 68, 0, 0]],
+    rain: { today: 0, lastHour: 0, minutes: 0, raining: false, past: [0.31, 0.08, 0, 0, 0, 0, 0, 0, 0.02, 0, 0, 0, 0, 0], season: 2.41, rainDays: 9, lastRain: [5, 0.02] }
+  },
+  storm: {
+    current: { conditions: "Heavy Rain", icon: "rainy", tempF: 57, feelsLikeF: 57, rh: 98, windMph: 4, gustMph: 7, wdir: 114, uv: 0, pressureMb: 1005.8, dewpointF: 56, pressureTrend: "falling" },
+    hour: function (i) {
+      const r = STORM_HOURS[i] || 0;
+      return { icon: r >= 0.15 ? "thunderstorm" : r > 0 ? "rainy" : "cloudy", conditions: r >= 0.15 ? "Thunderstorms Likely" : r > 0 ? "Rain Likely" : "Cloudy", temp: 57 - Math.round(i / 6), pop: r >= 0.05 ? 95 : r > 0 ? 70 : 25, rain: r };
+    },
+    days: [["thunderstorm", 57, 53, 100, 4.49], ["rainy", 63, 48, 70, 0.03], ["possibly-rainy-day", 60, 47, 30, 0], ["thunderstorm", 57, 45, 50, 0.06], ["clear-day", 60, 40, 0, 0],
+      ["partly-cloudy-day", 58, 40, 10, 0], ["clear-day", 59, 40, 0, 0], ["clear-day", 61, 40, 0, 0], ["clear-day", 61, 41, 0, 0], ["clear-day", 62, 42, 0, 0]],
+    rain: { today: 0.19, lastHour: 0.2, minutes: 52, raining: true, past: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.05], season: 1.85, rainDays: 9, lastRain: [1, 0.05] }
+  },
+  after: {
+    current: { conditions: "Rain Possible", icon: "possibly-rainy-day", tempF: 55, feelsLikeF: 54, rh: 88, windMph: 6, gustMph: 12, wdir: 300, uv: 2, pressureMb: 1012.4, dewpointF: 51, pressureTrend: "rising" },
+    hour: function (i) {
+      const r = i === 2 ? 0.02 : i === 3 ? 0.01 : 0;
+      return { icon: r > 0 ? "possibly-rainy-day" : i < 8 ? "cloudy" : "partly-cloudy-day", conditions: r > 0 ? "Rain Possible" : "Mostly Cloudy", temp: 55 + Math.round(5 * Math.sin((i - 2) / 4)), pop: r > 0 ? 45 : i < 6 ? 20 : 5, rain: r };
+    },
+    days: [["possibly-rainy-day", 63, 48, 45, 0.03], ["partly-cloudy-day", 60, 47, 10, 0], ["rainy", 57, 45, 60, 0.34], ["clear-day", 60, 40, 0, 0], ["clear-day", 58, 40, 0, 0],
+      ["clear-day", 59, 40, 0, 0], ["clear-day", 61, 40, 0, 0], ["clear-day", 61, 41, 0, 0], ["clear-day", 62, 42, 0, 0], ["clear-day", 63, 43, 0, 0]],
+    rain: { today: 0.02, lastHour: 0, minutes: 9, raining: false, past: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.05, 4.61], season: 6.48, rainDays: 10, lastRain: [1, 4.61] }
+  },
+  dry: {
+    current: { conditions: "Clear", icon: "clear-day", tempF: 68, feelsLikeF: 68, rh: 22, windMph: 5, gustMph: 9, wdir: 20, uv: 4, pressureMb: 1019, dewpointF: 28, pressureTrend: "steady" },
+    hour: function (i) { return { icon: "clear-day", conditions: "Clear", temp: 62 + Math.round(8 * Math.sin((i - 4) / 4)), pop: 0, rain: 0 }; },
+    days: [["clear-day", 72, 45, 0, 0], ["clear-day", 74, 46, 0, 0], ["clear-day", 75, 47, 0, 0], ["partly-cloudy-day", 71, 46, 5, 0], ["clear-day", 70, 44, 0, 0],
+      ["clear-day", 72, 45, 0, 0], ["clear-day", 73, 46, 0, 0], ["clear-day", 74, 47, 0, 0], ["clear-day", 73, 46, 0, 0], ["clear-day", 72, 45, 0, 0]],
+    rain: { today: 0, lastHour: 0, minutes: 0, raining: false, past: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], season: 1.85, rainDays: 8, lastRain: [19, 0.31] }
+  }
+};
+SCENES.down = Object.assign({}, SCENES.storm, { rain: null });
+
+function scene(name) { return SCENES[name] || SCENES[""]; }
+
+function laYmd(offsetDays) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(Date.now() + offsetDays * 86400000));
+}
+
+function demoForecast(name) {
+  const sc = scene(name);
   const now = Math.floor(Date.now() / 1000);
-  const hourIcons = [
-    "clear-day", "clear-day", "partly-cloudy-day", "partly-cloudy-day",
-    "partly-cloudy-day", "cloudy", "possibly-rainy-day", "rainy"
-  ];
   const hourly = [];
   for (let i = 0; i < 24; i++) {
-    const t = now - (now % 3600) + i * 3600;
-    const temp = 78 + Math.round(10 * Math.sin((i - 4) / 4));
+    const h = sc.hour(i);
     hourly.push({
-      time: t,
-      icon: hourIcons[i % hourIcons.length],
-      conditions: i % 8 === 7 ? "Rain likely" : "Partly cloudy",
-      tempF: temp,
-      feelsLikeF: temp - 2,
-      precipProbability: i % 8 === 7 ? 55 : i % 8 === 6 ? 30 : 5,
-      precipIn: i % 8 === 7 ? 0.04 : 0,
+      time: now - (now % 3600) + (i + 1) * 3600,
+      icon: h.icon,
+      conditions: h.conditions,
+      tempF: h.temp,
+      feelsLikeF: h.temp - 1,
+      precipProbability: h.pop,
+      precipIn: h.rain,
       windMph: 4 + (i % 5),
       uv: i >= 8 && i <= 16 ? Math.max(0, 9 - Math.abs(i - 13)) : 0
     });
   }
 
-  const days = [
-    { icon: "clear-day", hi: 97, lo: 68, pop: 0 },
-    { icon: "clear-day", hi: 99, lo: 70, pop: 0 },
-    { icon: "partly-cloudy-day", hi: 95, lo: 67, pop: 10 },
-    { icon: "possibly-rainy-day", hi: 88, lo: 64, pop: 40 },
-    { icon: "cloudy", hi: 86, lo: 63, pop: 20 },
-    { icon: "clear-day", hi: 92, lo: 65, pop: 0 },
-    { icon: "clear-day", hi: 98, lo: 69, pop: 0 },
-    { icon: "partly-cloudy-day", hi: 101, lo: 72, pop: 5 },
-    { icon: "clear-day", hi: 100, lo: 71, pop: 0 },
-    { icon: "clear-day", hi: 96, lo: 68, pop: 0 }
-  ];
-
-  const daily = days.map(function (d, i) {
-    return {
-      dayStart: laDayStartUnix(i),
-      icon: d.icon,
-      conditions: d.pop >= 40 ? "Chance of rain" : "Sunny",
-      tempHighF: d.hi,
-      tempLowF: d.lo,
-      precipProbability: d.pop
+  const dayKey = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(t * 1000));
+  const daily = sc.days.map(function (d, i) {
+    const dayStart = laDayStartUnix(i);
+    const row = {
+      dayStart: dayStart,
+      icon: d[0],
+      conditions: d[3] >= 40 ? "Chance of rain" : "Sunny",
+      tempHighF: d[1],
+      tempLowF: d[2],
+      precipProbability: d[3]
     };
+    // Today and tomorrow: what the hourly rows above add up to, as the live endpoint does
+    // (so today is "still to come", and no amount at all once today has no hours left).
+    // Later days are past the 24 dummy hours, so they carry the number written above.
+    if (i <= 1) {
+      const inDay = hourly.filter((h) => dayKey(h.time) === dayKey(dayStart));
+      if (inDay.length) row.precipIn = Math.round(inDay.reduce((a, h) => a + (h.precipIn || 0), 0) * 100) / 100;
+    } else {
+      row.precipIn = d[4];
+    }
+    return row;
   });
 
   return {
@@ -107,27 +160,51 @@ function demoForecast() {
     ok: true,
     demo: true,
     currentStale: false,
-    current: {
-      conditions: "Partly cloudy",
-      icon: "partly-cloudy-day",
-      tempF: 89,
-      feelsLikeF: 87,
-      rh: 28,
-      windMph: 6.2,
-      gustMph: 11.4,
-      wdir: 225,
-      uv: 8,
-      pressureMb: 1011,
-      dewpointF: 51,
-      precipMinutesToday: 0,
-      precipTodayIn: 0,
-      pressureTrend: "falling",
+    current: Object.assign({}, sc.current, {
+      precipMinutesToday: sc.rain ? sc.rain.minutes : 0,
+      precipTodayIn: sc.rain ? sc.rain.today : 0,
       obsTime: now - 90,
       ageSec: 90
-    },
+    }),
     hourly: hourly,
     daily: daily
   };
 }
 
-module.exports = { demoPurpleair, demoHistory, demoForecast };
+// /api/tempest-rain: today so far, the 14 days before it, the season.
+function demoRain(name) {
+  const r = scene(name).rain;
+  if (!r) return { generatedAt: new Date().toISOString(), source: "Tempest", ok: false, demo: true, today: null, days: null, season: null, lastRain: null, error: "Tempest feed unavailable" };
+  const now = Math.floor(Date.now() / 1000);
+  const year = Number(laYmd(0).slice(0, 4)), month = Number(laYmd(0).slice(5, 7));
+  return {
+    generatedAt: new Date().toISOString(),
+    source: "Tempest",
+    ok: true,
+    demo: true,
+    today: { date: laYmd(0), in: r.today, lastHourIn: r.lastHour, minutes: r.minutes, rainingNow: r.raining, obsTime: now - 60, ageSec: 60 },
+    days: r.past.map(function (v, i) { return { date: laYmd(i - r.past.length), in: v, min: v > 0 ? Math.round(v * 120) + 5 : 0 }; }),
+    season: { start: (month >= 10 ? year : year - 1) + "-10-01", in: r.season, rainDays: r.rainDays },
+    lastRain: r.lastRain ? { date: laYmd(-r.lastRain[0]), in: r.lastRain[1] } : null
+  };
+}
+
+// /api/tempest: the station snapshot the status strip, Home and Fire read.
+function demoStation(name) {
+  const sc = scene(name), c = sc.current, r = sc.rain || { today: 0, lastHour: 0, minutes: 0, raining: false };
+  const now = Math.floor(Date.now() / 1000);
+  return {
+    generatedAt: new Date().toISOString(),
+    source: "Tempest",
+    ok: true,
+    demo: true,
+    station: {
+      label: "Neighbor Tempest near Tesoro Highlands",
+      tempF: c.tempF, rh: c.rh, windMph: c.windMph, gustMph: c.gustMph, wdir: c.wdir,
+      rainingNow: r.raining || r.lastHour >= 0.01, rainLastHourIn: r.lastHour, rainTodayIn: r.today, rainMinutesToday: r.minutes,
+      obsTime: now - 60, ageSec: 60
+    }
+  };
+}
+
+module.exports = { demoPurpleair, demoHistory, demoForecast, demoRain, demoStation };

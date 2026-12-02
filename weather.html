@@ -29,7 +29,7 @@
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/th.css" />
 <style>
-  section[id]{scroll-margin-top:64px;}
+  section[id],#rainNow{scroll-margin-top:64px;}
   .sechead{display:flex;align-items:center;gap:8px;margin:26px 2px 8px;}
   .sechead h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0;font-weight:680;}
   .sechead .line{flex:1;height:1px;background:var(--line);}
@@ -90,12 +90,88 @@
   .band-unavail{font-size:13px;color:var(--muted);padding:12px 2px;}
   /* Hold each card's height while it loads, so nothing below jumps when the live
      reading lands (the air card used to drop 150px on phones). */
-  #wxNow:has(> .band-unavail), #aqiNow:has(> .band-unavail){min-height:230px;}
-  @media(max-width:560px){#wxNow:has(> .band-unavail){min-height:265px;}}
-  #hourlyBand:has(> .band-unavail){min-height:120px;}
-  #dailyBand:has(> .band-unavail){min-height:140px;}
+  /* Measured 2026-12-01, after the weather card settled on five chips in every weather:
+     both cards 271px side by side, the air card 252px when stacked on a phone, and a
+     row taller where the chips wrap (narrow phones, and the narrow two-column widths). */
+  #wxNow:has(> .band-unavail), #aqiNow:has(> .band-unavail){min-height:271px;}
+  @media(max-width:560px){#aqiNow:has(> .band-unavail){min-height:252px;}}
+  @media(max-width:374px){#wxNow:has(> .band-unavail){min-height:306px;}}
+  @media(min-width:561px) and (max-width:720px){#wxNow:has(> .band-unavail), #aqiNow:has(> .band-unavail){min-height:306px;}}
+  #hourlyBand:has(> .band-unavail){min-height:146px;}
+  #dailyBand:has(> .band-unavail){min-height:169px;}
+  @media(min-width:641px){#dailyBand:has(> .band-unavail){min-height:328px;}}
   .demo-banner{display:none;margin:0 0 16px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);background:var(--neu-bg);border:1px dashed var(--muted);}
   .demo-banner.on{display:block;}
+
+/* ---- Rain (2026-12-01) ----
+   Blue is new here, and it means water and nothing else: green, amber and red stay
+   reserved for live status, the same rule as the storm card below. */
+:root{--rain:#2b6cb0;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rain:#74b0ee;}}
+:root[data-theme="dark"]{--rain:#74b0ee;}
+/* The rain card: what the backyard station has measured. Every row is always drawn, wet
+   or dry, so the card is one height and nothing below it moves when the numbers land. */
+#rainNow{grid-column:1/-1;}
+.rgrid{display:grid;gap:14px;}
+@media(min-width:680px){.rgrid{grid-template-columns:1.15fr 1fr;gap:28px;align-items:start;}}
+.rbig{font-size:40px;font-weight:720;letter-spacing:-0.03em;line-height:1;color:var(--ink);white-space:nowrap;}
+.rbig small{font-size:15px;font-weight:640;letter-spacing:0;color:var(--ink-2);margin-left:6px;}
+/* Room for two lines always: the sentence is one line or two depending on the weather. */
+.rsay{margin-top:7px;font-size:13.5px;line-height:1.4;color:var(--ink-2);min-height:38px;}
+.rsay b{color:var(--ink);font-weight:640;}
+.rdays{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+.rdays li{display:flex;flex-direction:column;align-items:center;min-width:0;}
+/* Each day's number rides on top of its bar, so a dry day's 0 sits on the baseline. */
+.rdays .bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;height:64px;margin:0 0 5px;border-bottom:2px solid var(--line);}
+.rdays .v{font-size:12.5px;font-weight:640;color:var(--ink);line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.rdays .v.z{color:var(--muted);font-weight:500;}
+.rdays .bar i{flex:none;display:block;width:100%;max-width:30px;margin-top:3px;background:var(--rain);border-radius:5px 5px 0 0;}
+.rdays .d{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.3;white-space:nowrap;}
+.rdays .now .d{color:var(--ink);font-weight:700;}
+.rstats{margin:0;border-top:1px solid var(--line-2);}
+@media(max-width:679px){.rstats{margin-top:2px;}}
+.rstats div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-2);}
+.rstats dt{font-size:13px;color:var(--ink-2);line-height:1.4;white-space:nowrap;}
+.rstats dd{margin:0;font-size:13.5px;font-weight:640;color:var(--ink);line-height:1.4;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.rnote{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5;}
+.rlink{display:inline-flex;align-items:center;min-height:40px;font-size:13.5px;font-weight:600;color:var(--accent);}
+#rainNow:has(> .band-unavail){min-height:465px;}
+@media(min-width:680px){#rainNow:has(> .band-unavail){min-height:273px;}}
+/* Inches of rain under each hour and each day of the forecast. The line is always there,
+   empty on a dry hour, so a wet forecast is the same height as a dry one. */
+.hcell .amt,.dcell .amt{font-size:12.5px;font-weight:640;color:var(--rain);margin-top:2px;min-height:1.3em;line-height:1.3;white-space:nowrap;}
+/* Weather Service alerts take the place of the line under the title when there are any. */
+/* The line under the title and the alert row that replaces it share one held height, so
+   the page does not move when an alert arrives a moment after the first paint. */
+.lede{min-height:52px;}
+.wxal{margin:6px 0 0;border:1px solid var(--cau-line);background:var(--cau-bg);border-radius:12px;}
+.wxal summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:3px 12px;font-size:13.5px;line-height:1.4;color:var(--cau-fg);font-weight:540;border-radius:12px;}
+.wxal summary::-webkit-details-marker{display:none;}
+.wxal summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.wxal summary b{font-weight:700;}
+.wxal summary .more{margin-left:auto;flex:none;font-weight:680;white-space:nowrap;}
+.wxal summary .more::after{content:" ▾";}
+.wxal[open] summary .more::after{content:" ▴";}
+.wxal.danger{border-color:var(--dan-line);background:var(--dan-bg);}
+.wxal.danger summary{color:var(--dan-fg);}
+.wxal-body{padding:0 12px 12px;}
+.wxal-it{padding:10px 0;border-top:1px solid var(--cau-line);}
+.wxal.danger .wxal-it{border-top-color:var(--dan-line);}
+.wxal-it h3{margin:0;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4;}
+.wxal-it h3 span{font-weight:500;color:var(--ink-2);}
+.wxal-it p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);}
+.wxal-it p b{color:var(--ink);font-weight:640;}
+.wxal-src{font-size:12.5px;color:var(--ink-2);margin:0;padding-top:10px;border-top:1px solid var(--cau-line);line-height:1.5;}
+.wxal.danger .wxal-src{border-top-color:var(--dan-line);}
+.wxal-src a{color:var(--ink);font-weight:600;}
+/* Radar loop, fetched only when asked for (it is about a megabyte). */
+.radar summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-weight:600;font-size:14px;}
+.radar summary::-webkit-details-marker{display:none;}
+.radar summary::after{content:" ▾";margin-left:4px;color:var(--muted);}
+.radar[open] summary::after{content:" ▴";}
+.radar summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.radar img{display:block;width:100%;max-width:600px;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--neu-bg);}
+.radar p{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.5;}
 
 /* ---- Storm season card (2026-09-30) ----
    Neutral surfaces on purpose: green, amber and red stay reserved for live status. */
@@ -124,7 +200,7 @@
 <main id="main" tabindex="-1" class="thwrap">
   <div class="hub-head">
     <h1>Weather &amp; air here</h1>
-    <p>Hyper-local conditions in Tesoro Highlands — what it feels like outside on our streets, not a citywide average.</p>
+    <div class="lede" id="wxLede"><p>Hyper-local conditions in Tesoro Highlands — what it feels like outside on our streets, not a citywide average.</p></div>
     <p class="demo-banner" id="demoBanner">Sample data for layout review — not live sensors.</p>
   </div>
 
@@ -133,6 +209,11 @@
     <div class="nowgrid">
       <div class="nowcard" id="wxNow"><p class="ey">Weather here</p><div class="band-unavail">Loading…</div></div>
       <div class="nowcard" id="aqiNow"><p class="ey">Air quality</p><div class="band-unavail">Loading…</div></div>
+      <div class="nowcard" id="rainNow" hidden><p class="ey">Rain here</p><div class="band-unavail">Loading…</div></div>
+      <!-- Shown through the rainy season, mid-September to April, the same months as the storm
+           card below. Decided here, before the first paint, so the card's space is held from
+           the start. Outside those months it appears only if rain has actually fallen. -->
+      <script>(function(){var n=new Date(),m=n.getMonth();if(m>=9||m<=3||(m===8&&n.getDate()>=15))document.getElementById("rainNow").hidden=false;})();</script>
     </div>
   </section>
 
@@ -165,7 +246,15 @@
       <h3>During a storm</h3>
       <ul>
         <li><b>Never drive or walk into moving water.</b> Six inches can knock you over, and a foot can carry away most cars. Turn around. <a href="https://www.weather.gov/safety/flood-turn-around-dont-drown" target="_blank" rel="noopener">Weather Service ↗</a></li>
-        <li><b>Stay off canyon roads and away from flood channels.</b> Heavy rain on burn areas can send mud and debris downhill fast. <a href="https://dpw.lacounty.gov/wrd/forecast/index.cfm" target="_blank" rel="noopener">LA County debris-flow forecast ↗</a></li>
+        <li><b>Stay off canyon roads and away from flood channels.</b> Heavy rain on burn areas can send mud and debris downhill fast. Evacuation warnings for those areas show live on our <a href="/fire#map">fire &amp; evacuation map →</a> · <a href="https://dpw.lacounty.gov/wrd/forecast/index.cfm" target="_blank" rel="noopener">LA County debris-flow forecast ↗</a></li>
+        <li><b>Check the roads before you leave.</b> Canyon and county roads: <a href="https://dpw.lacounty.gov/roadclosures/" target="_blank" rel="noopener">LA County road closures ↗</a> · The 5, the 14 and Highway 126: <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap ↗</a></li>
+        <li><b>See how much is still on the way.</b>
+          <details class="radar" id="radar">
+            <summary>Show the radar loop</summary>
+            <img alt="Weather Service radar loop for Southern California, showing where rain is falling and which way it is moving" width="600" height="550" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://radar.weather.gov/ridge/standard/KVTX_loop.gif" />
+            <p>The last hour from the Weather Service radar, about 1 MB. We are between the Los Angeles and Palmdale labels. Green is light rain, yellow is steady, red is a downpour. <a href="https://radar.weather.gov/station/KVTX/standard" target="_blank" rel="noopener">Radar you can zoom ↗</a></p>
+          </details>
+        </li>
       </ul>
 
       <p class="snote">📞 <b>Flooding, a tree down, or the power out?</b> The 24/7 numbers are in one tap-to-call list: <a href="/fire#call">Who to call →</a> Flood alerts from the Weather Service show in the status bar at the top of every page. City storm hub: <a href="https://readyforrain.santaclarita.gov/" target="_blank" rel="noopener">ReadyforRain.SantaClarita.gov ↗</a></p>
@@ -175,7 +264,9 @@
   <div class="sources" id="sources">
     <b>Sources.</b> Right-now weather is a backyard WeatherFlow Tempest in Tesoro Highlands.
     Air quality is a backyard PurpleAir, shown as EPA-corrected US AQI; when it's down or fails its quality check, the nearest EPA monitor stands in.
-    The 24-hour and 10-day bands are WeatherFlow&rsquo;s Better Forecast for that same station — a model, not something the sensors measured.
+    Rain totals are measured by that same station. WeatherFlow checks each day&rsquo;s total against radar and nearby gauges and may adjust it, so a recent day can change a little; <a href="https://pw.lacounty.gov/core-service-areas/water-resources/precipitation/" target="_blank" rel="noopener">LA County&rsquo;s official rain gauges ↗</a> are there to compare.
+    The 24-hour and 10-day bands, and every &ldquo;still to come&rdquo; amount, are WeatherFlow&rsquo;s Better Forecast for that same station — a model, not something the sensors measured.
+    Alerts under the title are from the National Weather Service.
     For fires, evacuation, and official alerts, see <a href="/fire">Fire &amp; Emergency</a>.
   </div>
 
@@ -184,7 +275,7 @@
   <footer class="thfoot">
     <p><b>A neighbor project — not the official HOA, and not an official warning system.</b> These are neighborhood sensors and a commercial forecast, not a government monitor network. In an emergency, call 911 and follow official orders. &nbsp;<a href="/">← Back to the hub</a></p>
   </footer>
-<script src="/nav.js?v=27" defer></script>
+<script src="/nav.js?v=28" defer></script>
 <script>
 "use strict";
 
@@ -293,12 +384,23 @@ function sparkSvg(points){
   return '<div class="spark"><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--aqi-mod)" stroke-width="2" points="'+coords+'"/></svg><div class="spark-cap">'+esc(cap)+'</div></div>';
 }
 
-function fmtIn(n){
-  if(n==null||!Number.isFinite(n)) return "—";
-  if(n===0) return "0 in";
-  if(n<0.01) return "<0.01 in";
-  return n.toFixed(2)+" in";
+// Rain that was measured, to the hundredth of an inch, the way rain is reported.
+function fmtRain(n){
+  if(n==null||!Number.isFinite(n)) return "–";
+  return n===0?"0":n.toFixed(2);
 }
+// Rain that is forecast, to the tenth. A model's hundredths are not real.
+function fmtFc(n){
+  if(n==null||!Number.isFinite(n)||n<0.01) return "";
+  return n<0.1?"<0.1 in":n.toFixed(1)+" in";
+}
+// A "YYYY-MM-DD" day, read as a calendar date and not as a moment in some time zone.
+const YMD={
+  weekday: s => new Intl.DateTimeFormat("en-US",{timeZone:"UTC",weekday:"short"}).format(new Date(s+"T12:00:00Z")),
+  weekdayLong: s => new Intl.DateTimeFormat("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"}).format(new Date(s+"T12:00:00Z")),
+  monthDay: s => new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"short",day:"numeric"}).format(new Date(s+"T12:00:00Z"))
+};
+function minutesText(m){ return m<60 ? m+" min" : Math.floor(m/60)+" hr"+(m%60?" "+(m%60)+" min":""); }
 
 function todayHighLow(daily){
   if(!daily||!daily.length) return null;
@@ -318,13 +420,6 @@ function filterHourly24(hourly){
   return hourly.filter(h=>h.time>=now-1800&&h.time<=end).slice(0,24);
 }
 
-function precipSoon(hourly){
-  if(!hourly||!hourly.length) return false;
-  const now=Math.floor(Date.now()/1000);
-  const next=hourly.filter(h=>h.time>=now).slice(0,3);
-  return next.some(h=>(h.precipProbability!=null&&h.precipProbability>=50)||(h.precipIn!=null&&h.precipIn>0));
-}
-
 function renderWx(fc){
   const el=$("#wxNow");
   const cur=fc&&fc.ok&&fc.current&&!fc.currentStale?fc.current:null;
@@ -340,9 +435,10 @@ function renderWx(fc){
   if(cur.wdir!=null) chips.push("Wind from "+compass(cur.wdir));
   if(cur.rh!=null) chips.push("Humidity "+Math.round(cur.rh)+"%");
   if(cur.uv!=null) chips.push('<span class="chip uv '+uv.cls+'">UV '+Math.round(cur.uv)+" · "+uv.label+"</span>");
-  // Rain only when there is some: today's total, or the next 3 hours look wet.
-  if(cur.precipTodayIn>0) chips.push("Rain today "+fmtIn(cur.precipTodayIn));
-  if(precipSoon(fc.hourly||[])) chips.push("Rain likely within 3 hours");
+  // No rain chips here any more (2026-12-01). "Rain today" never showed for this station,
+  // and "Rain likely within 3 hours" sat under the words "Heavy Rain" in the first hour of
+  // a storm. The rain card below says how much has fallen and how much is forecast, and
+  // with the same five chips in every weather this card no longer changes height.
   el.innerHTML=
     '<p class="ey">Weather here</p>'+
     '<div class="wxhero"><span class="ico">'+esc(wxIcon(cur.icon))+'</span><div>'+
@@ -353,6 +449,152 @@ function renderWx(fc){
     '</div></div>'+
     (chips.length?'<div class="chips">'+chips.map(c=>c.startsWith("<")?c:'<span class="chip">'+c+'</span>').join("")+'</div>':"")+
     (cur.obsTime?'<div class="aqi-note">'+esc(timeAgo(cur.obsTime*1000))+' · from the backyard station</div>':"");
+}
+
+// ---- Rain ----
+// The forecast's row for today, found by date (a list can start on yesterday for a moment
+// after midnight).
+function fcToday(fc){
+  if(!fc||!fc.ok||!fc.daily) return null;
+  const key=LA.dayKey(Math.floor(Date.now()/1000));
+  return fc.daily.find(d=>LA.dayKey(d.dayStart)===key)||null;
+}
+// The next day after today with rain in the forecast: an amount if the model gives one,
+// otherwise a 40% chance or better.
+function nextRain(fc){
+  if(!fc||!fc.ok||!fc.daily) return null;
+  const key=LA.dayKey(Math.floor(Date.now()/1000));
+  const i=fc.daily.findIndex(d=>LA.dayKey(d.dayStart)===key);
+  const later=fc.daily.slice(i+1);
+  const name=(d,n)=>n===0&&i>=0?"Tomorrow":LA.weekday(d.dayStart);
+  for(let n=0;n<later.length;n++){ if(later[n].precipIn>=0.01) return name(later[n],n)+", "+(later[n].precipIn<0.1?"under 0.1 in":fmtFc(later[n].precipIn)); }
+  for(let n=0;n<later.length;n++){ if(later[n].precipProbability>=40) return name(later[n],n)+", "+Math.round(later[n].precipProbability)+"% chance"; }
+  return "none for "+later.length+" days";
+}
+function renderRain(rain, fc){
+  const el=$("#rainNow"); if(!el) return;
+  const ok=!!(rain&&rain.ok);
+  const t=ok?rain.today:null;
+  const past=ok&&Array.isArray(rain.days)?rain.days.slice(-6):null;
+  // Outside the rainy season the card is not there at all, unless rain has actually fallen.
+  if(el.hidden){
+    const wet=(t&&(t.in>0||t.rainingNow))||(past&&past.some(d=>d.in>0));
+    if(!wet) return;
+    el.hidden=false;
+  }
+  // The two forecast rows, which need only the forecast.
+  const today=fcToday(fc), fcOk=!!(fc&&fc.ok&&fc.daily&&fc.daily.length);
+  const toCome=!fcOk||!today||today.precipIn==null?"–":today.precipIn<0.01?"none":today.precipIn<0.1?"under 0.1 in":"about "+fmtFc(today.precipIn);
+  const fcRows='<div><dt>Forecast, rest of today</dt><dd>'+esc(toCome)+'</dd></div>'+
+    '<div><dt>Forecast, next rain</dt><dd>'+esc(fcOk?nextRain(fc):"–")+'</dd></div>';
+  const help=$("#storms")&&!$("#storms").hidden?'<a class="rlink" href="#storms">Radar, road closures and who to call ↓</a>':"";
+  if(!ok){
+    el.innerHTML='<p class="ey">Rain here</p><div class="band-unavail">Rain totals aren&rsquo;t loading right now. The station may be offline.</div>'+
+      '<dl class="rstats">'+fcRows+'</dl>'+help;
+    return;
+  }
+  // What it is doing now, in words.
+  let head, sub="";
+  if(!t){ head="No reading right now"; sub="The station hasn’t reported in the last half hour."; }
+  else if(t.rainingNow){ head="Raining now"; sub=t.lastHourIn>=0.01?fmtRain(t.lastHourIn)+" in over the last hour":"It has just started"; }
+  else if(t.lastHourIn>=0.01){ head="Rain in the last hour"; sub=fmtRain(t.lastHourIn)+" in, and a pause right now"; }
+  else if(t.in>0){ head="Not raining now"; sub=t.minutes?"It rained for "+minutesText(t.minutes)+" today":""; }
+  else if(t.minutes>0){ head="A trace today"; sub="Drizzle for "+minutesText(t.minutes)+", too little to measure"; }
+  else { head="No rain today"; sub=rain.lastRain?"Last rain: "+YMD.weekday(rain.lastRain.date)+", "+YMD.monthDay(rain.lastRain.date)+" ("+fmtRain(rain.lastRain.in)+" in)":"None measured yet this season"; }
+  // Seven columns: the six days before today, then today so far.
+  const cols=(past||[]).map(d=>({ label:YMD.weekday(d.date), long:YMD.weekdayLong(d.date), v:d.in, partial:!!d.partial }));
+  while(cols.length<6) cols.unshift({ label:"–", long:"", v:null });
+  cols.push({ label:"Today", long:"Today so far", v:t?t.in:null, now:true });
+  const top=Math.max(0.25, ...cols.map(c=>c.v||0));
+  const known=cols.filter(c=>c.v!=null);
+  const week=known.length?Math.round(known.reduce((a,c)=>a+c.v,0)*100)/100:null;
+  const anyPartial=cols.some(c=>c.partial);
+  const bars=cols.map(c=>{
+    const px=c.v>0?Math.max(3,Math.round(c.v/top*42)):0;
+    const say=c.long?(c.long+": "+(c.v==null?"no reading":c.v===0?"no rain":fmtRain(c.v)+" inches")+(c.partial?", station offline part of the day":"")):"No reading";
+    return '<li'+(c.now?' class="now"':"")+' aria-label="'+esc(say)+'"><span class="bar"><span class="v'+(c.v?"":" z")+'">'+fmtRain(c.v)+(c.partial?"*":"")+'</span>'+
+      '<i aria-hidden="true" style="height:'+px+'px"></i></span><span class="d">'+esc(c.label)+'</span></li>';
+  }).join("");
+  const s=rain.season;
+  const seasonRow=s?'<div><dt>'+(s.partial?"Measured since ":"Season, since ")+esc(YMD.monthDay(s.start))+'</dt><dd>'+fmtRain(s.in)+' in</dd></div>':
+    '<div><dt>Season so far</dt><dd>–</dd></div>';
+  el.innerHTML=
+    '<p class="ey">Rain here</p>'+
+    '<div class="rgrid"><div>'+
+      '<div class="rbig">'+fmtRain(t?t.in:null)+'<small>in today</small></div>'+
+      '<div class="rsay"><b>'+esc(head)+'</b>'+(sub?" · "+esc(sub):"")+'</div>'+
+      '<ol class="rdays" aria-label="Rain measured each day, the last seven days">'+bars+'</ol>'+
+    '</div><div>'+
+      '<dl class="rstats">'+
+        '<div><dt>Last 7 days</dt><dd>'+(week==null?"–":fmtRain(week)+" in")+'</dd></div>'+
+        seasonRow+fcRows+
+      '</dl>'+
+      '<div class="rnote">Backyard station'+(t&&t.obsTime?" · "+esc(timeAgo(t.obsTime*1000)):"")+(anyPartial?". * It was offline for part of that day.":"")+'</div>'+
+      help+
+    '</div></div>';
+}
+
+// ---- Weather Service alerts ----
+// The strip at the top of every page has room for one line, and tonight it went to an
+// evacuation warning five miles away while a Flood Watch, a Flood Advisory and a Wind
+// Advisory were all in effect. This page is where people come in a storm, so they are
+// listed here, in the Weather Service's own words.
+const NWS_PAGE="https://forecast.weather.gov/MapClick.php?lat=34.478&lon=-118.531";
+function mapAlerts(j){
+  if(!j||!Array.isArray(j.features)) return null;   // the feed failed: say nothing, never "no alerts"
+  const sev={extreme:4,severe:3,moderate:2,minor:1};
+  const kind=e=>/warning/i.test(e)?3:/watch/i.test(e)?2:1;
+  const seen={}, out=[];
+  for(const f of j.features){
+    const p=f.properties||{};
+    if(!p.event||seen[p.event]) continue;
+    if(String(p.urgency||"").toLowerCase()==="past"||String(p.messageType||"").toLowerCase()==="cancel") continue;
+    const end=Date.parse(p.ends||p.expires||"");
+    if(!isNaN(end)&&end<Date.now()) continue;
+    seen[p.event]=1;
+    out.push({ event:String(p.event), sev:sev[String(p.severity||"").toLowerCase()]||0, kind:kind(p.event),
+      end:isNaN(end)?null:end, onset:Date.parse(p.onset||p.effective||"")||null, desc:String(p.description||""),
+      threat:String(((p.parameters||{}).flashFloodDamageThreat||[])[0]||"").toUpperCase() });
+  }
+  // What is happening (a warning) before what might (a watch), then by how severe.
+  return out.sort((a,b)=>b.kind-a.kind||b.sev-a.sev);
+}
+function alertWhen(a){
+  const f=ms=>{
+    const d=new Date(ms), o={timeZone:"America/Los_Angeles",hour:"numeric"};
+    if(new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",minute:"numeric"}).format(d)!=="0") o.minute="2-digit";
+    const sameDay=LA.dayKey(ms/1000)===LA.dayKey(Date.now()/1000);
+    return (sameDay?"":LA.weekday(ms/1000)+" ")+new Intl.DateTimeFormat("en-US",o).format(d);
+  };
+  const from=a.onset&&a.onset>Date.now()+10*60000?"from "+f(a.onset)+" ":"";
+  return a.end?from+"until "+f(a.end):from.trim();
+}
+// "* WHAT...text  * IMPACTS...text" into { WHAT: text, IMPACTS: text }.
+function alertParts(desc){
+  const out={}, re=/\*\s*([A-Z][A-Z ]{2,30})\.\.\.([\s\S]*?)(?=\n\s*\*\s*[A-Z][A-Z ]{2,30}\.\.\.|$)/g;
+  let m; while((m=re.exec(desc))) out[m[1].trim()]=m[2].replace(/\s+/g," ").trim();
+  return out;
+}
+function clip(s,n){
+  s=String(s||"").replace(/\s+/g," ").trim();
+  if(s.length<=n) return s;
+  const cut=s.slice(0,n), dot=cut.lastIndexOf(". ");
+  return dot>n*0.5?cut.slice(0,dot+1):cut.replace(/\s+\S*$/,"")+"…";
+}
+function renderAlerts(list){
+  const el=$("#wxLede"); if(!el||!list||!list.length) return;
+  const lead=list[0], rest=list.slice(1).map(a=>a.event);
+  const also=rest.length?", plus "+(rest.length===1?rest[0]:rest.slice(0,-1).join(", ")+" and "+rest[rest.length-1]):"";
+  const danger=list.some(a=>a.sev===4||a.threat==="CONSIDERABLE"||a.threat==="CATASTROPHIC");
+  const items=list.map(a=>{
+    const p=alertParts(a.desc), when=alertWhen(a);
+    const what=p.WHAT||clip(a.desc,300);
+    return '<div class="wxal-it"><h3>'+esc(a.event)+(when?' <span>'+esc(when)+'</span>':"")+'</h3>'+
+      (what?'<p>'+esc(clip(what,420))+'</p>':"")+
+      (p.IMPACTS?'<p><b>What it can mean:</b> '+esc(clip(p.IMPACTS,420))+'</p>':"")+'</div>';
+  }).join("");
+  el.innerHTML='<details class="wxal'+(danger?" danger":"")+'"><summary><span>⚠️ <b>'+esc(lead.event)+'</b> '+esc(alertWhen(lead))+esc(also)+'</span><span class="more">Details</span></summary>'+
+    '<div class="wxal-body">'+items+'<p class="wxal-src">In the National Weather Service&rsquo;s words, for our area. <a href="'+NWS_PAGE+'" target="_blank" rel="noopener">Full text and forecast on weather.gov ↗</a></p></div></details>';
 }
 
 // The EPA AirNow monitor nearest us: the fallback when the backyard sensor is down
@@ -441,51 +683,99 @@ function renderHourly(fc){
     el.innerHTML='<div class="band-unavail">Hourly forecast unavailable</div>';
     return;
   }
+  // A refresh must not throw the strip back to its first hour under someone's thumb.
+  const was=el.querySelector(".hstrip"), left=was?was.scrollLeft:0;
   el.innerHTML='<div class="hstrip">'+rows.map(h=>{
     const pop=h.precipProbability!=null?Math.round(h.precipProbability)+"%":"—";
-    return '<div class="hcell"><div class="t">'+esc(LA.hour(h.time))+'</div><div class="i">'+esc(wxIcon(h.icon))+'</div><div class="tmp">'+(h.tempF!=null?Math.round(h.tempF)+"°":"—")+'</div><div class="pop">'+pop+'</div></div>';
+    return '<div class="hcell"><div class="t">'+esc(LA.hour(h.time))+'</div><div class="i">'+esc(wxIcon(h.icon))+'</div><div class="tmp">'+(h.tempF!=null?Math.round(h.tempF)+"°":"—")+'</div><div class="pop">'+pop+'</div><div class="amt">'+esc(fmtFc(h.precipIn))+'</div></div>';
   }).join("")+'</div>';
+  if(left) el.querySelector(".hstrip").scrollLeft=left;
 }
 
-function renderDaily(fc){
+function renderDaily(fc, rain){
   const el=$("#dailyBand");
   const days=fc&&fc.ok&&fc.daily?fc.daily.slice(0,10):[];
   if(!days.length){
     el.innerHTML='<div class="band-unavail">10-day forecast unavailable</div>';
     return;
   }
+  // Today's amount is the whole day: what the station has measured so far plus what the
+  // forecast still expects (the forecast's own number for today only counts the hours left).
+  const todayKey=LA.dayKey(Math.floor(Date.now()/1000));
+  const soFar=rain&&rain.ok&&rain.today&&rain.today.in>0?rain.today.in:0;
+  const was=el.querySelector(".dstrip"), left=was?was.scrollLeft:0;
   el.innerHTML='<div class="dstrip">'+days.map(d=>{
     const popN=d.precipProbability;
     const pop=(popN!=null && popN>0)?Math.round(popN)+"%":"";
     const lo=d.tempLowF, hi=d.tempHighF;
+    const amt=LA.dayKey(d.dayStart)===todayKey?(d.precipIn||0)+soFar:d.precipIn;
     return '<div class="dcell"><div class="wd">'+esc(LA.weekday(d.dayStart))+'</div><div class="i">'+esc(wxIcon(d.icon))+'</div>'+
       '<div class="hi">'+(hi!=null?Math.round(hi)+"°":"—")+'</div>'+
       '<div class="lo">'+(lo!=null?Math.round(lo)+"°":"—")+'</div>'+
-      '<div class="pop">'+esc(pop)+'</div></div>';
+      '<div class="pop">'+esc(pop)+'</div><div class="amt">'+esc(fmtFc(amt))+'</div></div>';
   }).join("")+'</div>';
+  if(left) el.querySelector(".dstrip").scrollLeft=left;
 }
 
+// Everything that comes from the station: the weather card, the rain card and both
+// forecast bands. Drawn together because the rain card and today's forecast amount each
+// need both feeds.
+function renderStation(fc, rain){
+  try { renderWx(fc); } catch (e) { $("#wxNow").innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>'; }
+  try { renderRain(rain, fc); } catch (e) { $("#rainNow").innerHTML='<p class="ey">Rain here</p><div class="band-unavail">Rain totals unavailable</div>'; }
+  try { renderHourly(fc); } catch (e) { $("#hourlyBand").innerHTML='<div class="band-unavail">Hourly forecast unavailable</div>'; }
+  try { renderDaily(fc, rain); } catch (e) { $("#dailyBand").innerHTML='<div class="band-unavail">10-day forecast unavailable</div>'; }
+}
 (async function(){
-  const [paR, histR, fcR, anR] = await Promise.allSettled([
+  const [paR, histR, fcR, anR, rainR, alR] = await Promise.allSettled([
     loadJson("/api/purpleair"),
     // Live 24h history from the edge-cached endpoint; the hourly-committed file
     // is the fallback for the times that endpoint cannot answer.
     loadJson("/api/purpleair-history").then(h => (h && h.ok && h.history && h.history.length) ? h : loadJson("/purpleair-history.json")),
     loadJson("/api/tempest-forecast"),
-    loadAirNow()
+    loadAirNow(),
+    loadJson("/api/tempest-rain"),
+    loadJson("https://api.weather.gov/alerts/active?point=34.478,-118.531")
   ]);
   const pa = paR.status==="fulfilled"?paR.value:null;
   const hist = histR.status==="fulfilled"?histR.value:null;
   const fc = fcR.status==="fulfilled"?fcR.value:null;
   const an = anR.status==="fulfilled"?anR.value:null;
+  const rain = rainR.status==="fulfilled"?rainR.value:null;
   if (pa && pa.demo || hist && hist.demo || fc && fc.demo) {
     const b = $("#demoBanner");
     if (b) b.classList.add("on");
   }
-  try { renderWx(fc); } catch (e) { $("#wxNow").innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>'; }
+  renderStation(fc, rain);
   try { renderAqi(pa, hist, an); } catch (e) { $("#aqiNow").innerHTML='<p class="ey">Air quality</p><div class="band-unavail">Air quality unavailable</div>'; }
-  try { renderHourly(fc); } catch (e) { $("#hourlyBand").innerHTML='<div class="band-unavail">Hourly forecast unavailable</div>'; }
-  try { renderDaily(fc); } catch (e) { $("#dailyBand").innerHTML='<div class="band-unavail">10-day forecast unavailable</div>'; }
+  try { renderAlerts(mapAlerts(alR.status==="fulfilled"?alR.value:null)); } catch (e) {}
+
+  // In a storm people leave this page open to watch the total climb, so the station's
+  // numbers are read again every two minutes while the page is on screen, and when it
+  // comes back to the front. A read that fails keeps the last good numbers up.
+  let last=Date.now(), lastFc=fc, lastRain=rain, busy=false;
+  async function again(){
+    if(busy||document.visibilityState!=="visible"||Date.now()-last<110000) return;
+    busy=true;
+    const [f, r]=await Promise.all([loadJson("/api/tempest-forecast"), loadJson("/api/tempest-rain")]);
+    busy=false; last=Date.now();
+    if(f&&f.ok) lastFc=f;
+    if(r&&r.ok) lastRain=r;
+    renderStation(lastFc, lastRain);
+  }
+  setInterval(again, 120000);
+  document.addEventListener("visibilitychange", again);
+})();
+
+// The radar loop is fetched when it is asked for, never before: it is about a megabyte.
+(function(){
+  const d=$("#radar"); if(!d) return;
+  d.addEventListener("toggle", function(){
+    if(!d.open) return;
+    const img=d.querySelector("img");
+    // A new loop is published every few minutes. The stamp keeps a phone from showing a stale one.
+    img.src=img.getAttribute("data-src")+"?t="+Math.floor(Date.now()/120000);
+  });
 })();
 </script>
 </body>

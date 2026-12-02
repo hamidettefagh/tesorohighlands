@@ -34,6 +34,13 @@ functions, so `/api/calfire` returns 404 locally). The page handles that gracefu
 but it means CAL FIRE acreage and containment won't appear until deployed. If you're
 changing anything that depends on that data, verify it on the live site after merge.
 
+**The weather feeds are dummies locally, and you can pick the weather.** Add
+`?demo=storm` to a page's address (or `after`, `dry`, `down`) and Weather and Home
+draw that day: a storm in progress, the day after, a dry week in the rainy season, or
+the rain feed failing. The scenarios are in `scripts/weather-demo-payloads.js`. Check
+any change to those pages in each of them. A card that is one height in the rain and
+another in the sun makes the page jump as it loads, on exactly the day people open it.
+
 There are no tests. Verification is: load the page, open the browser console, confirm
 no errors, and check the thing you changed actually behaves.
 

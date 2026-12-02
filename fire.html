@@ -801,11 +801,22 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&am
 // Cal OES NOTES sometimes carries a whole public alert ("LEAVE NOW…") — never
 // echo that in our copy. Short notes pass through; long ones reduce to the
 // fire name if one is present, otherwise nothing.
+// A storm warning for an old burn area names the fire that burned there, and
+// "Pointe Fire" on its own read like a fire burning in the rain (2026-12-01). Those
+// say what the warning is for instead. Same results as briefNote in nav.js.
+const MUD_NOTE = /\b(?:mud|debris)\s*(?:flow|slide)|\bmud or debris\b|\bburn scar\b/i;
 function briefNote(s){
   s = String(s==null?"":s).trim();
-  if(s.length <= 48) return s;
   const m = s.match(/([A-Z][A-Za-z']+(?:\s+[A-Z][A-Za-z']+){0,3}\s+(?:Brush\s+)?Fire)\b/);
-  return m ? m[1] : "";
+  let fire = m ? m[1] : "";
+  if(!fire){
+    // The Sheriff's notes often shout the name: "CANYON FIRE burn scar area".
+    const up = s.match(/\b([A-Z][A-Z']+(?:\s+[A-Z][A-Z']+){0,2})\s+FIRE\b/);
+    if(up) fire = up[1].toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) + " Fire";
+  }
+  if(MUD_NOTE.test(s)) return "mud and debris flows" + (fire ? ", " + fire + " burn area" : "");
+  if(s.length <= 48) return s;
+  return fire;
 }
 function safeHttp(u){ return /^https:\/\//i.test(String(u||"")) ? u : null; }
 // Spell compass points out — "SSE" is sailor jargon, "south-southeast" is a direction.
@@ -975,11 +986,14 @@ function overall(v){
   // order is a few miles away. Same tier as nav.js's near-zone line (50, level 1).
   if (v.evac.near) {
     const n = v.evac.near, mi = Math.round(n.dist);
+    // In a storm these are for mud and debris flows below an old burn area. Say so, or
+    // the headline reads like a fire.
+    const mud = n.mud ? " for mud and debris flows" : "";
     say(50, 1,
-      n.kind === "order" ? "Evacuation order ~" + mi + " mi to our " + n.dir
+      n.kind === "order" ? "Evacuation order" + mud + " ~" + mi + " mi to our " + n.dir
         : n.kind === "shelter" ? "Shelter-in-place ~" + mi + " mi to our " + n.dir
-        : "Evacuation warning ~" + mi + " mi to our " + n.dir,
-      "Not our zone — no order or warning here. Worth watching: check the map below and keep official alerts on.");
+        : "Evacuation warning" + mud + " ~" + mi + " mi to our " + n.dir,
+      "Not our zone — no order or warning here." + (n.mud ? " It covers an old burn area, where heavy rain can send mud downhill fast." : "") + " Worth watching: check the map below and keep official alerts on.");
   }
   // Flash floods (2026-09-30, ahead of a very strong El Niño). NWS keeps the event
   // name "Flash Flood Warning" and flags the dangerous ones in a damage-threat tag:
@@ -1335,6 +1349,7 @@ async function fetchEvac(lat, lon){
       dist: haversine(lat, lon, cy, cx),
       dir: compass(bearingDeg(lat, lon, cy, cx)),
       notes: esc(briefNote(a.NOTES)),   // feed text — briefed + escaped at the source, every render is innerHTML
+      mud: MUD_NOTE.test(String(a.NOTES || "")),   // a storm warning for a burn area, not a fire
       county: esc(String(a.COUNTY || "").trim())
     });
   }
@@ -1353,9 +1368,9 @@ async function fetchEvac(lat, lon){
   if (covWarn)  return { lvl:1, label:"Evacuation WARNING includes our zone" + why(covWarn) + ". Be packed and ready to leave. Those needing extra time to evacuate — older neighbors, anyone with mobility needs, large animals — should leave now.", zone:"Live · Cal OES statewide feed" };
   // lvl stays 0 — it is genuinely not our zone — but `near` lets the hero say so
   // instead of falling through to "Looks safe right now". Tier matches nav.js (50/1).
-  if (nearOrder) return { lvl:0, near:{ kind:"order", dist:nearOrder.dist, dir:nearOrder.dir }, label:"Our zone has no order or warning. Nearby: an evacuation ORDER is active ~" + Math.round(nearOrder.dist) + " mi to our " + nearOrder.dir + why(nearOrder) + ". Watch it on the map above and " + GENASYS_LINK + ".", zone:"Live · Cal OES statewide feed" };
+  if (nearOrder) return { lvl:0, near:{ kind:"order", dist:nearOrder.dist, dir:nearOrder.dir, mud:nearOrder.mud }, label:"Our zone has no order or warning. Nearby: an evacuation ORDER is active ~" + Math.round(nearOrder.dist) + " mi to our " + nearOrder.dir + why(nearOrder) + ". Watch it on the map above and " + GENASYS_LINK + ".", zone:"Live · Cal OES statewide feed" };
   if (nearShelter) return { lvl:0, near:{ kind:"shelter", dist:nearShelter.dist, dir:nearShelter.dir }, label:"Our zone has no order or warning. Nearby: a shelter-in-place is active ~" + Math.round(nearShelter.dist) + " mi to our " + nearShelter.dir + why(nearShelter) + ". Watch it on the map above.", zone:"Live · Cal OES statewide feed" };
-  if (nearWarn)  return { lvl:0, near:{ kind:"warning", dist:nearWarn.dist, dir:nearWarn.dir }, label:"Our zone has no order or warning. Nearby: an evacuation warning ~" + Math.round(nearWarn.dist) + " mi to our " + nearWarn.dir + why(nearWarn) + ". Watch it on the map above.", zone:"Live · Cal OES statewide feed" };
+  if (nearWarn)  return { lvl:0, near:{ kind:"warning", dist:nearWarn.dist, dir:nearWarn.dir, mud:nearWarn.mud }, label:"Our zone has no order or warning. Nearby: an evacuation warning ~" + Math.round(nearWarn.dist) + " mi to our " + nearWarn.dir + why(nearWarn) + ". Watch it on the map above.", zone:"Live · Cal OES statewide feed" };
   return { lvl:0, label:"No active evacuation orders or warnings for this area right now, per the Cal OES statewide feed. Look up your zone name on "+GENASYS_LINK+" so you recognize it in an emergency.", zone:"Live · Cal OES statewide feed" };
 }
 async function fetchAll(){
@@ -1900,7 +1915,7 @@ async function boot(){
 boot();
 </script>
 
-<script src="/nav.js?v=27" defer></script>
+<script src="/nav.js?v=28" defer></script>
 
 <!-- Live Fire + Evacuation map (Leaflet + NIFC/WFIGS + Cal OES) -->
 <script>

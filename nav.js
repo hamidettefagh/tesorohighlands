@@ -178,7 +178,7 @@
     return false;
   }
 
-  var CACHE_KEY = "tesoro.status.v27";  // v27: the Holidays tab's class is tabhol, so page styles named .hol can't reach it (status logic unchanged) — keep in step with nav.js?v=N
+  var CACHE_KEY = "tesoro.status.v28";  // v28: a storm warning for a burn area says "mud and debris flows", so a saved "(Pointe Fire)" line must not linger
   // What the strip last saw about our power. A one-request check runs every
   // minute and redraws the strip only when this changes; the full status check
   // hits nine feeds, so it stays at every 4 minutes.
@@ -225,11 +225,23 @@
   // Cal OES NOTES sometimes carries a whole public alert ("LEAVE NOW. Your
   // safety is in danger…") — never echo that inside OUR banner. Keep short
   // notes as-is, extract just the fire name from long ones, else drop it.
+  // A storm warning for an old burn area names the fire that burned there, and
+  // "(Pointe Fire)" on its own read like a fire burning in the rain (2026-12-01,
+  // seventeen of them in one night). Those say what the warning is for instead.
+  // The same function, word for word in its results, is in fire.html.
+  var MUD_NOTE = /\b(?:mud|debris)\s*(?:flow|slide)|\bmud or debris\b|\bburn scar\b/i;
   function briefNote(s) {
     s = String(s == null ? "" : s).trim();
-    if (s.length <= 48) return s;
     var m = s.match(/([A-Z][A-Za-z']+(?:\s+[A-Z][A-Za-z']+){0,3}\s+(?:Brush\s+)?Fire)\b/);
-    return m ? m[1] : "";
+    var fire = m ? m[1] : "";
+    if (!fire) {
+      // The Sheriff's notes often shout the name: "CANYON FIRE burn scar area".
+      var up = s.match(/\b([A-Z][A-Z']+(?:\s+[A-Z][A-Z']+){0,2})\s+FIRE\b/);
+      if (up) fire = up[1].toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) + " Fire";
+    }
+    if (MUD_NOTE.test(s)) return "mud and debris flows" + (fire ? ", " + fire + " burn area" : "");
+    if (s.length <= 48) return s;
+    return fire;
   }
   var stripEl = null;
 
