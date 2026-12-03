@@ -103,5 +103,38 @@
     "rsvpHead": "New toys only, by about Dec 10",
     "rsvp": "Order from the Walmart registry and it ships straight to the nonprofit, or buy a new toy yourself and drop it at her house (her address is in the community group chat). Donations are tax-deductible to the extent the law allows: EIN 99-5121763.",
     "host": "Run by a neighbor through MileStone Nonprofit Org Inc. (milestonenonprofit.org). This site only shares the details."
+  },
+  {
+    "title": "Grand Opening of The Retreat",
+    "short": "The Retreat opens",
+    "emoji": "🎀",
+    "featured": true,
+    "date": "2026-12-20T13:00",
+    "time": "1:00 – 4:00 PM",
+    "place": "The Retreat",
+    "note": "A ribbon-cutting ceremony to open The Retreat, our new community center. Come celebrate the grand opening and the completion of our community.",
+    "url": "",
+    "flyer": "/img/retreat-grand-opening-2026.webp",
+    "flyerW": 1000,
+    "flyerH": 1200,
+    "flyerAlt": "Flyer: The Retreat. You’re invited to our Grand Opening Ribbon-Cutting Ceremony. Sunday, December 20th, 1:00 PM to 4:00 PM. Come join us as we celebrate the Grand Opening and completion of our community! “More than a neighborhood, we’re a community.” The Retreat Community Center. The details are written out in the text beside it.",
+    "host": "Details from The Retreat’s flyer. This site only shares them."
+  },
+  {
+    "title": "Wine Down Wednesdays",
+    "short": "Wine Down",
+    "emoji": "🍷",
+    "featured": true,
+    "repeat": "weekly",
+    "date": "2026-12-23T17:00",
+    "time": "Wednesdays from 5:00 PM",
+    "place": "The Retreat",
+    "note": "Every Wednesday at The Retreat, starting Dec 23. Bring your own wine to share.",
+    "url": "",
+    "flyer": "/img/wine-down-wednesdays-2026.webp",
+    "flyerW": 1000,
+    "flyerH": 1250,
+    "flyerAlt": "Flyer: The Retreat. Wine Down Wednesdays at The Retreat. Starts at 5:00 PM. First date: 12/23. Bring your own wine to share! The details are written out in the text beside it.",
+    "host": "Details from The Retreat’s flyer. This site only shares them."
   }
 ]

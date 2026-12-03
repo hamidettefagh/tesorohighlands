@@ -326,8 +326,20 @@
           : new Date(p[0], p[1] - 1, p[2], 23, 59).getTime();
         return t >= Date.now() - 45 * 60000 ? t : null;
       }
+      // A weekly neighborhood event ("repeat": "weekly", `date` its first) offers this
+      // week's and next week's dates, and the rolling below keeps the one still ahead.
+      function weeklyDates(e) {
+        if (e.repeat !== "weekly" || !e.date) return null;
+        var dp = String(e.date).split("T"), p = dp[0].split("-").map(Number), at = dp[1] ? "T" + dp[1] : "";
+        var day0 = new Date(); day0.setHours(0, 0, 0, 0);
+        var k = Math.max(0, Math.ceil(Math.round((day0 - new Date(p[0], p[1] - 1, p[2])) / 86400000) / 7));
+        return [k, k + 1].map(function (i) {
+          var d = new Date(p[0], p[1] - 1, p[2] + 7 * i);
+          return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + at;
+        });
+      }
       // Every event rolled to its next still-upcoming occurrence.
-      var evs = ((feed && feed.events) || []).concat(Array.isArray(comm) ? comm.map(function (e) { return { title: e.title, start: e.date }; }) : [])
+      var evs = ((feed && feed.events) || []).concat(Array.isArray(comm) ? comm.map(function (e) { return { title: e.title, start: e.date, dates: weeklyDates(e) }; }) : [])
         .map(function (e) {
           if (!e.title) return null;
           var ds = (e.dates && e.dates.length ? e.dates : [e.start]).filter(upMs).sort();
@@ -345,7 +357,8 @@
         return e && e.featured === true && e.title && e.date && ymd(e.date) >= day0;
       }).sort(function (a, b) { return ymd(a.date) - ymd(b.date); }).map(function (p) {
         pinned[p.title] = 1;
-        var bits = [timeStr(p.date), p.place];
+        // A weekly event says so ("Wednesdays from 5:00 PM") rather than one time.
+        var bits = [p.repeat === "weekly" && p.time ? p.time : timeStr(p.date), p.place];
         if (p.rsvpBy && ymd(p.rsvpBy) >= day0) bits.push("RSVP by " + ymd(p.rsvpBy).toLocaleDateString([], { month: "short", day: "numeric" }));
         else if (p.rsvpHead) bits.push(String(p.rsvpHead));
         return '<a class="wkrow wkpin" href="/events#community"><span class="wkt">' + esc(String(p.emoji || "📌").slice(0, 4)) + " <b>" +

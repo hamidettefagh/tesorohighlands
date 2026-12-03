@@ -397,7 +397,17 @@
     fetch("/community-events.json").then(function (r) { return r.json(); }).then(function (list) {
       var el = document.getElementById("commList");
       var today = new Date(); today.setHours(0, 0, 0, 0);
-      var up = (Array.isArray(list) ? list : []).filter(function (e) { return e && e.date && parseStart(e.date).d.getTime() >= today.getTime(); });
+      // A weekly event ("repeat": "weekly") is listed at its next date; its `date` is the
+      // first one. It counts as featured only up to that first date, as on the home page
+      // and in the link preview, so a standing weekly event doesn't hold the top spot.
+      function nextWeekly(e) {
+        if (!e || e.repeat !== "weekly" || !e.date) return e;
+        var first = parseStart(e.date).d, days = Math.round((today - first) / 86400000);
+        if (days <= 0) return e;
+        var d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 7 * Math.ceil(days / 7)), at = e.date.split("T")[1];
+        return Object.assign({}, e, { featured: false, date: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + (at ? "T" + at : "") });
+      }
+      var up = (Array.isArray(list) ? list : []).map(nextWeekly).filter(function (e) { return e && e.date && parseStart(e.date).d.getTime() >= today.getTime(); });
       up.sort(function (a, b) { return parseStart(a.date).d - parseStart(b.date).d; });
       // Usually empty. Rather than an empty card plus an explainer owning the top
       // of the page, collapse the whole section to one quiet line until it has
