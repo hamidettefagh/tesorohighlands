@@ -105,20 +105,16 @@
     "host": "Run by a neighbor through MileStone Nonprofit Org Inc. (milestonenonprofit.org). This site only shares the details."
   },
   {
-    "title": "Grand Opening of The Retreat",
-    "short": "The Retreat opens",
-    "emoji": "🎀",
+    "title": "Soft Opening of The Retreat",
+    "short": "Retreat soft opening",
+    "emoji": "🏡",
     "featured": true,
     "date": "2026-12-20T13:00",
     "time": "1:00 – 4:00 PM",
     "place": "The Retreat",
-    "note": "A ribbon-cutting ceremony to open The Retreat, our new community center. Come celebrate the grand opening and the completion of our community.",
+    "note": "Our new community center. The ribbon-cutting is postponed; its new date goes here once it’s set.",
     "url": "",
-    "flyer": "/img/retreat-grand-opening-2026.webp",
-    "flyerW": 1000,
-    "flyerH": 1200,
-    "flyerAlt": "Flyer: The Retreat. You’re invited to our Grand Opening Ribbon-Cutting Ceremony. Sunday, December 20th, 1:00 PM to 4:00 PM. Come join us as we celebrate the Grand Opening and completion of our community! “More than a neighborhood, we’re a community.” The Retreat Community Center. The details are written out in the text beside it.",
-    "host": "Details from The Retreat’s flyer. This site only shares them."
+    "host": "Details from The Retreat. This site only shares them."
   },
   {
     "title": "Wine Down Wednesdays",
