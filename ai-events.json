@@ -1,42 +1,11 @@
 {
-  "generatedAt": "2026-12-03T15:56:52.266Z",
+  "generatedAt": "2026-12-04T21:31:53.029Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Weekly Thursday Storytime at Barnes & Noble",
-      "url": "https://stores.barnesandnoble.com/store/2642",
-      "start": "2026-12-03T15:00",
-      "venue": "Barnes & Noble, Valencia Town Center",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "Bingo with Budds at Pocock Brewing",
-      "url": "https://calendar.santa-clarita.com/event/pocock_brewing_third_anniversary_beer_festival",
-      "start": "2026-12-03T19:00",
-      "venue": "Pocock Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
+      "title": "Holiday in the Park",
+      "url": "https://www.themeparkinsider.com/flume/202612/12798/",
       "start": "2026-12-04T10:30",
       "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
@@ -48,14 +17,47 @@
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "Theme Park Insider",
+      "added": "2026-12-04T21:31:53.029Z"
+    },
+    {
+      "title": "It's a Wonderful Life at Canyon Theatre Guild",
+      "url": "https://scvnews.com/nov-27-dec-23-canyon-theatre-guild-presents-its-a-wonderful-life/",
+      "start": "2026-12-04T20:00",
+      "venue": "Canyon Theatre Guild",
+      "city": "Newhall",
+      "free": false,
+      "price": null,
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "SCVNews",
+      "added": "2026-12-04T21:31:53.029Z"
+    },
+    {
+      "title": "Family Literacy Festival",
+      "url": "https://library.santaclarita.gov/events/",
+      "start": "2026-12-05T09:00",
+      "venue": "Old Town Newhall Library Branch",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers",
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Public Library",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
       "title": "Free Home Depot Kids Workshop: Holiday Train",
-      "url": "https://www.homedepot.com/c/kids-workshop",
+      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
       "start": "2026-12-05T09:00",
-      "venue": "The Home Depot, Newhall Ranch Rd, Valencia",
+      "venue": "Home Depot, Newhall Ranch Rd",
       "city": "Valencia",
       "free": true,
       "price": "Free",
@@ -64,78 +66,45 @@
       ],
       "source": "Web (AI)",
       "via": "Home Depot",
-      "added": "2026-12-03T15:56:52.265Z"
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2026-12-05T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
+      "title": "Punchlines at The MAIN",
+      "url": "https://calendar.santaclarita.gov/event/punchline-at-the-main",
+      "start": "2026-12-05T20:00",
+      "venue": "The MAIN",
+      "city": "Newhall",
       "free": false,
-      "price": "Included with park admission",
+      "price": "$22 (seniors $17)",
       "audience": [
-        "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Weekly Saturday Storytime at Barnes & Noble",
-      "url": "https://stores.barnesandnoble.com/store/2642",
-      "start": "2026-12-05T11:00",
-      "venue": "Barnes & Noble, Valencia Town Center",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "Winter Magic at Castaic Lake",
-      "url": "https://www.castaiclake.com/wintermagic",
-      "start": "2026-12-05T15:00",
-      "venue": "Castaic Lake State Recreation Area",
-      "city": "Castaic",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Friends of Castaic Lake",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "DEAF & ASL Event at Pocock Brewing Company",
-      "url": "https://deafcal.org/venue/pocock-brewing-company/",
-      "start": "2026-12-05T17:00",
-      "venue": "Pocock Brewing Company",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2026-12-06T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
+        "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Deaf Cal Events",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "VCCFM",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Pocock Brewing 10th Anniversary Beer Festival",
-      "url": "https://scvnews.com/santa-clarita-spotlight-highlights-local-breweries/",
-      "start": "2026-12-06",
-      "venue": "Pocock Brewing Company",
+      "title": "Circle of Hope 2026 Santa Crawl",
+      "url": "https://scvnews.com/dec-10-circle-of-hope-2026-santa-crawl-main-street-old-town-newhall/",
+      "start": "2026-12-10T18:00",
+      "venue": "Main Street, Old Town Newhall",
       "city": "Santa Clarita",
       "free": false,
       "price": null,
@@ -144,80 +113,13 @@
       ],
       "source": "Web (AI)",
       "via": "SCVNews",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "Valencia FivePoint Farmers' Market",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2026-12-06T08:30",
-      "venue": "Valencia FivePoint Farmers' Market",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2026-12-06T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "Ugly Sweater Holiday Market at Lucky Luke Brewing",
-      "url": "https://scvnews.com/dec-6-ugly-sweater-holiday-market-at-lucky-luke-brewing/",
-      "start": "2026-12-06T13:30",
-      "venue": "Lucky Luke Brewing, Rye Canyon Loop",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "SCVNews",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2026-12-09T15:00",
-      "venue": "Canyon Country Farmers Market",
-      "city": "Canyon Country",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-03T15:56:52.265Z"
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
       "title": "Free Lowe's Kids Workshop: Holiday Trolley Car",
-      "url": "https://www.lowes.com/events",
+      "url": "https://moneysavingmom.com/free-build-grow-event-at-lowes/",
       "start": "2026-12-12T10:00",
-      "venue": "Lowe's Home Improvement (select stores, call ahead)",
+      "venue": "Lowe's (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -225,26 +127,27 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "Lowe's",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "Money Saving Mom",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Weekly Saturday Storytime at Barnes & Noble",
+      "title": "Barnes & Noble Valencia Saturday Storytime",
       "url": "https://stores.barnesandnoble.com/store/2642",
       "start": "2026-12-12T11:00",
-      "venue": "Barnes & Noble, Valencia Town Center",
+      "venue": "Barnes & Noble, Valencia",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids"
+        "kids",
+        "toddlers"
       ],
       "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "Barnes & Noble",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "One Christmas Night in Memphis at Santa Clarita Performing Arts Center",
+      "title": "One Christmas Night in Memphis",
       "url": "https://pac.canyons.edu/shows/index.php",
       "start": "2026-12-12T19:00",
       "venue": "Santa Clarita Performing Arts Center",
@@ -252,20 +155,19 @@
       "free": false,
       "price": null,
       "audience": [
-        "kids",
-        "teens",
-        "adults"
+        "adults",
+        "teens"
       ],
       "source": "Web (AI)",
-      "via": "PAC Canyons",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "Santa Clarita Performing Arts Center",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Valencia FivePoint Farmers' Market",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2026-12-13T08:30",
-      "venue": "Valencia FivePoint Farmers' Market",
-      "city": "Valencia",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2026-12-13T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
+      "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
@@ -274,64 +176,65 @@
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "VCCFM",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2026-12-16T15:00",
-      "venue": "Canyon Country Farmers Market",
-      "city": "Canyon Country",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-03T15:56:52.265Z"
-    },
-    {
-      "title": "Weekly Thursday Storytime at Barnes & Noble",
+      "title": "Barnes & Noble Valencia Weekly Thursday Storytime",
       "url": "https://stores.barnesandnoble.com/store/2642",
       "start": "2026-12-17T15:00",
-      "venue": "Barnes & Noble, Valencia Town Center",
+      "venue": "Barnes & Noble, Valencia",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids"
+        "kids",
+        "toddlers"
       ],
       "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "Barnes & Noble",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Santa Clarita Ballet Presents: The Nutcracker",
-      "url": "https://pac.canyons.edu/shows/index.php",
+      "title": "Holiday in the Park - Tacky Sweater Day",
+      "url": "https://www.themeparkinsider.com/flume/202612/12798/",
+      "start": "2026-12-18T14:00",
+      "venue": "Six Flags Magic Mountain",
+      "city": "Valencia",
+      "free": false,
+      "price": "Included with park admission",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Theme Park Insider",
+      "added": "2026-12-04T21:31:53.029Z"
+    },
+    {
+      "title": "Santa Clarita Ballet Presents The Nutcracker",
+      "url": "https://santaclaritamagazine.com/2026/10/santa-clarita-ballet-presents-32nd-annual-the-nutcracker-2026/",
       "start": "2026-12-19T13:00",
-      "venue": "Santa Clarita Performing Arts Center",
+      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
       "free": false,
-      "price": null,
+      "price": "$70+",
       "audience": [
         "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Ballet",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "Santa Clarita Magazine",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Valencia FivePoint Farmers' Market",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2026-12-20T08:30",
-      "venue": "Valencia FivePoint Farmers' Market",
-      "city": "Valencia",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2026-12-20T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
+      "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
@@ -340,25 +243,25 @@
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "VCCFM",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
-      "title": "Santa Clarita Ballet Presents: The Nutcracker",
-      "url": "https://pac.canyons.edu/shows/index.php",
+      "title": "Santa Clarita Ballet Presents The Nutcracker",
+      "url": "https://santaclaritamagazine.com/2026/10/santa-clarita-ballet-presents-32nd-annual-the-nutcracker-2026/",
       "start": "2026-12-20T13:00",
-      "venue": "Santa Clarita Performing Arts Center",
+      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
       "free": false,
-      "price": null,
+      "price": "$70+",
       "audience": [
         "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Ballet",
-      "added": "2026-12-03T15:56:52.265Z"
+      "via": "Santa Clarita Magazine",
+      "added": "2026-12-04T21:31:53.029Z"
     },
     {
       "title": "Canyon Country Farmers Market",
@@ -378,26 +281,129 @@
       "added": "2026-12-03T15:56:52.265Z"
     },
     {
-      "title": "Weekly Saturday Storytime at Barnes & Noble",
+      "title": "Barnes & Noble Valencia Weekly Saturday Storytime",
       "url": "https://stores.barnesandnoble.com/store/2642",
       "start": "2026-12-26T11:00",
-      "venue": "Barnes & Noble, Valencia Town Center",
+      "venue": "Barnes & Noble, Valencia",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids"
+        "kids",
+        "toddlers"
       ],
       "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
+      "via": "Barnes & Noble",
+      "added": "2026-12-04T21:31:53.029Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2026-12-27T08:30",
+      "venue": "Valencia FivePoint Farmers Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-04T21:31:53.029Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2026-12-30T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
       "added": "2026-12-03T15:56:52.265Z"
     },
     {
-      "title": "Valencia FivePoint Farmers' Market",
+      "title": "Valencia FivePoint Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2026-12-27T08:30",
-      "venue": "Valencia FivePoint Farmers' Market",
+      "start": "2027-01-03T08:30",
+      "venue": "Valencia FivePoint Farmers Market",
       "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-04T21:31:53.029Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-06T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-03T15:56:52.265Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-10T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-04T21:31:53.029Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-10T08:30",
+      "venue": "Valencia FivePoint Farmers Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-04T21:31:53.029Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-13T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
       "free": true,
       "price": "Free",
       "audience": [
