@@ -1,54 +1,63 @@
 {
-  "generatedAt": "2026-11-27T23:35:46.925Z",
-  "weekendOf": "2026-11-27",
+  "generatedAt": "2026-12-04T22:38:30.616Z",
+  "weekendOf": "2026-12-04",
   "model": "claude-haiku-4-5",
-  "intro": "Here's what to do this weekend in Tesoro Highlands and around Santa Clarita.",
+  "intro": "Here's what's happening in Tesoro Highlands this weekend.",
   "picks": [
     {
-      "emoji": "🌽",
-      "day": "Sat",
-      "time": "8:30 AM",
-      "title": "Old Town Newhall Farmers Market",
-      "price": "free",
-      "note": "Fresh local produce, perfect for Saturday morning",
-      "url": "https://calendar.santaclarita.gov/event/old_town_newhall_farmers_market_199"
+      "emoji": "🎢",
+      "day": "Fri",
+      "time": "10:30 AM",
+      "title": "Holiday in the Park",
+      "price": "",
+      "note": "Holiday magic with the whole family at the park",
+      "url": "https://www.themeparkinsider.com/flume/202612/12798/"
     },
     {
-      "emoji": "🏛️",
+      "emoji": "🚂",
+      "day": "Sat",
+      "time": "9 AM",
+      "title": "Free Home Depot Kids Workshop: Holiday Train",
+      "price": "free",
+      "note": "Free kids workshop—build and take home a train",
+      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055"
+    },
+    {
+      "emoji": "🎅",
       "day": "Sat",
       "time": "10 AM",
-      "title": "Hart Mansion Group Tour 10:00a.m.",
+      "title": "Santa Day at the Sheriff’s Station: a free toy for every child 0–17, plus Santa and deputies",
       "price": "free",
-      "note": "Free mansion tours all weekend, great for families",
-      "url": "https://santaclarita.librarycalendar.com/event/copy-hart-mansion-group-tour-1000am-36550"
+      "note": "Meet Santa at the Sheriff's Station, free toys for kids",
+      "url": "https://tesorohighlands.com/holidays#r-santaday"
     },
     {
-      "emoji": "🎉",
-      "day": "Fri",
-      "time": "9 PM",
-      "title": "Black Friday Thanksgiving Hangover Party!",
-      "price": "$23.18–$55.20",
-      "note": "Festive night out for adults looking to unwind",
-      "url": "https://www.eventbrite.com/e/black-friday-thanksgiving-hangover-party-tickets-2004805323691"
-    },
-    {
-      "emoji": "🥬",
+      "emoji": "🌽",
       "day": "Sun",
-      "time": "8:30 AM",
-      "title": "Valencia FivePoint Farmers Market",
+      "time": "8 AM",
+      "title": "Santa Clarita Certified Farmers' Market",
       "price": "free",
-      "note": "Another farmers market option for Sunday shoppers",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market"
+      "note": "Sunday morning farmers market, local and free",
+      "url": "https://www.vccfm.org/santa-clarita"
     },
     {
-      "emoji": "🎭",
-      "day": "Fri",
+      "emoji": "🎤",
+      "day": "Sat",
       "time": "8 PM",
-      "title": "It's a Wonderful Life",
-      "price": "$25",
-      "note": "Classic holiday show for families and older kids",
-      "url": "https://www.canyontheatre.org"
+      "title": "Punchlines at The MAIN",
+      "price": "from $17",
+      "note": "Stand-up comedy night for the grown-ups",
+      "url": "https://calendar.santaclarita.gov/event/punchline-at-the-main"
+    },
+    {
+      "emoji": "✨",
+      "day": "Sun",
+      "time": "9:30 AM",
+      "title": "Sensory Santa Visit",
+      "price": "free",
+      "note": "Sensory-friendly Santa visit, great for all kids",
+      "url": "https://www.valenciatowncenter.com/event/45664-sensory-santa-visit"
     }
   ],
-  "waText": "🌵 *This weekend in Tesoro Highlands*\nHere's what to do this weekend in Tesoro Highlands and around Santa Clarita.\n\n🌽 *Sat 8:30 AM* — Old Town Newhall Farmers Market (free)\n   Fresh local produce, perfect for Saturday morning\n🏛️ *Sat 10 AM* — Hart Mansion Group Tour 10:00a.m. (free)\n   Free mansion tours all weekend, great for families\n🎉 *Fri 9 PM* — Black Friday Thanksgiving Hangover Party! ($23.18–$55.20)\n   Festive night out for adults looking to unwind\n🥬 *Sun 8:30 AM* — Valencia FivePoint Farmers Market (free)\n   Another farmers market option for Sunday shoppers\n🎭 *Fri 8 PM* — It's a Wonderful Life ($25)\n   Classic holiday show for families and older kids\n\nFull list → https://tesorohighlands.com/events"
+  "waText": "🌵 *This weekend in Tesoro Highlands*\nHere's what's happening in Tesoro Highlands this weekend.\n\n🎢 *Fri 10:30 AM* — Holiday in the Park\n   Holiday magic with the whole family at the park\n🚂 *Sat 9 AM* — Free Home Depot Kids Workshop: Holiday Train (free)\n   Free kids workshop—build and take home a train\n🎅 *Sat 10 AM* — Santa Day at the Sheriff’s Station: a free toy for every child 0–17, plus Santa and deputies (free)\n   Meet Santa at the Sheriff's Station, free toys for kids\n🌽 *Sun 8 AM* — Santa Clarita Certified Farmers' Market (free)\n   Sunday morning farmers market, local and free\n🎤 *Sat 8 PM* — Punchlines at The MAIN (from $17)\n   Stand-up comedy night for the grown-ups\n✨ *Sun 9:30 AM* — Sensory Santa Visit (free)\n   Sensory-friendly Santa visit, great for all kids\n\nFull list → https://tesorohighlands.com/events"
 }
