@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:52:30.291Z",
+  "generatedAt": "2026-12-05T07:43:35.663Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -197,20 +197,6 @@
       ],
       "source": "Eventbrite",
       "added": "2026-11-05T12:19:18.682Z"
-    },
-    {
-      "title": "Sande Strings Holiday Performance",
-      "url": "https://www.valenciatowncenter.com/event/43700-sande-strings-holiday-performance",
-      "start": "2026-12-04T18:00",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-10-14T07:55:13.493Z"
     },
     {
       "title": "Commercial Music: College Of The Canyons Music",
