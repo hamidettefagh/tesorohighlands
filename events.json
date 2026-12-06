@@ -1,21 +1,7 @@
 {
-  "generatedAt": "2026-12-05T17:13:17.001Z",
+  "generatedAt": "2026-12-06T01:40:24.545Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Breakfast With Santa",
-      "url": "https://www.valenciatowncenter.com/event/46892-breakfast-with-santa",
-      "start": "2026-12-05T08:00",
-      "venue": "Salt Creek Grille, Valencia Town Center",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-12-04T13:52:30.291Z"
-    },
     {
       "title": "19th Annual Family Literacy Festival",
       "url": "https://santaclarita.librarycalendar.com/event/19th-annual-family-literacy-festival-41878",
@@ -109,20 +95,6 @@
       ],
       "repeats": 5,
       "added": "2026-11-18T17:14:43.965Z"
-    },
-    {
-      "title": "Find Your New Best Friend: Pet Adoption Event",
-      "url": "https://www.valenciatowncenter.com/event/46580-find-your-new-best-friend-pet-adoption-event",
-      "start": "2026-12-05T11:00",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-11-24T04:46:59.213Z"
     },
     {
       "title": "Hart Mansion Tour 12:00p.m.",
