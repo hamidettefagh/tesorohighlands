@@ -1,21 +1,7 @@
 {
-  "generatedAt": "2026-12-06T13:28:29.933Z",
+  "generatedAt": "2026-12-06T22:46:26.706Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Sensory Santa Visit",
-      "url": "https://www.valenciatowncenter.com/event/45664-sensory-santa-visit",
-      "start": "2026-12-06T09:30",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-11-04T12:06:26.438Z"
-    },
     {
       "title": "Hart Mansion Tour 11:00a.m.",
       "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1100am-36667",
