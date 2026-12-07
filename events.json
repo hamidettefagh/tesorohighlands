@@ -1,202 +1,7 @@
 {
-  "generatedAt": "2026-12-06T22:46:26.706Z",
+  "generatedAt": "2026-12-07T08:06:51.333Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Hart Mansion Tour 11:00a.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1100am-36667",
-      "start": "2026-12-06T11:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-06T11:00",
-        "2026-12-12T11:00",
-        "2026-12-13T11:00",
-        "2026-12-19T11:00",
-        "2026-12-20T11:00",
-        "2026-12-26T11:00"
-      ],
-      "repeats": 5,
-      "added": "2026-11-18T17:14:43.965Z"
-    },
-    {
-      "title": "Hart Mansion Tour 12:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1200pm-36735",
-      "start": "2026-12-06T12:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-06T12:00",
-        "2026-12-09T12:00",
-        "2026-12-10T12:00",
-        "2026-12-11T12:00",
-        "2026-12-12T12:00",
-        "2026-12-13T12:00",
-        "2026-12-16T12:00",
-        "2026-12-17T12:00",
-        "2026-12-18T12:00",
-        "2026-12-19T12:00",
-        "2026-12-20T12:00",
-        "2026-12-23T12:00",
-        "2026-12-26T12:00"
-      ],
-      "repeats": 12,
-      "added": "2026-07-25T09:59:46.269Z"
-    },
-    {
-      "title": "Hart Mansion Tour 1:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-100pm-36813",
-      "start": "2026-12-06T13:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-06T13:00",
-        "2026-12-09T13:00",
-        "2026-12-10T13:00",
-        "2026-12-11T13:00",
-        "2026-12-12T13:00",
-        "2026-12-13T13:00",
-        "2026-12-16T13:00",
-        "2026-12-17T13:00",
-        "2026-12-18T13:00",
-        "2026-12-19T13:00",
-        "2026-12-20T13:00",
-        "2026-12-23T13:00",
-        "2026-12-26T13:00"
-      ],
-      "repeats": 12,
-      "added": "2026-10-20T13:32:46.873Z"
-    },
-    {
-      "title": "Hart Mansion Tour 2:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-200pm-36889",
-      "start": "2026-12-06T14:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-06T14:00",
-        "2026-12-09T14:00",
-        "2026-12-10T14:00",
-        "2026-12-11T14:00",
-        "2026-12-12T14:00",
-        "2026-12-13T14:00",
-        "2026-12-16T14:00",
-        "2026-12-17T14:00",
-        "2026-12-18T14:00",
-        "2026-12-19T14:00",
-        "2026-12-20T14:00",
-        "2026-12-23T14:00",
-        "2026-12-26T14:00"
-      ],
-      "repeats": 12,
-      "added": "2026-10-20T13:32:46.873Z"
-    },
-    {
-      "title": "Adult Recess",
-      "url": "https://santaclarita.librarycalendar.com/event/hold-adult-recess-37026",
-      "start": "2026-12-06T14:30",
-      "venue": "Valencia Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-06T14:30"
-      ],
-      "added": "2026-11-20T16:57:09.907Z"
-    },
-    {
-      "title": "Hart Mansion Tour 3:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-300pm-36929",
-      "start": "2026-12-06T15:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-06T15:00",
-        "2026-12-12T15:00",
-        "2026-12-13T15:00",
-        "2026-12-19T15:00",
-        "2026-12-20T15:00",
-        "2026-12-26T15:00"
-      ],
-      "repeats": 5,
-      "added": "2026-11-18T17:14:43.965Z"
-    },
-    {
-      "title": "A Holiday To Remember: Santa Clarita Master Chorale",
-      "url": "https://pac.canyons.edu/shows/holiday-remember.php",
-      "start": "2026-12-06T16:00",
-      "venue": "Santa Clarita Performing Arts Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Performing Arts Center",
-      "added": "2026-11-10T02:43:44.121Z"
-    },
-    {
-      "title": "New Year, New Intentions: Journaling & Sound Bath",
-      "url": "https://www.eventbrite.com/e/new-year-new-intentions-journaling-sound-bath-tickets-2004031809088",
-      "start": "2026-12-06T17:00",
-      "venue": "The Haven",
-      "city": "Castaic",
-      "free": false,
-      "price": "$39.19",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-11-20T07:16:59.302Z"
-    },
-    {
-      "title": "Chanukah Festival",
-      "url": "https://www.valenciatowncenter.com/event/46822-chanukah-festival",
-      "start": "2026-12-06T17:00",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-12-04T01:03:34.199Z"
-    },
     {
       "title": "Sensory Storytime",
       "url": "https://santaclarita.librarycalendar.com/event/sensory-storytime-37776",
@@ -399,6 +204,96 @@
       ],
       "repeats": 2,
       "added": "2026-11-15T15:39:01.830Z"
+    },
+    {
+      "title": "Hart Mansion Tour 12:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1200pm-36736",
+      "start": "2026-12-09T12:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-09T12:00",
+        "2026-12-10T12:00",
+        "2026-12-11T12:00",
+        "2026-12-12T12:00",
+        "2026-12-13T12:00",
+        "2026-12-16T12:00",
+        "2026-12-17T12:00",
+        "2026-12-18T12:00",
+        "2026-12-19T12:00",
+        "2026-12-20T12:00",
+        "2026-12-23T12:00",
+        "2026-12-26T12:00",
+        "2026-12-27T12:00"
+      ],
+      "repeats": 12,
+      "added": "2026-07-25T09:59:46.269Z"
+    },
+    {
+      "title": "Hart Mansion Tour 1:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-100pm-36814",
+      "start": "2026-12-09T13:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-09T13:00",
+        "2026-12-10T13:00",
+        "2026-12-11T13:00",
+        "2026-12-12T13:00",
+        "2026-12-13T13:00",
+        "2026-12-16T13:00",
+        "2026-12-17T13:00",
+        "2026-12-18T13:00",
+        "2026-12-19T13:00",
+        "2026-12-20T13:00",
+        "2026-12-23T13:00",
+        "2026-12-26T13:00",
+        "2026-12-27T13:00"
+      ],
+      "repeats": 12,
+      "added": "2026-10-20T13:32:46.873Z"
+    },
+    {
+      "title": "Hart Mansion Tour 2:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-200pm-36890",
+      "start": "2026-12-09T14:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-09T14:00",
+        "2026-12-10T14:00",
+        "2026-12-11T14:00",
+        "2026-12-12T14:00",
+        "2026-12-13T14:00",
+        "2026-12-16T14:00",
+        "2026-12-17T14:00",
+        "2026-12-18T14:00",
+        "2026-12-19T14:00",
+        "2026-12-20T14:00",
+        "2026-12-23T14:00",
+        "2026-12-26T14:00",
+        "2026-12-27T14:00"
+      ],
+      "repeats": 12,
+      "added": "2026-10-20T13:32:46.873Z"
     },
     {
       "title": "Teen Crafts and Stuff: Sew What?! Tote Bags",
@@ -617,6 +512,44 @@
       "added": "2026-12-06T13:28:29.933Z"
     },
     {
+      "title": "Science Explorers: Anatomy for Kids",
+      "url": "https://santaclarita.librarycalendar.com/event/science-explorers-anatomy-kids-43135",
+      "start": "2026-12-11T15:00",
+      "venue": "Valencia Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers",
+        "kids"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-11T15:00",
+        "2026-12-12T15:00"
+      ],
+      "repeats": 1,
+      "added": "2026-12-07T08:06:51.332Z"
+    },
+    {
+      "title": "Teen Study Café (1 of 5)",
+      "url": "https://santaclarita.librarycalendar.com/event/teen-study-cafe-1-5-35932",
+      "start": "2026-12-11T15:30",
+      "venue": "Old Town Newhall Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-11T15:30"
+      ],
+      "added": "2026-12-07T08:06:51.332Z"
+    },
+    {
       "title": "The Cube Presents A Christmas Carol (Fri 7pm Show)",
       "url": "https://www.eventbrite.com/e/the-cube-presents-a-christmas-carol-fri-7pm-show-tickets-2001942986363",
       "start": "2026-12-11T19:00",
@@ -657,6 +590,25 @@
       ],
       "source": "Eventbrite",
       "added": "2026-11-22T21:50:13.724Z"
+    },
+    {
+      "title": "Sit and Stitch",
+      "url": "https://santaclarita.librarycalendar.com/event/sit-and-stitch-24359",
+      "start": "2026-12-12T10:00",
+      "venue": "Canyon Country Jo Anne Darcy Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-12T10:00",
+        "2026-12-26T10:00"
+      ],
+      "repeats": 1,
+      "added": "2026-12-07T08:06:51.332Z"
     },
     {
       "title": "West Ranch High School Studio: A Jazz Band Performance",
