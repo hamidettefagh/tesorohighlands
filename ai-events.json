@@ -1,59 +1,30 @@
 {
-  "generatedAt": "2026-12-08T03:03:36.528Z",
+  "generatedAt": "2026-12-09T00:10:56.044Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Weekly Thursday Storytime at Barnes & Noble Valencia",
-      "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
-      "start": "2026-12-10T15:00",
-      "venue": "Barnes & Noble, 23630 Valencia Blvd",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers",
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble",
-      "added": "2026-12-08T03:03:36.528Z"
-    },
-    {
-      "title": "Circle of Hope 2026 Santa Crawl",
-      "url": "https://www.hometownstation.com/santa-clarita-news/press-releases/dec-10-circle-of-hope-2026-santa-crawl-main-street-old-town-newhall-621449",
-      "start": "2026-12-10T18:00",
-      "venue": "Main Street in Old Town Newhall",
+      "title": "Old Town Newhall Farmers Market",
+      "url": "https://www.yelp.com/biz/old-town-newhall-farmers-market-santa-clarita",
+      "start": "2026-12-12T08:30",
+      "venue": "Old Town Newhall Library parking lot",
       "city": "Newhall",
       "free": true,
       "price": "Free",
       "audience": [
+        "kids",
+        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Hometown Station",
-      "added": "2026-12-08T03:03:36.528Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2026-12-11T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Old Town Newhall Farmers Market",
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
       "title": "Free Lowe's Kids Workshop: Holiday Trolley Car",
-      "url": "https://www.milehighonthecheap.com/lowes-free-kids-workshop/",
+      "url": "https://www.lowes.com/l/kids-workshops/",
       "start": "2026-12-12T10:00",
-      "venue": "Lowe's (participating stores, call ahead)",
+      "venue": "Lowe's, Bouquet Canyon Rd (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -61,11 +32,11 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "Mile High on the Cheap",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Lowe's",
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
-      "title": "Saturday Storytime with the Author at Barnes & Noble Valencia",
+      "title": "Free Weekly Storytime at Barnes & Noble Valencia",
       "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
       "start": "2026-12-12T11:00",
       "venue": "Barnes & Noble, 23630 Valencia Blvd",
@@ -77,27 +48,43 @@
       ],
       "source": "Web (AI)",
       "via": "Barnes & Noble",
-      "added": "2026-12-08T03:03:36.528Z"
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
-      "title": "One Christmas Night in Memphis - Santa Clarita Performing Arts Center",
+      "title": "One Christmas Night in Memphis at Santa Clarita Performing Arts Center",
       "url": "https://santaclaritapac.universitytickets.com/",
       "start": "2026-12-12T19:00",
-      "venue": "Santa Clarita Performing Arts Center",
+      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
       "free": false,
       "price": null,
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Performing Arts Center",
+      "added": "2026-12-09T00:10:56.044Z"
+    },
+    {
+      "title": "Santa Clarita Symphony Orchestra Snowfall Spectacular at Saugus High School",
+      "url": "https://www.santaclaritasymphonyorchestra.org/",
+      "start": "2026-12-13T16:00",
+      "venue": "Saugus High School Performing Arts Center",
+      "city": "Saugus",
+      "free": false,
+      "price": "$30",
       "audience": [
         "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita PAC",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Santa Clarita Symphony Orchestra",
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
-      "title": "Thursday Storytime with the Author at Barnes & Noble Valencia",
+      "title": "Free Weekly Storytime at Barnes & Noble Valencia",
       "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
       "start": "2026-12-17T15:00",
       "venue": "Barnes & Noble, 23630 Valencia Blvd",
@@ -109,7 +96,7 @@
       ],
       "source": "Web (AI)",
       "via": "Barnes & Noble",
-      "added": "2026-12-08T03:03:36.528Z"
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
       "title": "Holiday in the Park at Six Flags Magic Mountain",
@@ -130,7 +117,7 @@
     },
     {
       "title": "Tacky Sweater Day with 800-Drone Show at Six Flags Magic Mountain",
-      "url": "https://travel.yahoo.com/news/articles/six-flags-magic-mountain-hosting-121000244.html",
+      "url": "https://www.themeparkinsider.com/flume/202612/12798/",
       "start": "2026-12-18T14:00",
       "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
@@ -142,29 +129,31 @@
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Yahoo Travel",
+      "via": "Theme Park Insider",
       "added": "2026-12-08T03:03:36.528Z"
     },
     {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2026-12-18T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
+      "title": "Old Town Newhall Farmers Market",
+      "url": "https://www.yelp.com/biz/old-town-newhall-farmers-market-santa-clarita",
+      "start": "2026-12-19T08:30",
+      "venue": "Old Town Newhall Library parking lot",
+      "city": "Newhall",
       "free": true,
       "price": "Free",
       "audience": [
+        "kids",
+        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Old Town Newhall Farmers Market",
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
-      "title": "Santa Clarita Ballet Presents The Nutcracker",
+      "title": "The Nutcracker - Santa Clarita Ballet at Santa Clarita Performing Arts Center",
       "url": "https://santaclaritapac.universitytickets.com/",
       "start": "2026-12-19T13:00",
-      "venue": "Santa Clarita Performing Arts Center",
+      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
       "free": false,
       "price": null,
@@ -174,14 +163,14 @@
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita PAC",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Santa Clarita Performing Arts Center",
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
-      "title": "Santa Clarita Ballet Presents The Nutcracker",
+      "title": "The Nutcracker - Santa Clarita Ballet at Santa Clarita Performing Arts Center",
       "url": "https://santaclaritapac.universitytickets.com/",
       "start": "2026-12-20T13:00",
-      "venue": "Santa Clarita Performing Arts Center",
+      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
       "free": false,
       "price": null,
@@ -191,43 +180,11 @@
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita PAC",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Santa Clarita Performing Arts Center",
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
-      "title": "It's a Wonderful Life - Canyon Theatre Guild",
-      "url": "https://scvnews.com/nov-27-dec-23-canyon-theatre-guild-presents-its-a-wonderful-life/",
-      "start": "2026-12-23",
-      "venue": "Canyon Theatre Guild",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "SCVNews",
-      "added": "2026-12-06T21:23:01.960Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2026-12-25T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-08T03:03:36.528Z"
-    },
-    {
-      "title": "Weekly Saturday Storytime at Barnes & Noble Valencia",
+      "title": "Free Weekly Storytime at Barnes & Noble Valencia",
       "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
       "start": "2026-12-26T11:00",
       "venue": "Barnes & Noble, 23630 Valencia Blvd",
@@ -239,28 +196,13 @@
       ],
       "source": "Web (AI)",
       "via": "Barnes & Noble",
-      "added": "2026-12-08T03:03:36.528Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-01T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-08T03:03:36.528Z"
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
       "title": "Free Home Depot Kids Workshop: Claw Machine Bank",
-      "url": "https://www.debtfreespending.com/free-home-depot-kids-workshop-december-2026-build-a-holiday-train/",
+      "url": "https://www.homedepot.com/c/kids",
       "start": "2027-01-02T09:00",
-      "venue": "The Home Depot (participating stores, call ahead)",
+      "venue": "The Home Depot, Golden Triangle Rd (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -268,29 +210,14 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "Debt Free Spending",
-      "added": "2026-12-08T03:03:36.528Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-08T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Home Depot",
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
       "title": "Free Lowe's Kids Workshop: Winter Play Lodge",
-      "url": "https://www.milehighonthecheap.com/lowes-free-kids-workshop/",
+      "url": "https://www.lowes.com/l/kids-workshops/",
       "start": "2027-01-16T10:00",
-      "venue": "Lowe's (participating stores, call ahead)",
+      "venue": "Lowe's, Bouquet Canyon Rd (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -298,25 +225,24 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "Mile High on the Cheap",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Lowe's",
+      "added": "2026-12-09T00:10:56.044Z"
     },
     {
-      "title": "A Taste of Ireland",
+      "title": "A Taste of Ireland at Santa Clarita Performing Arts Center",
       "url": "https://santaclaritapac.universitytickets.com/",
       "start": "2027-01-17T15:30",
-      "venue": "Santa Clarita Performing Arts Center",
+      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
       "free": false,
       "price": null,
       "audience": [
-        "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita PAC",
-      "added": "2026-12-08T03:03:36.528Z"
+      "via": "Santa Clarita Performing Arts Center",
+      "added": "2026-12-09T00:10:56.044Z"
     }
   ]
 }
