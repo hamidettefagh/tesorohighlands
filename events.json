@@ -1,146 +1,7 @@
 {
-  "generatedAt": "2026-12-08T23:31:47.187Z",
+  "generatedAt": "2026-12-09T11:19:02.320Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Sensory Storytime",
-      "url": "https://santaclarita.librarycalendar.com/event/sensory-storytime-37776",
-      "start": "2026-12-08T09:30",
-      "venue": "Canyon Country Jo Anne Darcy Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers",
-        "kids"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-08T09:30",
-        "2026-12-15T09:30"
-      ],
-      "repeats": 1,
-      "added": "2026-11-22T16:15:26.106Z"
-    },
-    {
-      "title": "Storytime",
-      "url": "https://santaclarita.librarycalendar.com/event/storytime-36970",
-      "start": "2026-12-08T09:30",
-      "venue": "Valencia Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-08T09:30",
-        "2026-12-09T09:30",
-        "2026-12-15T09:30",
-        "2026-12-16T09:30"
-      ],
-      "repeats": 3,
-      "added": "2026-11-25T14:19:55.225Z"
-    },
-    {
-      "title": "All Together, Now! Winter Wildlife Wreaths!",
-      "url": "https://santaclarita.librarycalendar.com/event/ada-newhall-placeheld-35747",
-      "start": "2026-12-08T11:30",
-      "venue": "Old Town Newhall Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-08T11:30"
-      ],
-      "added": "2026-11-26T13:52:52.333Z"
-    },
-    {
-      "title": "LEGO® Block Party",
-      "url": "https://santaclarita.librarycalendar.com/event/legor-block-party-37834",
-      "start": "2026-12-08T15:30",
-      "venue": "Canyon Country Jo Anne Darcy Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers",
-        "kids"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-08T15:30"
-      ],
-      "added": "2026-11-29T13:22:15.339Z"
-    },
-    {
-      "title": "Teen Crafts and Stuff: Winter Perler Beads",
-      "url": "https://santaclarita.librarycalendar.com/event/teen-crafts-and-stuff-winter-perler-beads-36960",
-      "start": "2026-12-08T15:30",
-      "venue": "Valencia Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-08T15:30"
-      ],
-      "added": "2026-11-29T13:22:15.339Z"
-    },
-    {
-      "title": "Read to a Dog",
-      "url": "https://santaclarita.librarycalendar.com/event/read-dog-31633",
-      "start": "2026-12-08T16:00",
-      "venue": "Old Town Newhall Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-08T16:00"
-      ],
-      "added": "2026-12-01T22:36:05.063Z"
-    },
-    {
-      "title": "Retinal Imaging Meeting",
-      "url": "https://www.eventbrite.com/e/retinal-imaging-meeting-tickets-2004717940325",
-      "start": "2026-12-08T18:00",
-      "venue": "Kindred Spirits Wine Bar",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$20",
-      "audience": [
-        "adults"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-11-20T07:16:59.302Z"
-    },
-    {
-      "title": "Guitar Ensemble: College Of The Canyons Music",
-      "url": "https://pac.canyons.edu/shows/doo-wop.php",
-      "start": "2026-12-08T19:00",
-      "venue": "Santa Clarita Performing Arts Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Performing Arts Center",
-      "added": "2026-09-03T04:32:35.375Z"
-    },
     {
       "title": "Cuenta Cuentos",
       "url": "https://santaclarita.librarycalendar.com/event/cuenta-cuentos-36305",
@@ -160,6 +21,26 @@
       ],
       "repeats": 1,
       "added": "2026-12-02T21:31:41.550Z"
+    },
+    {
+      "title": "Storytime",
+      "url": "https://santaclarita.librarycalendar.com/event/storytime-36971",
+      "start": "2026-12-09T09:30",
+      "venue": "Valencia Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-09T09:30",
+        "2026-12-15T09:30",
+        "2026-12-16T09:30"
+      ],
+      "repeats": 2,
+      "added": "2026-11-25T14:19:55.225Z"
     },
     {
       "title": "Santa Clarita Shuffle Scavenger Hunt",
@@ -625,6 +506,29 @@
       "added": "2026-12-07T08:06:51.332Z"
     },
     {
+      "title": "Hart Mansion Tour 11:00a.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1100am-36668",
+      "start": "2026-12-12T11:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-12T11:00",
+        "2026-12-13T11:00",
+        "2026-12-19T11:00",
+        "2026-12-20T11:00",
+        "2026-12-26T11:00",
+        "2026-12-27T11:00"
+      ],
+      "repeats": 5,
+      "added": "2026-12-09T11:19:02.319Z"
+    },
+    {
       "title": "West Ranch High School Studio: A Jazz Band Performance",
       "url": "https://www.valenciatowncenter.com/event/45430-west-ranch-high-school-studio-a-jazz-band-performance",
       "start": "2026-12-12T11:00",
@@ -665,6 +569,63 @@
       ],
       "source": "Eventbrite",
       "added": "2026-12-08T23:31:47.186Z"
+    },
+    {
+      "title": "Tales From the Dark Stacks",
+      "url": "https://santaclarita.librarycalendar.com/event/adult-hold-tales-dark-stacks-22911",
+      "start": "2026-12-12T13:00",
+      "venue": "Valencia Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-12T13:00"
+      ],
+      "added": "2026-12-09T11:19:02.319Z"
+    },
+    {
+      "title": "Puzzlepalooza",
+      "url": "https://santaclarita.librarycalendar.com/event/puzzlepalooza-36012",
+      "start": "2026-12-12T14:00",
+      "venue": "Canyon Country Jo Anne Darcy Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-12T14:00"
+      ],
+      "added": "2026-12-09T11:19:02.319Z"
+    },
+    {
+      "title": "Hart Mansion Tour 3:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-300pm-36930",
+      "start": "2026-12-12T15:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-12T15:00",
+        "2026-12-13T15:00",
+        "2026-12-19T15:00",
+        "2026-12-20T15:00",
+        "2026-12-26T15:00",
+        "2026-12-27T15:00"
+      ],
+      "repeats": 5,
+      "added": "2026-12-09T11:19:02.319Z"
     },
     {
       "title": "The Cube Presents A Christmas Carol (5pm Show)",
@@ -737,20 +698,6 @@
       "added": "2026-11-05T12:19:18.682Z"
     },
     {
-      "title": "Holiday Wreath Making Workshop",
-      "url": "https://www.eventbrite.com/e/holiday-wreath-making-workshop-tickets-2005942884165",
-      "start": "2026-12-13T13:00",
-      "venue": "SIEL BLOOM FLORAL SHOP",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$100",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-12-08T23:31:47.186Z"
-    },
-    {
       "title": "New Year, New Intentions: Journaling & Sound Bath",
       "url": "https://www.eventbrite.com/e/new-year-new-intentions-journaling-sound-bath-tickets-2004031809088",
       "start": "2026-12-13T16:00",
@@ -763,6 +710,23 @@
       ],
       "source": "Eventbrite",
       "added": "2026-12-08T23:31:47.186Z"
+    },
+    {
+      "title": "Red Cross Blood Drive",
+      "url": "https://santaclarita.librarycalendar.com/event/hold-blood-drive-27637",
+      "start": "2026-12-14T10:00",
+      "venue": "Canyon Country Jo Anne Darcy Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-14T10:00"
+      ],
+      "added": "2026-12-09T11:19:02.319Z"
     },
     {
       "title": "Winter Solstice Backyard Yoga @ Mystical Marketplace",
