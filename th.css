@@ -60,6 +60,12 @@ body.th{background:var(--bg);color:var(--ink);font-family:var(--font);margin:0;l
    pull it back out to the viewport edges. */
 .thwrap > .thstrip, .wrap > .thstrip{margin-left:-16px;margin-right:-16px;width:auto;border-radius:0;}
 
+/* The nav is sticky, so a jump to a section (/events#community, /#about) parked the
+   section's heading under it. Leave room for the nav: about 59px tall on a computer,
+   and on a phone only its 45px links row stays stuck (see the 720px block below). */
+[id]{scroll-margin-top:72px;}
+@media(max-width:720px){[id]{scroll-margin-top:56px;}}
+
 /* top nav */
 .thnav{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line);
   display:flex;align-items:center;gap:10px;padding:9px 16px;}
@@ -197,6 +203,8 @@ body.th:not(:has(> .thnav)):not(:has(#th-hero)) > main::before{content:"";displa
 .goalrow{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-2);line-height:1.55;}
 .goalrow .gi{flex:none;font-size:18px;width:24px;text-align:center;}
 .goalrow b{color:var(--ink);font-weight:620;}
+.goalrow a{color:var(--accent);font-weight:600;text-decoration:none;}
+.goalrow a:hover{text-decoration:underline;}
 .goal .ggoal{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-2);font-style:italic;line-height:1.5;}
 
 /* stubs */

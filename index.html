@@ -161,6 +161,17 @@
       <div id="snList"></div>
     </div>
 
+    <details class="goal" id="about">
+      <summary><h2>About Tesoro Highlands</h2><span class="ghint">tap to read</span></summary>
+      <p class="glede">Tesoro Highlands is a hilltop neighborhood in Valencia, Santa Clarita (CA 91354), just above Tesoro del Valle. It's planned for about 820 homes, and some are still being built.</p>
+      <div class="goalrow"><span class="gi">🏡</span><div><b>The homes.</b> Two builders: Toll Brothers built Bella Terra and Alta Monte, and Lennar the rest. Most neighborhoods are gated, and the Tesoro Highlands Villas are gated neighborhoods for residents 55 and older.</div></div>
+      <div class="goalrow"><span class="gi">🏊</span><div><b>Clubhouses.</b> The Retreat is the clubhouse for everyone, and the 55+ Villas also have their own, The Oasis. Trails run through the open space around us. More on <a href="/living#amenities">our amenities</a>.</div></div>
+      <div class="goalrow"><span class="gi">🎒</span><div><b>Schools.</b> Saugus Union School District for TK–6 and the William S. Hart Union High School District for grades 7–12. <a href="/living#schools">Which school is yours</a>.</div></div>
+      <div class="goalrow"><span class="gi">📜</span><div><b>The HOA.</b> Every owner belongs to the homeowners association. <a href="/hoa">Our Tesoro Highlands HOA guide</a> explains the CC&amp;Rs, the bylaws and your rights under California law.</div></div>
+      <div class="goalrow"><span class="gi">🔥</span><div><b>Wildfire.</b> The hills around us are open brush, and in the January 2025 Hughes Fire our streets were under an evacuation order. <a href="/fire">The Fire page</a> tracks air, fire weather and evacuation zones for our own streets.</div></div>
+      <p class="ggoal">Run by neighbors. This site isn't the HOA, a builder or a real-estate agent.</p>
+    </details>
+
     <details class="goal">
       <summary><h2>Why this exists</h2><span class="ghint">tap to read</span></summary>
       <p class="glede">One calm place for the things that matter to our community — instead of hunting across a dozen apps and group chats when it counts.</p>
@@ -199,6 +210,13 @@
     var el = document.getElementById("lightsLink"), now = Date.now(), y = new Date().getFullYear();
     var open = now >= Date.parse(y + "-11-01T00:00:00-07:00") || now < Date.parse(y + "-01-02T00:00:00-08:00");
     if (el && open) el.hidden = false;
+  })();
+  // A link to /#about (the "New on this site" list, say) opens the section instead of
+  // landing on its closed header.
+  (function () {
+    function openAbout() { var el = document.getElementById("about"); if (el && location.hash === "#about") el.open = true; }
+    openAbout();
+    window.addEventListener("hashchange", openAbout);
   })();
   </script>
   <script src="/nav.js?v=28" defer></script>
