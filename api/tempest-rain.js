@@ -5,6 +5,9 @@
 //   /stats/station/{id}         one row for every local day since the station was set up
 // Re-served trimmed to rain numbers in inches. No station name, id or coordinates.
 //
+// Besides today, the last 14 days and the season total, the answer lists the season's rain
+// spell by spell: each run of days in a row with measurable rain, with its dates and total.
+//
 // Shapes were checked against the live station on 2026-12-01 (a preview build, not guessed):
 //   - Both endpoints answer in millimetres whatever units the query asks for.
 //   - stats_day rows hold 34 values: [0] local date "YYYY-MM-DD", [26] one-minute records
@@ -34,6 +37,7 @@ function softFail(res, reason) {
     today: null,
     days: null,
     season: null,
+    spells: null,
     lastRain: null,
     error: reason
   });
@@ -143,7 +147,7 @@ function mapRain(obsRaw, statsRaw, nowMs) {
   const stats = mapStats(statsRaw);
 
   if (!live && !stats) {
-    return { generatedAt, source: "Tempest", ok: false, today: null, days: null, season: null, lastRain: null, error: "no rain data" };
+    return { generatedAt, source: "Tempest", ok: false, today: null, days: null, season: null, spells: null, lastRain: null, error: "no rain data" };
   }
 
   // Today: the live reading when there is one. The history's own row for today runs a few
@@ -156,7 +160,7 @@ function mapRain(obsRaw, statsRaw, nowMs) {
     today = { date: todayYmd, in: mmToIn(t.mm), lastHourIn: null, minutes: t.min, rainingNow: null, obsTime: null, ageSec: null };
   }
 
-  let days = null, season = null, lastRain = null;
+  let days = null, season = null, spells = null, lastRain = null;
   if (stats) {
     days = [];
     for (let i = PAST_DAYS; i >= 1; i--) {
@@ -184,6 +188,35 @@ function mapRain(obsRaw, statsRaw, nowMs) {
     // The station's history begins after October 1, so this is not the whole season.
     if (from !== start) season.partial = true;
 
+    // The season spell by spell, oldest first: days in a row with measurable rain. A dry day
+    // ends a spell, and so does a day with no reading (rain that day is unknown, so the days
+    // either side are not joined across it). Today counts with what has fallen so far.
+    spells = [];
+    let run = null;
+    for (let date = from; date <= todayYmd; date = addDays(date, 1)) {
+      const row = stats.by.get(date);
+      const dayMm = date === todayYmd ? todayMm : row ? row.mm : null;
+      if (dayMm != null && mmToIn(dayMm) >= 0.01) {
+        if (!run) run = { start: date, end: date, mm: 0, days: 0 };
+        run.end = date;
+        run.mm += dayMm;
+        run.days++;
+        // The station was offline for a good part of one of its days, so rain may be missing.
+        if (date !== todayYmd && row && row.records != null && row.records < 1000) run.partial = true;
+      } else if (run) {
+        spells.push(run);
+        run = null;
+      }
+    }
+    if (run) spells.push(run);
+    spells = spells.map((s) => {
+      const o = { start: s.start, end: s.end, in: mmToIn(s.mm), days: s.days };
+      if (s.partial) o.partial = true;
+      // It reaches today, so the total can still grow.
+      if (s.end === todayYmd) o.open = true;
+      return o;
+    });
+
     const dates = Array.from(stats.by.keys()).filter((d) => d < todayYmd).sort();
     for (let k = dates.length - 1; k >= 0; k--) {
       const inches = mmToIn(stats.by.get(dates[k]).mm);
@@ -191,7 +224,7 @@ function mapRain(obsRaw, statsRaw, nowMs) {
     }
   }
 
-  return { generatedAt, source: "Tempest", ok: true, today: today, days: days, season: season, lastRain: lastRain };
+  return { generatedAt, source: "Tempest", ok: true, today: today, days: days, season: season, spells: spells, lastRain: lastRain };
 }
 
 async function handler(req, res) {

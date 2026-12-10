@@ -184,12 +184,39 @@ function demoForecast(name) {
   };
 }
 
+// The season spell by spell, for the "Rain totals this season" card: runs of wet days in the
+// scene's last two weeks, plus three made-up earlier spells that carry the rest of its season
+// total. Oldest first, the same shape api/tempest-rain.js answers with.
+function demoSpells(r, seasonStart) {
+  const days = r.past.map(function (v, i) { return { date: laYmd(i - r.past.length), in: v }; });
+  days.push({ date: laYmd(0), in: r.today });
+  const recent = [];
+  let run = null;
+  days.forEach(function (d) {
+    if (d.in >= 0.01) {
+      if (!run) run = { start: d.date, end: d.date, in: 0, days: 0 };
+      run.end = d.date; run.in = Math.round((run.in + d.in) * 100) / 100; run.days++;
+    } else if (run) { recent.push(run); run = null; }
+  });
+  if (run) { run.open = true; recent.push(run); }
+  const rest = Math.round((r.season - recent.reduce(function (a, s) { return a + s.in; }, 0)) * 100) / 100;
+  const early = [];
+  if (rest > 0.02) {
+    [[48, 47, 0.2], [33, 33, 0.3], [21, 20, 0.5]].forEach(function (e) {
+      const s = { start: laYmd(-e[0]), end: laYmd(-e[1]), in: Math.round(rest * e[2] * 100) / 100, days: e[0] - e[1] + 1 };
+      if (s.start >= seasonStart && s.in >= 0.01) early.push(s);
+    });
+  }
+  return early.concat(recent);
+}
+
 // /api/tempest-rain: today so far, the 14 days before it, the season.
 function demoRain(name) {
   const r = scene(name).rain;
-  if (!r) return { generatedAt: new Date().toISOString(), source: "Tempest", ok: false, demo: true, today: null, days: null, season: null, lastRain: null, error: "Tempest feed unavailable" };
+  if (!r) return { generatedAt: new Date().toISOString(), source: "Tempest", ok: false, demo: true, today: null, days: null, season: null, spells: null, lastRain: null, error: "Tempest feed unavailable" };
   const now = Math.floor(Date.now() / 1000);
   const year = Number(laYmd(0).slice(0, 4)), month = Number(laYmd(0).slice(5, 7));
+  const seasonStart = (month >= 10 ? year : year - 1) + "-10-01";
   return {
     generatedAt: new Date().toISOString(),
     source: "Tempest",
@@ -197,7 +224,8 @@ function demoRain(name) {
     demo: true,
     today: { date: laYmd(0), in: r.today, lastHourIn: r.lastHour, minutes: r.minutes, rainingNow: r.raining, obsTime: now - 60, ageSec: 60 },
     days: r.past.map(function (v, i) { return { date: laYmd(i - r.past.length), in: v, min: v > 0 ? Math.round(v * 120) + 5 : 0 }; }),
-    season: { start: (month >= 10 ? year : year - 1) + "-10-01", in: r.season, rainDays: r.rainDays },
+    season: { start: seasonStart, in: r.season, rainDays: r.rainDays },
+    spells: demoSpells(r, seasonStart),
     lastRain: r.lastRain ? { date: laYmd(-r.lastRain[0]), in: r.lastRain[1] } : null
   };
 }

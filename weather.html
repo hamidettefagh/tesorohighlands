@@ -229,6 +229,25 @@
 .radar img{display:block;width:100%;max-width:600px;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--neu-bg);}
 .radar p{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.5;}
 
+/* ---- Rain totals this season (2026-12-09) ----
+   One row for each run of rainy days, newest first, with a bar scaled to the wettest one.
+   It is the last card on the page on purpose: it grows by a row with every storm, and down
+   here that moves nothing but the sources note. */
+.seas{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
+.ssay{margin:7px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink-2);}
+.stab{width:100%;border-collapse:collapse;margin-top:12px;border-top:1px solid var(--line-2);}
+/* The caption and the column names are for screen readers; the card says the same above. */
+.stab caption,.stab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.stab th,.stab td{padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.4;white-space:nowrap;vertical-align:middle;}
+.stab tbody tr:last-child th,.stab tbody tr:last-child td{border-bottom:0;padding-bottom:2px;}
+.stab tbody th{text-align:left;font-weight:500;color:var(--ink-2);}
+.stab .sb{width:100%;padding-left:14px;padding-right:14px;}
+.stab .sb i{display:block;height:8px;border-radius:4px;background:var(--rain);}
+.stab .sv{text-align:right;font-weight:640;color:var(--ink);font-variant-numeric:tabular-nums;}
+/* The season row in the rain card leads to that list. The link is 40px tall to the touch and
+   the row keeps its height: the margin takes back what the padding adds. */
+.rstats dt a{display:inline-block;padding:11px 0;margin:-11px 0;color:var(--accent);font-weight:600;}
+
 /* ---- Storm season card (2026-09-30) ----
    Neutral surfaces on purpose: green, amber and red stay reserved for live status. */
 .storm{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
@@ -316,6 +335,13 @@
 
       <p class="snote">📞 <b>Flooding, a tree down, or the power out?</b> The 24/7 numbers are in one tap-to-call list: <a href="/fire#call">Who to call →</a> Flood alerts from the Weather Service show in the status bar at the top of every page. City storm hub: <a href="https://readyforrain.santaclarita.gov/" target="_blank" rel="noopener">ReadyforRain.SantaClarita.gov ↗</a></p>
     </div>
+  </section>
+
+  <!-- Hidden until the season has had rain. Drawn by renderSeason() from /api/tempest-rain. -->
+  <section id="season" hidden>
+    <div class="sechead"><h2>Rain totals this season</h2><div class="line"></div></div>
+    <p class="fcsub" id="seasonSub">Every stretch of rainy days since Oct 1, newest first. Measured in Tesoro Highlands, Valencia, CA 91354.</p>
+    <div class="seas" id="seasonLog"></div>
   </section>
 
   <div class="sources" id="sources">
@@ -582,7 +608,9 @@ function renderRain(rain, fc){
       '<i aria-hidden="true" style="height:'+px+'px"></i></span><span class="d">'+esc(c.label)+'</span></li>';
   }).join("");
   const s=rain.season;
-  const seasonRow=s?'<div><dt>'+(s.partial?"Measured since ":"Season, since ")+esc(YMD.monthDay(s.start))+'</dt><dd>'+fmtRain(s.in)+' in</dd></div>':
+  // When the season has had rain, the row leads to the list of it at the foot of the page.
+  const seasonName=s?(s.partial?"Measured since ":"Season, since ")+esc(YMD.monthDay(s.start)):"";
+  const seasonRow=s?'<div><dt>'+(Array.isArray(rain.spells)&&rain.spells.length&&$("#season")?'<a href="#season">'+seasonName+' ↓</a>':seasonName)+'</dt><dd>'+fmtRain(s.in)+' in</dd></div>':
     '<div><dt>Season so far</dt><dd>–</dd></div>';
   el.innerHTML=
     '<p class="ey">Rain here</p>'+
@@ -598,6 +626,42 @@ function renderRain(rain, fc){
       '<div class="rnote">Backyard station'+(t&&t.obsTime?" · "+esc(timeAgo(t.obsTime*1000)):"")+(anyPartial?". * It was offline for part of that day.":"")+'</div>'+
       help+
     '</div></div>';
+}
+
+// ---- Rain totals this season ----
+// One row for each run of rainy days ("spell" in the feed), newest first. Nothing is drawn
+// until the season has had rain, and a failed read leaves the last good list up.
+function spellDates(x){
+  const a=YMD.monthDay(x.start);
+  if(x.open) return x.start===x.end?"Today so far":a+" – today";
+  if(x.start===x.end) return a;
+  const b=YMD.monthDay(x.end);
+  // "Nov 17 – 18" inside one month, "Nov 30 – Dec 1" across two.
+  return a+" – "+(x.start.slice(0,7)===x.end.slice(0,7)?b.replace(/^\D+/,""):b);
+}
+function renderSeason(rain){
+  const sec=$("#season"), el=$("#seasonLog"); if(!sec||!el) return;
+  const ok=!!(rain&&rain.ok), s=ok?rain.season:null, list=ok&&Array.isArray(rain.spells)?rain.spells:null;
+  if(!s||!list||!list.length) return;
+  const top=Math.max(...list.map(x=>x.in)), since=YMD.monthDay(s.start);
+  const rows=list.slice().reverse().map(x=>{
+    const pct=top>0?Math.max(2,Math.round(x.in/top*100)):0;
+    return '<tr><th scope="row">'+esc(spellDates(x))+'</th>'+
+      '<td class="sb" aria-hidden="true"><i style="width:'+pct+'%"></i></td>'+
+      '<td class="sv">'+fmtRain(x.in)+' in'+(x.partial?"*":"")+'</td></tr>';
+  }).join("");
+  const sub=$("#seasonSub");
+  if(sub) sub.textContent="Every stretch of rainy days since "+since+", newest first. Measured in Tesoro Highlands, Valencia, CA 91354.";
+  el.innerHTML=
+    '<div class="rbig">'+fmtRain(s.in)+'<small>in since '+esc(since)+'</small></div>'+
+    '<p class="ssay">Rain on '+s.rainDays+(s.rainDays===1?" day":" days")+
+      (s.partial?". The station was set up on "+esc(since)+", so rain before that is not counted.":" so far this season.")+'</p>'+
+    '<table class="stab"><caption>Rain measured in Tesoro Highlands, Valencia, CA 91354, this season: each stretch of rainy days and its total</caption>'+
+      '<thead><tr><th scope="col">Dates</th><td></td><th scope="col">Rain</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    (list.some(x=>x.partial)?'<p class="rnote">* The station was offline for part of a day, so some rain may be missing.</p>':"");
+  // A link to /weather#season (from Home's "New on this site", say) arrives before the card
+  // exists, so the browser has nowhere to go. Take it there once the card is drawn.
+  if(sec.hidden){ sec.hidden=false; if(location.hash==="#season") sec.scrollIntoView(); }
 }
 
 // ---- Weather Service alerts ----
@@ -834,6 +898,7 @@ function renderStation(fc, rain){
   // The rain card first: out of season it un-hides itself when rain has fallen, and the
   // weather card links to it only when it is there.
   try { renderRain(rain, fc); } catch (e) { $("#rainNow").innerHTML='<p class="ey">Rain here</p><div class="band-unavail">Rain totals unavailable</div>'; }
+  try { renderSeason(rain); } catch (e) {}
   try { renderWx(fc, rain); } catch (e) { $("#wxNow").innerHTML='<p class="ey">Weather here</p><div class="band-unavail">Weather unavailable</div>'; }
   try { renderHourChart(fc); } catch (e) { $("#hourChart").innerHTML='<div class="band-unavail">Hour-by-hour chart unavailable</div>'; }
   try { renderHourly(fc); } catch (e) { $("#hourlyBand").innerHTML='<div class="band-unavail">Hourly forecast unavailable</div>'; }
