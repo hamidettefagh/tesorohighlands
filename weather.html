@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Tesoro Highlands weather &amp; air quality — Valencia, CA 91354</title>
-<meta name="description" content="Hyper-local weather and air quality for Tesoro Highlands in Valencia, CA 91354: readings from neighborhood sensors plus a 10-day forecast." />
+<meta name="description" content="Live weather for Tesoro Highlands in Valencia, CA 91354: temperature, wind, rain totals and air quality from neighborhood sensors, plus a 10-day forecast." />
 <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)" />
 <link rel="icon" href="/icon.svg" />
@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://tesorohighlands.com/weather" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Tesoro Highlands" />
-<meta property="og:title" content="Weather &amp; Air here — Tesoro Highlands" />
+<meta property="og:title" content="Tesoro Highlands weather &amp; air quality — Valencia, CA 91354" />
 <meta property="og:description" content="Hyper-local weather and air quality in Tesoro Highlands — what it feels like outside on our streets." />
 <meta property="og:url" content="https://tesorohighlands.com/weather" />
 <meta property="og:image" content="https://tesorohighlands.com/og-image.jpg" />
@@ -23,9 +23,37 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Tesoro Highlands — a neighbor project for our community in Valencia, CA" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Weather &amp; Air here — Tesoro Highlands" />
+<meta name="twitter:title" content="Tesoro Highlands weather &amp; air quality — Valencia, CA 91354" />
 <meta name="twitter:description" content="Hyper-local weather and air quality for Tesoro Highlands." />
 <meta name="twitter:image" content="https://tesorohighlands.com/og-image.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tesorohighlands.com/#website",
+      "url": "https://tesorohighlands.com/",
+      "name": "Tesoro Highlands Community Hub"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tesorohighlands.com/weather#webpage",
+      "url": "https://tesorohighlands.com/weather",
+      "name": "Tesoro Highlands weather & air quality — Valencia, CA 91354",
+      "description": "Live temperature, wind, rain totals and air quality measured by sensors in Tesoro Highlands, plus an hourly and 10-day forecast.",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://tesorohighlands.com/#website" },
+      "about": {
+        "@type": "Place",
+        "name": "Tesoro Highlands",
+        "address": { "@type": "PostalAddress", "addressLocality": "Valencia", "addressRegion": "CA", "postalCode": "91354", "addressCountry": "US" },
+        "containedInPlace": { "@type": "City", "name": "Santa Clarita, California" }
+      }
+    }
+  ]
+}
+</script>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/th.css" />
 <style>
@@ -227,8 +255,8 @@
 <body class="th">
 <main id="main" tabindex="-1" class="thwrap">
   <div class="hub-head">
-    <h1>Weather &amp; air here</h1>
-    <div class="lede" id="wxLede"><p>Hyper-local conditions in Tesoro Highlands — what it feels like outside on our streets, not a citywide average.</p></div>
+    <h1>Tesoro Highlands weather</h1>
+    <div class="lede" id="wxLede"><p>Live weather and air quality from sensors on our streets in Valencia, CA 91354, not a citywide average.</p></div>
     <p class="demo-banner" id="demoBanner">Sample data for layout review — not live sensors.</p>
   </div>
 
@@ -291,7 +319,7 @@
   </section>
 
   <div class="sources" id="sources">
-    <b>Sources.</b> Right-now weather is a backyard WeatherFlow Tempest in Tesoro Highlands.
+    <b>Sources.</b> Right-now weather is a backyard WeatherFlow Tempest in Tesoro Highlands, in Valencia, CA 91354 (Santa Clarita).
     Air quality is a backyard PurpleAir, shown as EPA-corrected US AQI; when it's down or fails its quality check, the nearest EPA monitor stands in.
     Rain totals are measured by that same station. WeatherFlow checks each day&rsquo;s total against radar and nearby gauges and may adjust it, so a recent day can change a little; <a href="https://pw.lacounty.gov/core-service-areas/water-resources/precipitation/" target="_blank" rel="noopener">LA County&rsquo;s official rain gauges ↗</a> are there to compare.
     The 24-hour chart and bands, the 10-day band, and every forecast amount are WeatherFlow&rsquo;s Better Forecast for that same station — a model, not something the sensors measured.
