@@ -13,6 +13,13 @@ const HOST = "tesorohighlands.com";
 const KEY = "fc6aefb138293ec09242c5e391d2e353";
 
 const args = process.argv.slice(2);
+// Git Bash on Windows rewrites an argument like /weather into C:/Program Files/Git/weather
+// before this script sees it, and IndexNow accepts the nonsense address without complaint.
+// Run it from PowerShell, or with MSYS_NO_PATHCONV=1 in front.
+if (args.some((p) => /^[A-Za-z]:[\\/]/.test(p))) {
+  console.error("That is a Windows path, not a page: " + args.find((p) => /^[A-Za-z]:[\\/]/.test(p)) + "\nIn Git Bash, run:  MSYS_NO_PATHCONV=1 node scripts/indexnow.mjs /page");
+  process.exit(1);
+}
 const urls = args.length
   ? args.map((p) => "https://" + HOST + (p.startsWith("/") ? p : "/" + p))
   : [...fs.readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
