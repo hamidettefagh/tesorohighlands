@@ -650,6 +650,12 @@ function renderSeason(rain){
       '<td class="sb" aria-hidden="true"><i style="width:'+pct+'%"></i></td>'+
       '<td class="sv">'+fmtRain(x.in)+' in'+(x.partial?"*":"")+'</td></tr>';
   }).join("");
+  // Each line is rounded to the hundredth on its own, so the lines can add up a hundredth
+  // or two away from the season total above them. Say so when they do.
+  const added=Math.round(list.reduce((a,x)=>a+x.in,0)*100), whole=Math.round(s.in*100);
+  const notes=[];
+  if(added!==whole) notes.push("Each line is rounded, so together they come to "+(added/100).toFixed(2)+" in, "+(Math.abs(added-whole)===1?"a hundredth":"a few hundredths")+" "+(added<whole?"under":"over")+" the total.");
+  if(list.some(x=>x.partial)) notes.push("* The station was offline for part of a day, so some rain may be missing.");
   const sub=$("#seasonSub");
   if(sub) sub.textContent="Every stretch of rainy days since "+since+", newest first. Measured in Tesoro Highlands, Valencia, CA 91354.";
   el.innerHTML=
@@ -658,7 +664,7 @@ function renderSeason(rain){
       (s.partial?". The station was set up on "+esc(since)+", so rain before that is not counted.":" so far this season.")+'</p>'+
     '<table class="stab"><caption>Rain measured in Tesoro Highlands, Valencia, CA 91354, this season: each stretch of rainy days and its total</caption>'+
       '<thead><tr><th scope="col">Dates</th><td></td><th scope="col">Rain</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    (list.some(x=>x.partial)?'<p class="rnote">* The station was offline for part of a day, so some rain may be missing.</p>':"");
+    (notes.length?'<p class="rnote">'+notes.map(esc).join(" ")+'</p>':"");
   // A link to /weather#season (from Home's "New on this site", say) arrives before the card
   // exists, so the browser has nowhere to go. Take it there once the card is drawn.
   if(sec.hidden){ sec.hidden=false; if(location.hash==="#season") sec.scrollIntoView(); }
