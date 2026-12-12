@@ -1,63 +1,72 @@
 {
-  "generatedAt": "2026-12-04T22:38:30.616Z",
-  "weekendOf": "2026-12-04",
+  "generatedAt": "2026-12-12T07:45:31.188Z",
+  "weekendOf": "2026-12-11",
   "model": "claude-haiku-4-5",
   "intro": "Here's what's happening in Tesoro Highlands this weekend.",
   "picks": [
     {
-      "emoji": "🎢",
-      "day": "Fri",
-      "time": "10:30 AM",
-      "title": "Holiday in the Park",
-      "price": "",
-      "note": "Holiday magic with the whole family at the park",
-      "url": "https://www.themeparkinsider.com/flume/202612/12798/"
-    },
-    {
-      "emoji": "🚂",
+      "emoji": "🌾",
       "day": "Sat",
-      "time": "9 AM",
-      "title": "Free Home Depot Kids Workshop: Holiday Train",
+      "time": "8:30 AM",
+      "title": "Old Town Newhall Farmers Market",
       "price": "free",
-      "note": "Free kids workshop—build and take home a train",
-      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055"
+      "note": "Fresh local produce and Saturday morning vibes.",
+      "url": "https://santaclarita.gov/arts-and-culture/events/"
     },
     {
-      "emoji": "🎅",
+      "emoji": "🧪",
+      "day": "Fri",
+      "time": "3 PM",
+      "title": "Science Explorers: Anatomy for Kids",
+      "price": "free",
+      "note": "Fun hands-on science for the kids Friday afternoon.",
+      "url": "https://santaclarita.librarycalendar.com/event/science-explorers-anatomy-kids-43135"
+    },
+    {
+      "emoji": "🛠️",
       "day": "Sat",
       "time": "10 AM",
-      "title": "Santa Day at the Sheriff’s Station: a free toy for every child 0–17, plus Santa and deputies",
+      "title": "Free Lowe's Kids Workshop: Holiday Trolley Car",
       "price": "free",
-      "note": "Meet Santa at the Sheriff's Station, free toys for kids",
-      "url": "https://tesorohighlands.com/holidays#r-santaday"
+      "note": "Free kids workshop, holiday craft perfect for little ones.",
+      "url": "https://www.lowes.com/diy-projects-and-ideas/workshops"
     },
     {
-      "emoji": "🌽",
+      "emoji": "🎄",
+      "day": "Sat",
+      "time": "1 PM",
+      "title": "Winter Wonderland for Black Families & Friends!",
+      "price": "$0–$23.18",
+      "note": "Community celebration with food, music, and local vibes.",
+      "url": "https://www.eventbrite.com/e/winter-wonderland-for-black-families-friends-tickets-2005972158726"
+    },
+    {
+      "emoji": "🥬",
       "day": "Sun",
       "time": "8 AM",
       "title": "Santa Clarita Certified Farmers' Market",
       "price": "free",
-      "note": "Sunday morning farmers market, local and free",
-      "url": "https://www.vccfm.org/santa-clarita"
+      "note": "Sunday farmers market, fresh and free for the whole crew.",
+      "url": "https://www.antelopevalley.com/events/santa-clarita-certified-farmers-market-3/"
     },
     {
-      "emoji": "🎤",
+      "emoji": "🎭",
+      "day": "Fri",
+      "time": "7 PM",
+      "title": "The Cube Presents A Christmas Carol (Fri 7pm Show)",
+      "price": "$23.18–$33.85",
+      "note": "Local theatre production, family-friendly holiday classic.",
+      "url": "https://www.eventbrite.com/e/the-cube-presents-a-christmas-carol-fri-7pm-show-tickets-2001942986363"
+    },
+    {
+      "emoji": "🍽️",
       "day": "Sat",
-      "time": "8 PM",
-      "title": "Punchlines at The MAIN",
-      "price": "from $17",
-      "note": "Stand-up comedy night for the grown-ups",
-      "url": "https://calendar.santaclarita.gov/event/punchline-at-the-main"
-    },
-    {
-      "emoji": "✨",
-      "day": "Sun",
-      "time": "9:30 AM",
-      "title": "Sensory Santa Visit",
-      "price": "free",
-      "note": "Sensory-friendly Santa visit, great for all kids",
-      "url": "https://www.valenciatowncenter.com/event/45664-sensory-santa-visit"
+      "time": "7 PM",
+      "title": "Foodies & New Friends: Santa Clarita | 30's Edition",
+      "price": "$23.18",
+      "note": "Adults' night out with food and new friends your age group.",
+      "url": "https://www.eventbrite.com/e/foodies-new-friends-santa-clarita-30s-edition-tickets-1986371015178"
     }
   ],
-  "waText": "🌵 *This weekend in Tesoro Highlands*\nHere's what's happening in Tesoro Highlands this weekend.\n\n🎢 *Fri 10:30 AM* — Holiday in the Park\n   Holiday magic with the whole family at the park\n🚂 *Sat 9 AM* — Free Home Depot Kids Workshop: Holiday Train (free)\n   Free kids workshop—build and take home a train\n🎅 *Sat 10 AM* — Santa Day at the Sheriff’s Station: a free toy for every child 0–17, plus Santa and deputies (free)\n   Meet Santa at the Sheriff's Station, free toys for kids\n🌽 *Sun 8 AM* — Santa Clarita Certified Farmers' Market (free)\n   Sunday morning farmers market, local and free\n🎤 *Sat 8 PM* — Punchlines at The MAIN (from $17)\n   Stand-up comedy night for the grown-ups\n✨ *Sun 9:30 AM* — Sensory Santa Visit (free)\n   Sensory-friendly Santa visit, great for all kids\n\nFull list → https://tesorohighlands.com/events"
+  "waText": "🌵 *This weekend in Tesoro Highlands*\nHere's what's happening in Tesoro Highlands this weekend.\n\n🌾 *Sat 8:30 AM* — Old Town Newhall Farmers Market (free)\n   Fresh local produce and Saturday morning vibes.\n🧪 *Fri 3 PM* — Science Explorers: Anatomy for Kids (free)\n   Fun hands-on science for the kids Friday afternoon.\n🛠️ *Sat 10 AM* — Free Lowe's Kids Workshop: Holiday Trolley Car (free)\n   Free kids workshop, holiday craft perfect for little ones.\n🎄 *Sat 1 PM* — Winter Wonderland for Black Families & Friends! ($0–$23.18)\n   Community celebration with food, music, and local vibes.\n🥬 *Sun 8 AM* — Santa Clarita Certified Farmers' Market (free)\n   Sunday farmers market, fresh and free for the whole crew.\n🎭 *Fri 7 PM* — The Cube Presents A Christmas Carol (Fri 7pm Show) ($23.18–$33.85)\n   Local theatre production, family-friendly holiday classic.\n🍽️ *Sat 7 PM* — Foodies & New Friends: Santa Clarita | 30's Edition ($23.18)\n   Adults' night out with food and new friends your age group.\n\nFull list → https://tesorohighlands.com/events"
 }
