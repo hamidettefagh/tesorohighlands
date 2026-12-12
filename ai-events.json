@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-11T06:40:18.511Z",
+  "generatedAt": "2026-12-12T06:37:14.194Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "It's a Wonderful Life",
-      "url": "https://www.canyontheatre.org/",
-      "start": "2026-12-11T20:00",
-      "venue": "Canyon Theatre Guild",
+      "title": "Old Town Newhall Farmers Market",
+      "url": "https://santaclarita.gov/arts-and-culture/events/",
+      "start": "2026-12-12T08:30",
+      "venue": "24500 Main St., Santa Clarita",
       "city": "Newhall",
-      "free": false,
-      "price": null,
+      "free": true,
+      "price": "Free",
       "audience": [
         "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Canyon Theatre Guild & SCVNews",
-      "added": "2026-12-11T06:40:18.511Z"
+      "via": "Santa Clarita City Website",
+      "added": "2026-12-12T06:37:14.194Z"
     },
     {
       "title": "Free Lowe's Kids Workshop: Holiday Trolley Car",
-      "url": "https://www.milehighonthecheap.com/lowes-free-kids-workshop/",
+      "url": "https://www.lowes.com/diy-projects-and-ideas/workshops",
       "start": "2026-12-12T10:00",
-      "venue": "Lowe's, Bouquet Canyon Rd & Golden Valley Rd, Santa Clarita (select stores, call ahead)",
+      "venue": "Lowe's (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -33,116 +33,130 @@
       ],
       "source": "Web (AI)",
       "via": "Lowe's",
-      "added": "2026-12-11T06:40:18.511Z"
+      "added": "2026-12-12T06:37:14.194Z"
     },
     {
-      "title": "Barnyard Light Tour",
-      "url": "https://visitsantaclarita.com/inspiration/seasonal-activities/winter-activities/barnyard-light-tour-at-william-s-hart-park/",
-      "start": "2026-12-12T17:00",
-      "venue": "William S. Hart Park",
-      "city": "Newhall",
+      "title": "Barnes & Noble Children's Saturday Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
+      "start": "2026-12-12T11:00",
+      "venue": "Barnes & Noble, 23630 Valencia Blvd",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids"
+      ],
+      "source": "Web (AI)",
+      "via": "Barnes & Noble",
+      "added": "2026-12-12T06:37:14.194Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.antelopevalley.com/events/santa-clarita-certified-farmers-market-3/",
+      "start": "2026-12-13T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Blvd & Rockwell Canyon Rd",
+      "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
         "kids",
-        "toddlers",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "City of Santa Clarita",
-      "added": "2026-12-11T06:40:18.511Z"
+      "via": "Antelope Valley",
+      "added": "2026-12-12T06:37:14.194Z"
     },
     {
-      "title": "One Christmas Night in Memphis",
-      "url": "https://pac.canyons.edu/shows/index.php",
-      "start": "2026-12-12T19:00",
-      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2026-12-13T08:30",
+      "venue": "Valencia",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
       "audience": [
         "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "College of the Canyons",
-      "added": "2026-12-11T06:40:18.511Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-12T06:37:14.194Z"
     },
     {
-      "title": "Six Flags Holiday in the Park: Tacky Sweater Day with 800-Drone Show",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2026-12-16T15:00",
+      "venue": "Sierra Hwy, Santa Clarita",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-12T06:37:14.194Z"
+    },
+    {
+      "title": "Holiday in the Park at Six Flags Magic Mountain",
+      "url": "https://www.sixflags.com/magicmountain/events",
+      "start": "2026-12-18T10:30",
+      "venue": "Six Flags Magic Mountain",
+      "city": "Valencia",
+      "free": false,
+      "price": "Included with park admission",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Six Flags Magic Mountain",
+      "added": "2026-12-12T06:37:14.194Z"
+    },
+    {
+      "title": "Tacky Sweater Day with 800-Drone Show at Holiday in the Park",
       "url": "https://www.themeparkinsider.com/flume/202612/12798/",
-      "start": "2026-12-18T14:00",
+      "start": "2026-12-18T10:30",
       "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
       "free": false,
-      "price": null,
+      "price": "Included with park admission",
       "audience": [
         "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-11T06:40:18.511Z"
+      "via": "Theme Park Insider",
+      "added": "2026-12-12T06:37:14.194Z"
     },
     {
       "title": "Santa Clarita Ballet Presents The Nutcracker",
-      "url": "https://pac.canyons.edu/shows/index.php",
+      "url": "https://pac.canyons.edu/shows/",
       "start": "2026-12-19T13:00",
-      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
+      "venue": "Santa Clarita Performing Arts Center, College of the Canyons",
       "city": "Santa Clarita",
       "free": false,
-      "price": "$70",
+      "price": "$42-$48",
       "audience": [
         "kids",
         "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "College of the Canyons",
-      "added": "2026-12-11T06:40:18.511Z"
-    },
-    {
-      "title": "Santa Clarita Ballet Presents The Nutcracker",
-      "url": "https://pac.canyons.edu/shows/index.php",
-      "start": "2026-12-20T13:00",
-      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$70",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "College of the Canyons",
-      "added": "2026-12-11T06:40:18.511Z"
-    },
-    {
-      "title": "Six Flags Holiday in the Park",
-      "url": "https://www.tripster.com/travelguide/event/six-flags-holiday-in-the-park/",
-      "start": "2026-12-21T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-11T06:40:18.511Z"
+      "via": "Santa Clarita Performing Arts Center",
+      "added": "2026-12-12T06:37:14.194Z"
     },
     {
       "title": "Free Home Depot Kids Workshop: Claw Machine Bank",
-      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
+      "url": "https://www.homedepot.com/",
       "start": "2027-01-02T09:00",
-      "venue": "Home Depot, Golden Triangle Rd, Santa Clarita & Newhall Ranch Rd, Valencia (select stores, call ahead)",
+      "venue": "The Home Depot (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -151,13 +165,13 @@
       ],
       "source": "Web (AI)",
       "via": "Home Depot",
-      "added": "2026-12-11T06:40:18.511Z"
+      "added": "2026-12-12T06:37:14.194Z"
     },
     {
       "title": "Free Lowe's Kids Workshop: Winter Play Lodge",
-      "url": "https://www.milehighonthecheap.com/lowes-free-kids-workshop/",
+      "url": "https://www.lowes.com/diy-projects-and-ideas/workshops",
       "start": "2027-01-16T10:00",
-      "venue": "Lowe's, Bouquet Canyon Rd & Golden Valley Rd, Santa Clarita (select stores, call ahead)",
+      "venue": "Lowe's (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -166,23 +180,7 @@
       ],
       "source": "Web (AI)",
       "via": "Lowe's",
-      "added": "2026-12-11T06:40:18.511Z"
-    },
-    {
-      "title": "A Taste of Ireland",
-      "url": "https://pac.canyons.edu/shows/index.php",
-      "start": "2027-01-17T15:30",
-      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "College of the Canyons",
-      "added": "2026-12-11T06:40:18.511Z"
+      "added": "2026-12-12T06:37:14.194Z"
     }
   ]
 }
