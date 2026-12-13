@@ -111,13 +111,13 @@ export function evacConditions(features) {
     const why = notes ? ` (${notes})` : "";
     if (covers && isOrder) out.push({ id: `order-our:${zid}`, prio: 100, level: "danger",
       title: "EVACUATION ORDER — our zone",
-      text: `🚨 *EVACUATION ORDER — Tesoro Highlands*${why}\nLeave NOW via your planned route — Copper Hill → McBean → I-5, or Newhall Ranch Rd → I-5.\nZone lookup: protect.genasys.com\nLive status: ${SITE}/fire` });
+      text: `🚨 *EVACUATION ORDER — Tesoro Highlands*${why}\nLeave NOW via your planned route — Copper Hill → McBean → I-5, or Newhall Ranch Rd → I-5.\nZone lookup: genasysprotect.com\nLive status: ${SITE}/fire` });
     else if (covers && isShelter) out.push({ id: `shelter-our:${zid}`, prio: 95, level: "danger",
       title: "SHELTER IN PLACE — our zone",
       text: `🚨 *SHELTER IN PLACE — Tesoro Highlands*${why}\nStay inside with doors and windows closed and follow official direction.\nLive status: ${SITE}/fire` });
     else if (covers && isWarn) out.push({ id: `warn-our:${zid}`, prio: 90, level: "caution",
       title: "Evacuation WARNING — our zone",
-      text: `⚠️ *Evacuation WARNING includes our zone*${why}\nBe packed and ready to leave. Those needing extra time — older neighbors, mobility needs, large animals — should leave NOW.\nZone lookup: protect.genasys.com\nLive status: ${SITE}/fire` });
+      text: `⚠️ *Evacuation WARNING includes our zone*${why}\nBe packed and ready to leave. Those needing extra time — older neighbors, mobility needs, large animals — should leave NOW.\nZone lookup: genasysprotect.com\nLive status: ${SITE}/fire` });
     else if (isOrder && dist <= 10) out.push({ id: `order-near:${zid}`, prio: 60, level: "caution",
       title: `Evacuation order ~${Math.round(dist)} mi ${dir} of us`,
       text: `⚠️ *Evacuation ORDER ~${Math.round(dist)} mi ${dir} of us*${why} — not our zone, but close. Worth knowing tonight.\nLive map: ${SITE}/fire` });

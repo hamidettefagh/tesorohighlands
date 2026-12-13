@@ -509,7 +509,7 @@
       // No "Leaflet" tag, just the map credit, folding away once it has been seen.
       var credit = L.control.attribution({ prefix: false }).addTo(map).getContainer(), creditTimer;
       credit.setAttribute("title", "Map credit");
-      credit.setAttribute("role", "button"); credit.setAttribute("tabindex", "0"); credit.setAttribute("aria-label", "Map credit");
+      credit.setAttribute("role", "button"); credit.setAttribute("tabindex", "0"); credit.setAttribute("aria-label", "© OpenStreetMap, map credit");
       L.DomEvent.on(credit, "keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && credit.classList.contains("mini")) { L.DomEvent.stop(e); showCredit(); } });
       function foldCredit() { credit.classList.add("mini"); }
       function showCredit() { credit.classList.remove("mini"); clearTimeout(creditTimer); creditTimer = setTimeout(foldCredit, 5000); }

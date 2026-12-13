@@ -81,7 +81,7 @@ const TOOL = {
   input_schema: {
     type: "object", additionalProperties: false, required: ["intro", "picks"],
     properties: {
-      intro: { type: "string", description: "One warm, plain opening line for the neighborhood (max 90 chars). No hype words, no exclamation overload." },
+      intro: { type: "string", description: "One warm, plain opening line for neighbors (max 90 chars). The events are around Santa Clarita, not inside the neighborhood, so never say they are in Tesoro Highlands. No hype words, no exclamation overload." },
       picks: {
         // no minItems/maxItems: strict tool schemas only allow 0/1 there —
         // counts are enforced by the prompt and by validation below instead
@@ -91,7 +91,7 @@ const TOOL = {
           properties: {
             index: { type: "integer", description: "Index of the chosen event from the provided list." },
             emoji: { type: "string", description: "One fitting emoji for this event." },
-            note: { type: "string", description: "Optional 6-12 word reason it's a good pick; empty string if the title says it all." },
+            note: { type: "string", description: "Optional 6-12 word reason it's a good pick, drawn only from that event's line above (title, venue, price, audience). Never add a fact that is not there, and no filler such as 'vibes' or 'for the whole crew'. Empty string if the title says it all." },
           },
         },
       },
@@ -171,7 +171,7 @@ const lines = picks.map((p) => {
 const stripLone = (s) => s
   .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g, "")
   .replace(/(^|[^\uD800-\uDBFF])([\uDC00-\uDFFF])/g, "$1");
-const waText = stripLone(`🌵 *This weekend in Tesoro Highlands*\n${intro ? intro + "\n" : ""}\n${lines.join("\n")}\n\nFull list → ${SITE}/events`);
+const waText = stripLone(`🌵 *This weekend near Tesoro Highlands*\n${intro ? intro + "\n" : ""}\n${lines.join("\n")}\n\nFull list → ${SITE}/events`);
 
 writeFileSync(root("roundup.json"), JSON.stringify({
   generatedAt: new Date().toISOString(),
