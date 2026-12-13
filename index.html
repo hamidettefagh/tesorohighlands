@@ -104,7 +104,7 @@
 
     <div class="today" id="thToday">
       <a class="tcell" href="/fire"><span class="tico"><svg class="ic" aria-hidden="true"><use href="#i-air"/></svg></span><span class="tlab">Air today</span><span class="tval" id="tdAir">—</span></a>
-      <a class="tcell" href="/fire"><span class="tico"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg></span><span class="tlab">Fire weather</span><span class="tval" id="tdFw">—</span></a>
+      <a class="tcell" href="/weather"><span class="tico"><svg class="ic" aria-hidden="true"><use href="#i-weather"/></svg></span><span class="tlab">Weather now</span><span class="tval" id="tdFw">—</span></a>
     </div>
     <div class="asof"><span class="livedot"></span><span id="asof">checking live data…</span></div>
 
@@ -280,7 +280,7 @@
 
     withTimeout(Promise.all([
       fetch("/api/tempest").then(function (r) { return r.json(); }).catch(function () { return null; }),
-      fetch("https://api.open-meteo.com/v1/forecast?latitude=" + L.lat + "&longitude=" + L.lon + "&current=relative_humidity_2m,wind_speed_10m,wind_gusts_10m&wind_speed_unit=mph&timezone=America%2FLos_Angeles").then(function (r) { return r.json(); }).catch(function () { return null; })
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=" + L.lat + "&longitude=" + L.lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles").then(function (r) { return r.json(); }).catch(function () { return null; })
     ]), 12000).then(function (res) {
       var tx = res[0] && res[0].ok && res[0].station ? res[0].station : null;
       var c = res[1] && res[1].current ? res[1].current : null;
@@ -289,6 +289,7 @@
       var rh = (tx && tx.rh != null) ? tx.rh : (c ? c.relative_humidity_2m : null);
       var wind = (tx && tx.windMph != null) ? tx.windMph : (c ? c.wind_speed_10m : null);
       var gust = (tx && tx.gustMph != null) ? tx.gustMph : (c ? c.wind_gusts_10m : null);
+      var temp = (tx && tx.tempF != null) ? tx.tempF : (c ? c.temperature_2m : null);
       if (rh == null && wind == null) { $("#tdFw").textContent = "unavailable right now"; asofDone(false); return; }
       var lvl = "Normal";
       if (rh != null && wind != null) {
@@ -325,6 +326,25 @@
         asofDone(true);
         return;
       }
+      // An ordinary day (2026-12-13): the tile is the temperature on our streets, and it
+      // opens Weather. It used to say "Normal" most days of the year, and the number people
+      // look for first was not on this page. Fire weather takes the tile back, with its
+      // colour and its link to the Fire page, as soon as it is Elevated or Extreme. The line
+      // under the number stays two lines on a phone, so the tile keeps its held height.
+      if (lvl === "Normal" && temp != null && isFinite(temp)) {
+        cell.className = "tcell" + (rain ? " ok" : ""); cell.setAttribute("href", "/weather");
+        if (lab) lab.textContent = "Weather now";
+        if (ico) ico.setAttribute("href", "#i-weather");
+        $("#tdFw").innerHTML = '<b class="tbig">' + Math.round(temp) + '°</b><span class="tsub">' +
+          (rain ? "🌧️ Raining now" : gust != null && gust >= 25 ? "Gusts " + Math.round(gust) + " mph" : "Fire weather normal") +
+          // The source is the number's: a station with no thermometer reading falls back to the model.
+          ' <span class="tsrc">· ' + (tx && tx.tempF != null ? src : "modeled") + "</span></span>";
+        asofDone(true);
+        return;
+      }
+      cell.setAttribute("href", "/fire");
+      if (lab) lab.textContent = "Fire weather";
+      if (ico) ico.setAttribute("href", "#i-wind");
       // Green is reserved for rain — Normal is baseline, not good news.
       cell.className = "tcell" + (lvl === "Extreme" ? " danger" : lvl === "Elevated" ? " caution" : rain ? " ok" : "");
       $("#tdFw").innerHTML = '<b class="tbig">' + lvl + '</b><span class="tsub">' + rain + windTxt + " · " + rhTxt + ' humidity <span class="tsrc">· ' + src + "</span></span>";
