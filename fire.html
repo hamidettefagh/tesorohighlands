@@ -83,7 +83,7 @@
   /* header */
   header { padding: 18px 0 6px; display: flex; align-items: flex-start; gap: 12px; }
   .loc { flex: 1; min-width: 0; }
-  .loc h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; font-weight: 680; }
+  .loc h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; font-weight: 680; text-wrap: balance; }
   .loc .sub { color: var(--muted); font-size: 13px; margin-top: 2px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .dot { width: 8px; height: 8px; border-radius: 50%; display:inline-block; }
   .dot.live { background: #2f9e57; box-shadow: 0 0 0 3px rgba(47,158,87,.18); animation: pulse 2.2s infinite; }
@@ -395,6 +395,18 @@ footer{font-size:12.5px;}
 .fire .fmeta .fn a{border-bottom:0;text-decoration:underline dotted var(--muted);text-underline-offset:3px;padding:11px 0;position:relative;}
 .fire .fmeta .fn a:hover{text-decoration-style:solid;}
 .fire .fmeta .fn a:focus-visible{outline-offset:-9px;}
+/* A narrow phone (under 360px, 2026-12-13): the distance column, as wide as "south-southeast
+   of us", left the fire's name and notes a strip about 65px wide, a word or two to a line,
+   and one fire made the list 330px tall. There the distance sits under the name and every
+   note runs the full width of the text column. Wider phones keep the two columns. */
+@media (max-width:359px){
+  .fire{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 12px;}
+  .fire .fmeta{display:contents;}
+  .fire .fi{grid-column:1;grid-row:1 / span 2;}
+  .fire .fmeta > *{grid-column:2;}
+  .fire .fmeta > .fn{grid-row:1;}
+  .fire .fdist{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;text-align:left;margin:1px 0 3px;}
+}
 
 /* ---- Hold the page still while the feeds load (2026-11-19) ----
    Until the first render() this page is its "Checking…" skeleton, and that skeleton
@@ -457,7 +469,7 @@ footer{font-size:12.5px;}
 
   <header>
     <div class="loc">
-      <h1 id="locName">Tesoro Highlands</h1>
+      <h1>Tesoro Highlands fire &amp; emergency</h1>
       <div class="sub">
         <span id="locSub">Valencia, CA 91354</span>
         <span><span class="dot live"></span> <span id="updated">loading…</span></span>
@@ -488,13 +500,13 @@ footer{font-size:12.5px;}
   </div>
 
   <nav class="jumpnav" aria-label="Jump to a section">
+    <a href="#call"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-phone"/></svg> Who to call</a>
     <a href="#fires"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-flame"/></svg> Fires</a>
     <a href="#air"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wind"/></svg> Air &amp; weather</a>
     <a href="#alerts"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"/></svg> Alerts</a>
     <a href="#map"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-map"/></svg> Map</a>
     <a href="#evac"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-backpack"/></svg> Evacuation</a>
     <a href="#community"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-users"/></svg> Community</a>
-    <a href="#call"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-phone"/></svg> Who to call</a>
   </nav>
 
   <!-- NEARBY FIRES — the question this page exists to answer, so it goes first.
@@ -657,7 +669,7 @@ footer{font-size:12.5px;}
   </div>
   <div class="card" style="margin-top:12px">
     <h3>If you get the order — leave early</h3>
-    <div class="q">Suggested routes out of Tesoro Highlands. Verify your official zone at protect.genasys.com.</div>
+    <div class="q">Suggested routes out of Tesoro Highlands. Verify your official zone at genasysprotect.com.</div>
     <div class="routes">
       <div class="route"><span class="rn">1</span><div><b>Copper Hill Dr → McBean Pkwy → I-5 South</b></div></div>
       <div class="route"><span class="rn">2</span><div><b>Newhall Ranch Rd → I-5 (north or south)</b></div></div>
@@ -673,7 +685,7 @@ footer{font-size:12.5px;}
   <div class="card" id="commCard" style="margin-top:8px">
     <div class="commfact"><span class="ci"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-droplets"/></svg></span><div><b>Four shared water tanks</b> in the community. Helicopters may refill here during a fire — that low, loud pass overhead is them working, not a reason to panic.</div></div>
     <div class="commfact"><span class="ci"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"/></svg></span><div><b>Known brush hazard.</b> Dried brush sits in the common areas by the water towers and up Avenida Rancho Tesoro. It's the closest fuel to our homes — report it and push to clear it before peak season.</div></div>
-    <div class="commfact"><span class="ci"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book-open"/></svg></span><div><b>Why it matters.</b> Last year the Hughes Fire started 6–7 mi away and its evacuation zones reached within 3–4 mi as it blew past 10,000 acres in a single day. Two fires in two years have come within about 4 miles.</div></div>
+    <div class="commfact"><span class="ci"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book-open"/></svg></span><div><b>Why it matters.</b> In January 2025 the Hughes Fire started 6–7 mi away, blew past 10,000 acres in a single day and put our streets under an evacuation order. Two fires in two years have come within about 4 miles.</div></div>
     <div class="commfact"><span class="ci"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-smartphone"/></svg></span><div><b>Neighbors recommend Watch Duty</b> for real-time fire alerts — pair it with this page.</div></div>
     <div class="src">Community notes shared by neighbors — local knowledge, not an official source.</div>
   </div>
@@ -698,7 +710,7 @@ footer{font-size:12.5px;}
        there's an order for our zone, that card drops the link and this is the one left. -->
   <div class="sechead" id="sources"><h2>Official sources</h2><div class="line"></div></div>
   <div class="links dense" style="margin-top:8px">
-    <a href="https://protect.genasys.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">Your evacuation zone <span>Genasys ↗</span></a>
+    <a href="https://www.genasysprotect.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">Your evacuation zone <span>Genasys ↗</span></a>
     <a href="https://www.fire.ca.gov/incidents" target="_blank" rel="noopener">CAL FIRE incidents <span>fire.ca.gov ↗</span></a>
     <a href="https://ready.lacounty.gov/" target="_blank" rel="noopener">Sign up for alerts <span>Ready LA ↗</span></a>
     <a href="sms:888777?&amp;body=SCEMERGENCY">City text alerts <span>Text SCEMERGENCY</span></a>
@@ -1319,7 +1331,7 @@ async function fetchOutages(lat, lon){
 }
 
 // Live evacuation status near home from the Cal OES statewide aggregation (mirrors Genasys zones).
-const GENASYS_LINK = '<a href="https://protect.genasys.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">Genasys Protect ↗</a>';
+const GENASYS_LINK = '<a href="https://www.genasysprotect.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">Genasys Protect ↗</a>';
 async function fetchEvac(lat, lon){
   const env = `${(lon-0.35).toFixed(3)},${(lat-0.35).toFixed(3)},${(lon+0.35).toFixed(3)},${(lat+0.35).toFixed(3)}`;
   const url = "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/CA_EVACUATIONS_CalOESHosted_view/FeatureServer/0/query"
@@ -1486,7 +1498,6 @@ function render(){
   const v = view();
 
   // header
-  $("#locName").textContent = LOC.label;
   $("#locSub").textContent = LOC.sub || (LOC.lat.toFixed(3)+", "+LOC.lon.toFixed(3));
   const ok = live.ok || {};
   // Backyard PurpleAir, a fresh EPA monitor, or the Open-Meteo model each count
@@ -1795,7 +1806,7 @@ const CHECK_ITEMS = [
   ["file-text", "Documents ready", "Passports, insurance, deed — photos on your phone count"],
   ["paw-print", "Pets sorted", "Carriers, leashes, food, vet records by the door"],
   ["fuel", "Cars fueled & facing out", "Keep tanks over half; back into the driveway"],
-  ["map-pin", "Know your zone", "Look yourself up on protect.genasys.com so you know your zone name"],
+  ["map-pin", "Know your zone", "Look yourself up on genasysprotect.com so you know your zone name"],
   ["bell", "Alerts enabled", "Text SCEMERGENCY to 888777 for City of Santa Clarita alerts, sign up at ready.lacounty.gov, and turn on Wireless Emergency Alerts"],
   ["users", "Kids briefed", "Meeting spot, one comfort item each in their bag"],
   ["house", "Home hardened", "Vents screened, gutters clear, nothing flammable against the house"],
@@ -1992,7 +2003,7 @@ boot();
     } else {
       m = fireOk ? (nFires+" active wildfire"+(nFires===1?"":"s")+" in view") : "fire feed unavailable";
       if(evacOk) m += nEvac ? ' · <b style="color:var(--dan-fg)">'+nEvac+' evacuation zone(s) on the map</b>' : ' · <b style="color:var(--ok-fg)">no active evacuation zones in view</b>';
-      else m += ' · evacuation feed unavailable — <a href="https://protect.genasys.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">check Genasys</a>';
+      else m += ' · evacuation feed unavailable — <a href="https://www.genasysprotect.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">check Genasys</a>';
       m += '. Live from NIFC/WFIGS + Cal OES · updated '+when+' · tap the map to zoom.';
     }
     legend.innerHTML = key + m;
