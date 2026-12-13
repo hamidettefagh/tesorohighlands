@@ -36,7 +36,8 @@ const EB_ENRICH = 45;     // max event pages fetched for prices
 const LIB_DAYS = 21;      // how many days of library programs to pull
 const LIB_MAX = 25;       // unique library programs kept (after recurring collapse)
 const LOCALIST_HOST = "calendar.santaclarita.gov"; // official City of Santa Clarita calendar (Localist)
-const LOCALIST_MAX = 30;
+const LOCALIST_MAX = 80;  // events kept after a repeating one is folded into a single entry
+const LOCALIST_PAGES = 6; // the calendar answers 100 listings a page; 60 days runs to about 3
 const WINDOW_DAYS = 60;   // how far ahead to look (Eventbrite)
 const PAC_HOST = "pac.canyons.edu";  // Santa Clarita Performing Arts Center at COC
 const PAC_WINDOW_DAYS = 365;         // the PAC announces a whole season at once (~6 shows/yr),
@@ -60,10 +61,28 @@ function classify(text) {
 // Someone hosting at home lists their street address as the "venue" (on
 // Eventbrite, and on the City calendar too). The site keeps home addresses off
 // its pages, so show just the city; the event's own page still has the details.
-const STREET_ADDRESS = /^\d+\s+[\w .'-]*\b(ave(nue)?|st(reet)?|r(oa)?d|dr(ive)?|lane|ln|way|c(our)?t|pl(ace)?|blvd|boulevard|cir(cle)?|terr(ace)?|pkwy|parkway|trail|tr)\.?$/i;
+// The address may run on into a unit, city, state or ZIP ("... Rd Santa Clarita CA 91350, USA").
+const STREET_ADDRESS = new RegExp(
+  "^\\d+\\s+[\\w .'-]*\\b(ave(nue)?|st(reet)?|r(oa)?d|dr(ive)?|lane|ln|way|c(our)?t|pl(ace)?|blvd|boulevard|cir(cle)?|terr(ace)?|pkwy|parkway|trail|tr|hwy|highway)\\b\\.?" +
+  "(\\s*(,|#|\\b(suite|ste|unit|apt)\\b).*|\\s.*\\b(CA|California|\\d{5})\\b.*)?$", "i");
+// A venue typed in capitals ("KEN AND JOES POWERSPORTS") shouts next to the rest.
+const VENUE_ACRONYM = /^(SCV|COC|YMCA|VFW|UMC|AMC|LA|CA|USA|DJ|BBQ|II|III|IV)$/;
 function venueName(v) {
   v = String(v || "").trim();
-  return v && !STREET_ADDRESS.test(v) ? v : null;
+  if (!v || STREET_ADDRESS.test(v)) return null;
+  if (v.length > 6 && !/[a-z]/.test(v)) {
+    v = v.split(/\s+/).map((w, i) => VENUE_ACRONYM.test(w) ? w
+      : i && /^(AND|OF|THE|AT|IN|FOR)$/.test(w) ? w.toLowerCase()
+      : w.charAt(0) + w.slice(1).toLowerCase()).join(" ");
+  }
+  return v;
+}
+// The City calendar's price box is free text, and a bare number there is dollars:
+// "115", "25 General / 20 Students Seniors".
+function tidyCost(c) {
+  c = String(c || "").trim();
+  if (!c || c.includes("$") || !/^\d/.test(c)) return c || null;
+  return c.replace(/(^|\/\s*|,\s*)(\d+(?:\.\d{2})?)(?=\s|$|[\/,–-])/g, "$1$$$2");
 }
 function decode(s) {
   return String(s)
@@ -246,43 +265,60 @@ async function fetchLibrary() {
 }
 
 /* ---------------- Source 3: City of Santa Clarita calendar (Localist JSON) ---------------- */
+// The calendar lists every occurrence as its own entry, soonest first, 100 to a
+// page. Reading one page and keeping 30 entries kept about five days of daily
+// classes and nothing later, so the pages are all read and a repeating event is
+// folded into one entry that carries its dates.
 async function fetchLocalist() {
-  const events = [];
+  const groups = new Map();
   let ok = false;
   try {
-    const res = await fetch(`https://${LOCALIST_HOST}/api/2/events?days=${WINDOW_DAYS}&pp=100`, {
-      headers: { "User-Agent": UA, Accept: "application/json" },
-      signal: AbortSignal.timeout(25000),
-    });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const j = await res.json();
-    ok = true;
-    for (const wrap of (j.events || [])) {
-      const e = wrap && wrap.event;
-      if (!e || !e.title || e.status === "cancelled") continue;
-      const insts = (e.event_instances || [])
-        .map((i) => i.event_instance && i.event_instance.start)
-        .filter(Boolean).map((s) => s.slice(0, 16)).sort();
-      if (!insts.length) continue;
-      const filters = ((e.filters && e.filters.event_calendar) || []).map((f) => f.name).join(" ");
-      const cost = e.ticket_cost && String(e.ticket_cost).trim();
-      events.push({
-        title: e.title.trim(),
-        url: e.localist_url || `https://${LOCALIST_HOST}/event/${e.urlname}`,
-        start: insts[0],
-        dates: insts,
-        repeats: insts.length - 1,
-        venue: venueName(e.location_name),
-        city: "Santa Clarita",
-        free: !!e.free,
-        price: e.free ? "Free" : (cost || null),
-        audience: classify([e.title, e.description_text, filters, e.location_name].join(" ")),
-        source: "City of Santa Clarita",
+    for (let page = 1; page <= LOCALIST_PAGES; page++) {
+      const res = await fetch(`https://${LOCALIST_HOST}/api/2/events?days=${WINDOW_DAYS}&pp=100&page=${page}`, {
+        headers: { "User-Agent": UA, Accept: "application/json" },
+        signal: AbortSignal.timeout(25000),
       });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const j = await res.json();
+      for (const wrap of (j.events || [])) {
+        const e = wrap && wrap.event;
+        if (!e || !e.title || e.status === "cancelled") continue;
+        const insts = (e.event_instances || [])
+          .map((i) => i.event_instance && i.event_instance.start)
+          .filter(Boolean).map((s) => s.slice(0, 16));
+        if (!insts.length) continue;
+        const title = e.title.trim(), venue = venueName(e.location_name);
+        const k = title.toLowerCase().replace(/\W+/g, " ").trim() + "|" + (venue || "");
+        if (groups.has(k)) { groups.get(k).dates.push(...insts); continue; }
+        const filters = ((e.filters && e.filters.event_calendar) || []).map((f) => f.name).join(" ");
+        const cost = tidyCost(e.ticket_cost);
+        groups.set(k, {
+          title,
+          url: e.localist_url || `https://${LOCALIST_HOST}/event/${e.urlname}`,
+          start: insts[0],
+          dates: insts,
+          repeats: 0,
+          venue,
+          city: "Santa Clarita",
+          free: !!e.free,
+          price: e.free ? "Free" : (cost || null),
+          audience: classify([e.title, e.description_text, filters, e.location_name].join(" ")),
+          source: "City of Santa Clarita",
+        });
+      }
+      if (!j.page || !(page < j.page.total)) break;
     }
+    // Only a complete read replaces the last good list.
+    ok = true;
   } catch (err) {
     console.error("localist:", String(err).slice(0, 100));
   }
+  const events = [...groups.values()].map((g) => {
+    g.dates = [...new Set(g.dates)].sort();
+    g.start = g.dates[0];
+    g.repeats = g.dates.length - 1;
+    return g;
+  }).sort((a, b) => (a.start < b.start ? -1 : 1));
   return { events: events.slice(0, LOCALIST_MAX), ok };
 }
 
@@ -461,15 +497,22 @@ function readTips() {
   try { list = JSON.parse(readFileSync(new URL("../event-tips.json", import.meta.url), "utf8")).events || []; }
   catch (err) { console.error("tips:", String(err).slice(0, 100)); return []; }
   const today = laDate(0);
-  return list.filter((e) => e && e.title && /^https:\/\//.test(e.url || "") && /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(e.start || "") &&
-      e.start.slice(0, 10) >= today && SCV.test(`${e.venue || ""} ${e.city || ""}`))
-    .map((e) => ({
-      title: String(e.title).trim(), url: e.url, start: e.start,
+  const DATE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;
+  return list.map((e) => {
+    if (!e || !e.title || !/^https:\/\//.test(e.url || "") || !SCV.test(`${e.venue || ""} ${e.city || ""}`)) return null;
+    // One date in `start`, or every date of a run in `dates`. The ones already past drop off.
+    const ds = (Array.isArray(e.dates) && e.dates.length ? e.dates : [e.start])
+      .filter((s) => DATE.test(s || "") && s.slice(0, 10) >= today).sort();
+    if (!ds.length) return null;
+    return {
+      title: String(e.title).trim(), url: e.url, start: ds[0],
+      ...(ds.length > 1 ? { dates: ds, repeats: ds.length - 1 } : {}),
       venue: e.venue || null, city: e.city || "Santa Clarita",
       free: !!e.free, price: e.free ? "Free" : (e.price || null),
       audience: Array.isArray(e.audience) && e.audience.length ? e.audience : classify(e.title),
       source: "Neighbor tip",
-    }));
+    };
+  }).filter(Boolean);
 }
 
 /* ---------------- merge, dedupe, write ---------------- */
@@ -491,7 +534,17 @@ if (eb.pagesOk === 0 && lib.daysOk === 0 && !loc.ok && !pac.ok && !vtc.ok) {
 const cutoff = new Date(laDate(0) + "T00:00:00");  // LA midnight, not runner midnight
 function carryForward(source) {
   if (!old || !Array.isArray(old.events)) return [];
-  const kept = old.events.filter((e) => e.source === source && new Date(e.start).getTime() >= cutoff.getTime());
+  // An event with several dates stays while one of them is still ahead, and
+  // starts from the next one.
+  const ahead = (s) => new Date(s).getTime() >= cutoff.getTime();
+  const kept = old.events.filter((e) => e.source === source).map((e) => {
+    if (!(e.dates && e.dates.length)) return ahead(e.start) ? e : null;
+    const ds = e.dates.filter(ahead).sort();
+    if (!ds.length) return null;
+    const out = { ...e, start: ds[0], dates: ds };
+    if (ds.length > 1 || "repeats" in e) out.repeats = ds.length - 1;
+    return out;
+  }).filter(Boolean);
   console.error(`${source} fetch failed — carrying forward ${kept.length} previous events.`);
   return kept;
 }

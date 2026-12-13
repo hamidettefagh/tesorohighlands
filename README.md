@@ -210,7 +210,8 @@ mall's own trick-or-treating, Santa and pet-adoption days, read from the page's 
 ribbon cuttings are skipped); and **`event-tips.json`**, below. Everything is tagged by
 audience, recurring programs carry all their dates so they roll forward, results are
 deduped, and the file is written only when content actually changed. Each source fails
-soft and carries its previous events forward. A venue that is just a street address
+soft and carries its previous events forward. The City calendar is read page by page
+(it lists every occurrence separately), and a repeating event is folded into one entry. A venue that is just a street address
 (someone hosting at home, on Eventbrite or the City calendar) shows as the city only.
 
 **Store freebies** (a free toy car at Toys"R"Us inside Macy's, the Home Depot and
@@ -230,7 +231,9 @@ take home.
 ```
 
 `start` is Pacific time; `url` must be an `https://` page that announces the event; the
-venue or city must be in the Santa Clarita Valley. Put what kids get in the title, and
+venue or city must be in the Santa Clarita Valley. An event that runs several days takes
+a `dates` list as well (`"dates": ["2026-12-18T18:00", "2026-12-19T18:00"]`), and stays
+up until the last one passes. Put what kids get in the title, and
 say "select stores, call ahead" when a chain doesn't promise every store. Past entries
 drop off by themselves; the next feed refresh (or `node scripts/fetch-events.mjs`)
 publishes a new one.

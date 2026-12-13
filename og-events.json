@@ -2,16 +2,8 @@
   "note": "Written by scripts/make-og.mjs — read by api/og-events.js. Do not edit by hand.",
   "variants": [
     {
-      "until": "2026-12-16",
-      "file": "og-events-1.jpg",
-      "events": [
-        "Toy Drive for Kids in Foster Care",
-        "Wine Down Wednesdays"
-      ]
-    },
-    {
       "until": "2026-12-23",
-      "file": "og-events-2.jpg",
+      "file": "og-events-1.jpg",
       "events": [
         "Wine Down Wednesdays"
       ]

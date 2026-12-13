@@ -50,6 +50,17 @@
       "free": false,
       "price": "Park admission",
       "audience": ["toddlers", "kids", "teens", "adults"]
+    },
+    {
+      "title": "Holiday Light Tour: a bus ride past the city's holiday lights, 6–9 PM",
+      "start": "2026-12-18T18:00",
+      "dates": ["2026-12-18T18:00", "2026-12-19T18:00", "2026-12-20T18:00"],
+      "venue": "McBean Regional Transit Center",
+      "city": "Valencia",
+      "url": "https://santaclaritatransit.com/holiday-light-tour/",
+      "free": false,
+      "price": "$3, or free with a toiletries donation",
+      "audience": ["toddlers", "kids", "teens", "adults"]
     }
   ]
 }
