@@ -1,12 +1,43 @@
 {
-  "generatedAt": "2026-12-13T05:16:36.941Z",
+  "generatedAt": "2026-12-14T04:27:22.313Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Holiday in the Park at Six Flags Magic Mountain (select dates through January 3)",
+      "title": "Old Town Newhall Farmers Market (Weekly)",
+      "url": "https://www.yelp.com/biz/old-town-newhall-farmers-market-santa-clarita",
+      "start": "2026-12-14T08:30",
+      "venue": "Old Town Newhall Library, 24500 Main St.",
+      "city": "Newhall",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Yelp",
+      "added": "2026-12-14T04:27:22.312Z"
+    },
+    {
+      "title": "Barnes & Noble Valencia Weekly Thursday Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
+      "start": "2026-12-17T15:00",
+      "venue": "Barnes & Noble, 23630 Valencia Blvd.",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers",
+        "kids"
+      ],
+      "source": "Web (AI)",
+      "via": "Barnes & Noble",
+      "added": "2026-12-14T04:27:22.312Z"
+    },
+    {
+      "title": "Holiday in the Park at Six Flags Magic Mountain",
       "url": "https://www.themeparkinsider.com/flume/202612/12798/",
-      "start": "2026-12-18T14:00",
+      "start": "2026-12-18T10:30",
       "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
       "free": false,
@@ -18,11 +49,11 @@
       ],
       "source": "Web (AI)",
       "via": "Theme Park Insider",
-      "added": "2026-12-13T05:16:36.941Z"
+      "added": "2026-12-14T04:27:22.312Z"
     },
     {
-      "title": "Tacky Sweater Day at Six Flags Magic Mountain with 800-drone show",
-      "url": "https://www.themeparkinsider.com/flume/202612/12798/",
+      "title": "Tacky Sweater Day at Holiday in the Park",
+      "url": "https://travel.yahoo.com/news/articles/six-flags-magic-mountain-hosting-121000244.html",
       "start": "2026-12-18T14:00",
       "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
@@ -34,12 +65,12 @@
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Theme Park Insider",
-      "added": "2026-12-13T05:16:36.941Z"
+      "via": "Yahoo News",
+      "added": "2026-12-14T04:27:22.312Z"
     },
     {
-      "title": "Santa Clarita Ballet Company: The Nutcracker",
-      "url": "https://pac.canyons.edu/shows/index.php",
+      "title": "Santa Clarita Ballet Presents The Nutcracker",
+      "url": "https://seatgeek.com/venues/santa-clarita-performing-arts-center-3/tickets",
       "start": "2026-12-19T13:00",
       "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
@@ -47,16 +78,16 @@
       "price": null,
       "audience": [
         "kids",
-        "toddlers",
+        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Performing Arts Center",
-      "added": "2026-12-13T05:16:36.941Z"
+      "via": "SeatGeek",
+      "added": "2026-12-14T04:27:22.312Z"
     },
     {
-      "title": "Santa Clarita Ballet Company: The Nutcracker",
-      "url": "https://pac.canyons.edu/shows/index.php",
+      "title": "Santa Clarita Ballet Presents The Nutcracker",
+      "url": "https://seatgeek.com/venues/santa-clarita-performing-arts-center-3/tickets",
       "start": "2026-12-20T13:00",
       "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
@@ -64,33 +95,18 @@
       "price": null,
       "audience": [
         "kids",
-        "toddlers",
+        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Performing Arts Center",
-      "added": "2026-12-13T05:16:36.941Z"
+      "via": "SeatGeek",
+      "added": "2026-12-14T04:27:22.312Z"
     },
     {
       "title": "Home Depot Kids Workshop: Claw Machine Bank",
-      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
+      "url": "https://thekrazycouponlady.com/tips/store-hacks/home-depot-kids-workshop-kits",
       "start": "2027-01-02T09:00",
-      "venue": "The Home Depot, Newhall Ranch Rd, Valencia",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "The Home Depot",
-      "added": "2026-12-13T05:16:36.941Z"
-    },
-    {
-      "title": "Lowe's Kids Workshop: Winter Play Lodge",
-      "url": "https://thefreebieguy.com/free-lowes-kids-workshop/",
-      "start": "2027-01-16T10:00",
-      "venue": "Lowe's (select stores)",
+      "venue": "Home Depot, Golden Triangle Rd & Newhall Ranch Rd (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -98,24 +114,55 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "The Freebie Guy",
-      "added": "2026-12-13T05:16:36.941Z"
+      "via": "The Krazy Coupon Lady",
+      "added": "2026-12-14T04:27:22.312Z"
+    },
+    {
+      "title": "Lowe's Kids Workshop: Winter Play Lodge",
+      "url": "https://thekrazycouponlady.com/tips/store-hacks/lowes-kids-workshop-kits",
+      "start": "2027-01-16T10:00",
+      "venue": "Lowe's, Bouquet Canyon Rd & Golden Valley Rd (select stores, call ahead)",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids"
+      ],
+      "source": "Web (AI)",
+      "via": "The Krazy Coupon Lady",
+      "added": "2026-12-14T04:27:22.312Z"
     },
     {
       "title": "A Taste of Ireland",
-      "url": "https://pac.canyons.edu/shows/index.php",
+      "url": "https://seatgeek.com/venues/santa-clarita-performing-arts-center-3/tickets",
       "start": "2027-01-17T15:30",
       "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Santa Clarita",
       "free": false,
       "price": null,
       "audience": [
-        "adults",
-        "teens"
+        "teens",
+        "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Performing Arts Center",
+      "via": "SeatGeek",
       "added": "2026-12-13T05:16:36.941Z"
+    },
+    {
+      "title": "Leapfrog Improv Comedy Show",
+      "url": "https://www.hometownstation.com/santa-clarita-news/community-news/leapfrog-improv-plays-one-night-only-january-23rd-at-the-canyon-theatre-guild-579652",
+      "start": "2027-01-23T20:00",
+      "venue": "Canyon Theatre Guild, 24242 Main St.",
+      "city": "Newhall",
+      "free": false,
+      "price": "$10",
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Hometown Station",
+      "added": "2026-12-14T04:27:22.312Z"
     }
   ]
 }
