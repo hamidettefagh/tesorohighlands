@@ -1,16 +1,32 @@
 {
-  "generatedAt": "2026-12-15T10:54:14.914Z",
+  "generatedAt": "2026-12-16T06:39:58.828Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-15T10:30",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2026-12-16T15:00",
+      "venue": "Canyon Country Farmers Market location",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
+    },
+    {
+      "title": "Holiday in the Park and Tacky Sweater Day & 800-Drone Spectacular",
+      "url": "https://www.sixflags.com/magicmountain/events",
+      "start": "2026-12-18T14:00",
       "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
       "free": false,
-      "price": "Included with park admission",
+      "price": "Admission required",
       "audience": [
         "kids",
         "teens",
@@ -18,304 +34,145 @@
       ],
       "source": "Web (AI)",
       "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"14-1\">It's a Wonderful Life</cite>",
-      "url": "https://www.canyontheatre.org",
-      "start": "2026-12-15T20:00",
-      "venue": "Canyon Theatre Guild",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Canyon Theatre Guild",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"14-1\">It's a Wonderful Life</cite>",
-      "url": "https://www.canyontheatre.org",
-      "start": "2026-12-16T20:00",
-      "venue": "Canyon Theatre Guild",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Canyon Theatre Guild",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-16T21:00",
-      "venue": "Six Flags Magic Mountain",
+      "title": "Santa Clarita Ballet Presents The Nutcracker",
+      "url": "https://santaclaritamagazine.com/2026/10/santa-clarita-ballet-presents-32nd-annual-the-nutcracker-2026/",
+      "start": "2026-12-19T13:00",
+      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
       "city": "Valencia",
       "free": false,
-      "price": "Included with park admission",
+      "price": "$69",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Santa Clarita Ballet",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"78-4,78-5\">Weekly Thursday Storytime at Barnes & Noble</cite>",
-      "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
-      "start": "2026-12-17T15:00",
-      "venue": "Barnes & Noble, Creekside Place",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.antelopevalley.com/events.html",
+      "start": "2026-12-20T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Antelope Valley",
+      "added": "2026-12-16T06:39:58.828Z"
+    },
+    {
+      "title": "Holidays at the Farm: Free Admission Family Event",
+      "url": "https://signalscv.com/2025/12/christmas-trees-and-christmas-fun/",
+      "start": "2026-12-20T09:00",
+      "venue": "Gilchrist Farm",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
+        "kids",
         "toddlers",
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"14-1\">It's a Wonderful Life</cite>",
-      "url": "https://www.canyontheatre.org",
-      "start": "2026-12-17T20:00",
-      "venue": "Canyon Theatre Guild",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Canyon Theatre Guild",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Gilchrist Farm",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-17T21:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-18T18:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"14-1\">It's a Wonderful Life</cite>",
-      "url": "https://www.canyontheatre.org",
-      "start": "2026-12-18T20:00",
-      "venue": "Canyon Theatre Guild",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Canyon Theatre Guild",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"11-1\">The Nutcracker - Santa Clarita Ballet Company</cite>",
-      "url": "https://pac.canyons.edu/shows/",
-      "start": "2026-12-19T13:00",
-      "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$70",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Performing Arts Center",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"14-1\">It's a Wonderful Life</cite>",
-      "url": "https://www.canyontheatre.org",
-      "start": "2026-12-19T20:00",
-      "venue": "Canyon Theatre Guild",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Canyon Theatre Guild",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-19T21:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"11-1\">The Nutcracker - Santa Clarita Ballet Company</cite>",
-      "url": "https://pac.canyons.edu/shows/",
+      "title": "Santa Clarita Ballet Presents The Nutcracker",
+      "url": "https://santaclaritamagazine.com/2026/10/santa-clarita-ballet-presents-32nd-annual-the-nutcracker-2026/",
       "start": "2026-12-20T13:00",
       "venue": "Santa Clarita Performing Arts Center at College of the Canyons",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$70",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Performing Arts Center",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"14-1\">It's a Wonderful Life</cite>",
-      "url": "https://www.canyontheatre.org",
-      "start": "2026-12-20T20:00",
-      "venue": "Canyon Theatre Guild",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Canyon Theatre Guild",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-20T21:00",
-      "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
       "free": false,
-      "price": "Included with park admission",
+      "price": "$69",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Santa Clarita Ballet",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-21T21:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2026-12-23T15:00",
+      "venue": "Canyon Country Farmers Market location",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-22T21:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
-    },
-    {
-      "title": "<cite index=\"14-1\">It's a Wonderful Life</cite>",
-      "url": "https://www.canyontheatre.org",
+      "title": "It's a Wonderful Life",
+      "url": "https://visitsantaclarita.com/inspiration/seasonal-activities/winter-activities/canyon-theatre-guild-presents-a-christmas-story/",
       "start": "2026-12-23T20:00",
       "venue": "Canyon Theatre Guild",
       "city": "Santa Clarita",
       "free": false,
-      "price": null,
+      "price": "Admission required",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
       "via": "Canyon Theatre Guild",
-      "added": "2026-12-15T10:54:14.914Z"
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-23T21:00",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2026-12-27T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2026-12-30T15:00",
+      "venue": "Canyon Country Farmers Market location",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
+    },
+    {
+      "title": "Holiday in the Park at Six Flags Magic Mountain",
+      "url": "https://www.sixflags.com/magicmountain/events",
+      "start": "2027-01-01T10:30",
       "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
       "free": false,
-      "price": "Included with park admission",
+      "price": "Admission required",
       "audience": [
         "kids",
         "teens",
@@ -323,108 +180,149 @@
       ],
       "source": "Web (AI)",
       "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-24T21:00",
-      "venue": "Six Flags Magic Mountain",
+      "title": "Free Home Depot Kids Workshop: Claw Machine Bank",
+      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
+      "start": "2027-01-02T09:00",
+      "venue": "The Home Depot, Newhall Ranch Rd",
       "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids"
+      ],
+      "source": "Web (AI)",
+      "via": "The Home Depot",
+      "added": "2026-12-16T06:39:58.828Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-03T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-25T21:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-06T15:00",
+      "venue": "Canyon Country Farmers Market location",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"78-8\">Weekly Saturday Storytime at Barnes & Noble</cite>",
-      "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
-      "start": "2026-12-26T11:00",
-      "venue": "Barnes & Noble, Creekside Place",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-10T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-13T15:00",
+      "venue": "Canyon Country Farmers Market location",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
+    },
+    {
+      "title": "Free Lowe's Kids Workshop: Winter Play Lodge",
+      "url": "https://thekrazycouponlady.com/tips/store-hacks/lowes-kids-workshop-kits",
+      "start": "2027-01-16T10:00",
+      "venue": "Lowe's, Bouquet Canyon Rd or Golden Valley Rd (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
-        "toddlers",
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "Barnes & Noble",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "The Krazy Coupon Lady",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-26T22:00",
-      "venue": "Six Flags Magic Mountain",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-17T08:00",
+      "venue": "College of the Canyons Parking Lot 5, Valencia Boulevard & Rockwell Canyon Road",
       "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
+      "free": true,
+      "price": "Free",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-27T21:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-20T15:00",
+      "venue": "Canyon Country Farmers Market location",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
     },
     {
-      "title": "<cite index=\"1-1\">Holiday in the Park</cite>",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2026-12-28T21:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-27T15:00",
+      "venue": "Canyon Country Farmers Market location",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
       "audience": [
         "kids",
-        "teens",
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-15T10:54:14.914Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-16T06:39:58.828Z"
     }
   ]
 }
