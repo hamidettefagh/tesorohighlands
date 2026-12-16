@@ -1,170 +1,7 @@
 {
-  "generatedAt": "2026-12-15T05:03:59.886Z",
+  "generatedAt": "2026-12-16T03:43:55.915Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Wolfcreek Brewery Trivia Night",
-      "url": "https://calendar.santaclarita.gov/event/wolfcreek-brewery-trivia-night",
-      "start": "2026-12-14T00:00",
-      "dates": [
-        "2026-12-14T00:00",
-        "2026-12-21T00:00",
-        "2026-12-28T00:00"
-      ],
-      "repeats": 2,
-      "venue": null,
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Red Cross Blood Drive",
-      "url": "https://santaclarita.librarycalendar.com/event/hold-blood-drive-27637",
-      "start": "2026-12-14T10:00",
-      "venue": "Canyon Country Jo Anne Darcy Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-14T10:00"
-      ],
-      "added": "2026-12-09T11:19:02.319Z"
-    },
-    {
-      "title": "Teen Experience (Afterschool)",
-      "url": "https://calendar.santaclarita.gov/event/teen-experience-afterschool",
-      "start": "2026-12-14T15:00",
-      "dates": [
-        "2026-12-14T15:00",
-        "2026-12-15T15:00",
-        "2026-12-16T15:00",
-        "2026-12-17T15:00",
-        "2026-12-18T15:00"
-      ],
-      "repeats": 4,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "teens"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Youth Afterschool Program",
-      "url": "https://calendar.santaclarita.gov/event/youth-afterschool-program-328",
-      "start": "2026-12-14T15:00",
-      "dates": [
-        "2026-12-14T15:00",
-        "2026-12-15T15:00",
-        "2026-12-16T15:00",
-        "2026-12-17T15:00",
-        "2026-12-18T15:00"
-      ],
-      "repeats": 4,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Teen Study Cafe",
-      "url": "https://santaclarita.librarycalendar.com/event/teen-study-cafe-38330",
-      "start": "2026-12-14T15:30",
-      "venue": "Valencia Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-14T15:30",
-        "2026-12-15T15:30",
-        "2026-12-16T15:30",
-        "2026-12-17T15:30",
-        "2026-12-18T15:30"
-      ],
-      "repeats": 4,
-      "added": "2026-12-10T19:40:03.342Z"
-    },
-    {
-      "title": "Teen Study Café (2 of 5)",
-      "url": "https://santaclarita.librarycalendar.com/event/copy-teen-study-cafe-34077",
-      "start": "2026-12-14T15:30",
-      "venue": "Old Town Newhall Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-14T15:30"
-      ],
-      "added": "2026-12-10T19:40:03.342Z"
-    },
-    {
-      "title": "Line Dancing",
-      "url": "https://calendar.santaclarita.gov/event/line-dancing-4264",
-      "start": "2026-12-14T16:00",
-      "dates": [
-        "2026-12-14T16:00",
-        "2027-01-11T16:00",
-        "2027-01-18T16:00",
-        "2027-01-25T16:00",
-        "2027-02-01T16:00",
-        "2027-02-08T16:00"
-      ],
-      "repeats": 5,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Pokémon Trainer League",
-      "url": "https://santaclarita.librarycalendar.com/event/pokemon-trainer-league-31803",
-      "start": "2026-12-14T17:00",
-      "venue": "Valencia Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-14T17:00"
-      ],
-      "added": "2026-12-10T19:40:03.342Z"
-    },
     {
       "title": "Sensory Storytime",
       "url": "https://santaclarita.librarycalendar.com/event/sensory-storytime-37777",
@@ -201,6 +38,48 @@
       ],
       "repeats": 1,
       "added": "2026-11-25T14:19:55.225Z"
+    },
+    {
+      "title": "Teen Experience (Afterschool)",
+      "url": "https://calendar.santaclarita.gov/event/teen-experience-afterschool",
+      "start": "2026-12-15T15:00",
+      "dates": [
+        "2026-12-15T15:00",
+        "2026-12-16T15:00",
+        "2026-12-17T15:00",
+        "2026-12-18T15:00"
+      ],
+      "repeats": 3,
+      "venue": "Newhall Community Center",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "teens"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
+      "title": "Youth Afterschool Program",
+      "url": "https://calendar.santaclarita.gov/event/youth-afterschool-program-328",
+      "start": "2026-12-15T15:00",
+      "dates": [
+        "2026-12-15T15:00",
+        "2026-12-16T15:00",
+        "2026-12-17T15:00",
+        "2026-12-18T15:00"
+      ],
+      "repeats": 3,
+      "venue": "Newhall Community Center",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "kids"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
     },
     {
       "title": "Cookie Decorating",
@@ -254,6 +133,28 @@
         "2026-12-15T15:30"
       ],
       "added": "2026-12-11T10:13:53.171Z"
+    },
+    {
+      "title": "Teen Study Cafe",
+      "url": "https://santaclarita.librarycalendar.com/event/teen-study-cafe-38331",
+      "start": "2026-12-15T15:30",
+      "venue": "Valencia Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-15T15:30",
+        "2026-12-16T15:30",
+        "2026-12-17T15:30",
+        "2026-12-18T15:30"
+      ],
+      "repeats": 3,
+      "added": "2026-12-10T19:40:03.342Z"
     },
     {
       "title": "Teen Study Café (3 of 5)",
@@ -423,6 +324,20 @@
         "2026-12-16T10:30"
       ],
       "added": "2026-12-13T00:06:31.164Z"
+    },
+    {
+      "title": "Santa Clarita Shuffle Scavenger Hunt",
+      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864381064",
+      "start": "2026-12-16T11:00",
+      "venue": "Coffee Kiosk",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": "$25",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Eventbrite",
+      "added": "2026-12-16T03:43:55.914Z"
     },
     {
       "title": "Hart Mansion Group Tour 11:00a.m.",
@@ -757,6 +672,60 @@
       "added": "2026-12-15T05:03:59.884Z"
     },
     {
+      "title": "Cuenta Cuentos",
+      "url": "https://santaclarita.librarycalendar.com/event/cuenta-cuentos-37789",
+      "start": "2026-12-17T10:00",
+      "venue": "Canyon Country Jo Anne Darcy Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers",
+        "kids"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-17T10:00"
+      ],
+      "added": "2026-12-16T03:43:55.914Z"
+    },
+    {
+      "title": "Cookie Decorating",
+      "url": "https://santaclarita.librarycalendar.com/event/cookie-decorating-37065",
+      "start": "2026-12-17T15:30",
+      "venue": "Old Town Newhall Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers",
+        "kids"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-17T15:30"
+      ],
+      "added": "2026-12-16T03:43:55.914Z"
+    },
+    {
+      "title": "Teen Crafts and Stuff: Cozy Clay Critters",
+      "url": "https://santaclarita.librarycalendar.com/event/teen-crafts-and-stuff-cozy-clay-critters-37010",
+      "start": "2026-12-17T15:30",
+      "venue": "Canyon Country Jo Anne Darcy Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "teens"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-17T15:30"
+      ],
+      "added": "2026-12-16T03:43:55.914Z"
+    },
+    {
       "title": "Celebrate Holiday Festivities with Holidays at Hart & Main Pop-Up Bar",
       "url": "https://calendar.santaclarita.gov/event/celebrate-holiday-festivities-with-holidays-at-hart-main-pop-up-bar",
       "start": "2026-12-17T17:00",
@@ -1012,7 +981,7 @@
       "added": "2026-12-13T09:39:02.513Z"
     },
     {
-      "title": "Christmas Cheer with Cindy Lou & the Grinch",
+      "title": "Christmas Cheer with Cindy Lou Who & the Grinch",
       "url": "https://www.valenciatowncenter.com/event/47166-christmas-cheer-cindy-lou-and-the-grinch",
       "start": "2026-12-19T10:00",
       "venue": "Valencia Town Center",
@@ -1024,7 +993,7 @@
         "kids"
       ],
       "source": "Valencia Town Center",
-      "added": "2026-12-15T05:03:59.884Z"
+      "added": "2026-12-16T03:43:55.914Z"
     },
     {
       "title": "Winter Solstice Backyard Yoga @ Mystical Marketplace",
@@ -1299,6 +1268,25 @@
       "added": "2026-12-13T09:39:02.513Z"
     },
     {
+      "title": "Wolfcreek Brewery Trivia Night",
+      "url": "https://calendar.santaclarita.gov/event/wolfcreek-brewery-trivia-night",
+      "start": "2026-12-21T00:00",
+      "dates": [
+        "2026-12-21T00:00",
+        "2026-12-28T00:00"
+      ],
+      "repeats": 1,
+      "venue": null,
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
       "title": "Winter Camp Youth Adventures 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-youth-adventures-2026",
       "start": "2026-12-21T08:00",
@@ -1551,6 +1539,28 @@
       "added": "2026-12-13T09:39:02.513Z"
     },
     {
+      "title": "Line Dancing",
+      "url": "https://calendar.santaclarita.gov/event/line-dancing-4264",
+      "start": "2027-01-11T16:00",
+      "dates": [
+        "2027-01-11T16:00",
+        "2027-01-18T16:00",
+        "2027-01-25T16:00",
+        "2027-02-01T16:00",
+        "2027-02-08T16:00"
+      ],
+      "repeats": 4,
+      "venue": "Newhall Community Center",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "everyone"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
       "title": "Council Meeting",
       "url": "https://calendar.santaclarita.gov/event/council-meeting-5963",
       "start": "2027-01-12T18:00",
@@ -1697,6 +1707,20 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "Find Your New Best Friend: Pet Adoption Event",
+      "url": "https://www.valenciatowncenter.com/event/47234-find-your-new-best-friend-pet-adoption-event",
+      "start": "2027-01-23T11:00",
+      "venue": "Valencia Town Center",
+      "city": "Valencia",
+      "free": false,
+      "price": null,
+      "audience": [
+        "everyone"
+      ],
+      "source": "Valencia Town Center",
+      "added": "2026-12-16T03:43:55.914Z"
     },
     {
       "title": "14th Annual \"Bowling for Kids\"",
