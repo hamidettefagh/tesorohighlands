@@ -82,16 +82,24 @@
     "url": "/treats"
   },
   {
-    "title": "Soft Opening of The Retreat",
-    "short": "Retreat soft opening",
+    "title": "The Retreat opens",
+    "short": "The Retreat opens",
     "emoji": "🏡",
     "featured": true,
-    "date": "2026-12-20T13:00",
-    "time": "1:00 – 4:00 PM",
+    "date": "2026-12-21T06:00",
+    "time": "From 6:00 AM",
     "place": "The Retreat",
-    "note": "Our new community center. The ribbon-cutting is postponed; its new date goes here once it’s set.",
-    "url": "",
-    "host": "Details from The Retreat. This site only shares them."
+    "note": "Our new clubhouse opens to homeowners. The fitness center is open around the clock. The pool and spa stay closed until the County health permit is issued, and the ribbon-cutting will be in January.",
+    "url": "/hoa#notices",
+    "detailsLabel": "What’s open",
+    "details": [
+      ["Fitness center", "Open to homeowners 24 hours a day, seven days a week."],
+      ["Clubhouse", "Open to homeowners during its operating hours. The notice doesn’t list them."],
+      ["Restrooms", "The ones outside the fenced pool area stay open around the clock."],
+      ["Pool and spa", "The whole fenced area stays closed until the County Public Health permit is issued."],
+      ["Ribbon-cutting", "In January, with details to follow."]
+    ],
+    "host": "From the association’s Dec 17 notice to residents. This site only shares it."
   },
   {
     "title": "Wine Down Wednesdays",

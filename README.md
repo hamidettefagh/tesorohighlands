@@ -59,7 +59,8 @@ functions (some need repo secrets on Vercel).
              one list) + the Friday AI weekend roundup with Copy-for-WhatsApp
 /living      utilities, trash, schools, health, fire-zone insurance, amenities,
              neighbor-recommended local pros
-/hoa         CA homeowner rights, your documents, the dispute ladder
+/hoa         the association's contacts, its notices to residents (summarized), CA
+             homeowner rights, your documents, the dispute ladder
              (deliberately no board schedules or internal community matters)
 /business    neighbor-owned businesses: owners submit a form, the site owner approves.
              Hidden until it launches: unlinked, out of the sitemap, noindex

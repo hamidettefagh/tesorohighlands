@@ -249,7 +249,10 @@ invalid text that crashes URL encoding. Use `[...str]` to work in code points.
 - **The site is unofficial.** It's not the HOA and not an emergency service. Copy
   should never imply otherwise.
 - **No board meeting schedules or internal HOA matters.** Neighbors asked for this
-  specifically; the HOA page covers public California law only.
+  specifically. Beyond the association's contacts and short summaries of notices it
+  sends every resident (an amenity opening, a new management company), the HOA page
+  covers public California law only. A summary says it is ours, and leaves out the
+  manager's name and anything about locks, doors or key fobs.
 - **No raw WhatsApp group invite links.** Groups are listed with "ask an admin to add
   you" so bots and non-residents can't wander in.
 - **No personal information about neighbors**, including the site's maintainer. The
