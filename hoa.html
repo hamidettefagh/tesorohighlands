@@ -78,9 +78,18 @@
     background:var(--neu-bg);color:var(--neu-fg);font-size:11.5px;font-weight:700;display:grid;place-items:center;}
   .steps b{color:var(--ink);font-weight:620;}
   .note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:8px 2px 0;}
-  .callout{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--ok-fg);}
-  .callout b{font-weight:680;}
-  .callout a{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:2px;}
+  /* Reach the HOA: the same tap-the-whole-row list as "Who to call" on /fire. */
+  .hub-head p b{color:var(--ink);font-weight:640;}
+  .lead{font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0 2px;}
+  .calls{display:grid;gap:8px;margin-top:10px;}
+  @media (min-width:640px){.calls{grid-template-columns:1fr 1fr;}}
+  .calls a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:9px 14px;border:1px solid var(--line);
+    border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);}
+  .calls a:hover{border-color:var(--muted);}
+  .calls .what{font-size:13.5px;font-weight:620;line-height:1.3;min-width:0;}
+  .calls .who{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px;}
+  .calls .nb{white-space:nowrap;}
+  .calls .num{flex:none;font-size:14.5px;font-weight:700;white-space:nowrap;}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
   @media (max-width:520px){.links{grid-template-columns:1fr;}}
   .links a{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;font-size:13px;color:var(--ink);
@@ -96,8 +105,26 @@
   <main id="main" tabindex="-1" class="thwrap">
     <div class="hub-head">
       <h1>HOA &amp; Resources</h1>
-      <p>Get oriented with how our HOA works — and the rights every California homeowner has.</p>
+      <p><b>Run by neighbors, not the HOA.</b> How our HOA works, and the rights every California homeowner has.</p>
     </div>
+
+    <!-- First on the page (2026-12-16): who runs this guide, then a direct way to the HOA itself. -->
+    <section id="contact">
+      <div class="sechead"><h2>Reach the HOA</h2><div class="line"></div></div>
+      <p class="lead" id="vmgLead">Valencia Management Group (VMG) takes over as the association's manager on January 1, 2027. Until then, use the contact on your billing statement.</p>
+      <script>
+        // From New Year's Day, the plain present.
+        if (Date.now() >= Date.parse("2027-01-01T00:00:00-08:00"))
+          document.getElementById("vmgLead").textContent = "Valencia Management Group (VMG) manages our association.";
+      </script>
+      <div class="calls">
+        <a href="https://portal.valenciamgmt.com" target="_blank" rel="noopener"><span class="what">Owner portal<span class="who">Your account, documents and calendar</span></span><span class="num">Log in ↗</span></a>
+        <a href="https://tesorohighlandscommunity.com" target="_blank" rel="noopener"><span class="what">Official HOA site<span class="who">TesoroHighlandsCommunity.com</span></span><span class="num">Open ↗</span></a>
+        <a href="tel:+16612959474"><span class="what">VMG office<span class="who"><span class="nb">Mon–Thu 8:30 AM–5 PM,</span> <span class="nb">Fri 8:30 AM–3 PM</span></span></span><span class="num">(661) 295-9474</span></a>
+        <a href="tel:+18004440353"><span class="what">After-hours emergency<span class="who">When the office is closed</span></span><span class="num">(800) 444-0353</span></a>
+      </div>
+      <div class="note">Go by the association's own notices for how dues and autopay move over. Prefer to write? Use <a href="https://valencia.management/contact" target="_blank" rel="noopener">VMG's contact form ↗</a>.</div>
+    </section>
 
     <nav class="jumpnav" aria-label="Jump to a section">
       <a href="#docs"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-file-text"/></svg> Your documents</a>
@@ -153,7 +180,6 @@
           <li><b>Bring an agenda item.</b> One with real money attached: <a href="/living#fire">Firewise USA recognition</a> can earn every home here a 5–15% insurance discount and builds directly on the brush-clearance work.</li>
         </ul>
       </div>
-      <div class="callout" id="contact">📬 <b>Who to contact:</b> starting January 1, 2027, the association's management company is <b>Valencia Management Group (VMG)</b>, based in Valencia. Call <a href="tel:+16612959474">(661) 295-9474</a> (Mon–Thu 8:30 AM–5 PM, Fri 8:30 AM–3 PM), or <a href="tel:+18004440353">(800) 444-0353</a> for an after-hours emergency. Online: <a href="https://valencia.management/contact" target="_blank" rel="noopener">VMG's contact form ↗</a> and <a href="https://portal.valenciamgmt.com" target="_blank" rel="noopener">owner portal ↗</a>. Until then, use the contact on your billing statement, and go by the association's own notices for how dues and autopay move over.</div>
     </section>
 
     <section id="resources">
