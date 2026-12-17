@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T23:02:18.266Z",
+  "generatedAt": "2026-12-17T05:50:09.074Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -427,20 +427,6 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Hart Jazz Band Holiday Performance!",
-      "url": "https://www.valenciatowncenter.com/event/47105-hart-jazz-band-holiday-performance",
-      "start": "2026-12-16T18:00",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-12-11T10:13:53.171Z"
     },
     {
       "title": "Salsa on One presents Latin Wednesdays",
