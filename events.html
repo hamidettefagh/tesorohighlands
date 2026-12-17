@@ -156,6 +156,8 @@
 .cflyer img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);}
 .cflyer span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;}
 .cmain{min-width:0;}
+/* No flyer: the text takes the full width instead of sitting beside an empty column. */
+.cfeat.noflyer .cmain{grid-column:1 / -1;}
 .cfeat p{margin:0 0 8px;font-size:13px;color:var(--ink-2);line-height:1.55;}
 .cprice b{color:var(--ink);font-weight:660;}
 .cprice small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;}
@@ -433,7 +435,7 @@
         var zelle = /^[\d\-() +.]{7,20}$/.test(e.zelle || "") ? e.zelle : "";
         var details = Array.isArray(e.details) ? e.details.filter(function (d) { return Array.isArray(d) && d.length === 2; }) : [];
         if (!flyer && !e.price && !e.rsvp && !zelle && !e.rsvpBy && !e.rsvpHead && !details.length) return "";
-        var h = '<div class="cfeat">';
+        var h = '<div class="cfeat' + (flyer ? "" : " noflyer") + '">';
         if (flyer) {
           h += '<a class="cflyer" href="' + esc(flyer) + '" target="_blank" rel="noopener"><img src="' + esc(flyer) + '" alt="' + esc(e.flyerAlt || ("Flyer for " + e.title)) + '" loading="lazy"' +
             (+e.flyerW > 0 && +e.flyerH > 0 ? ' width="' + (+e.flyerW) + '" height="' + (+e.flyerH) + '"' : "") + " /><span>Tap the flyer to enlarge</span></a>";
