@@ -284,7 +284,8 @@ urgency line such as "Space is limited — RSVP soon"), `zelle`, `rsvp`, `detail
 (`2026-10-30T18:00`). For something that happens every week, add `"repeat": "weekly"`
 and make `date` the first one: the site lists it at its next date, and `featured` holds
 only until that first date (Wine Down Wednesdays is the example). A flyer is text-as-image, so everything on it must also be in
-the text fields. Only publish a phone number or payment handle with the organizer's OK.
+the text fields. Only publish a phone number or payment handle with the organizer's OK,
+and take it out once the event is over, along with any flyer that shows it.
 
 ### Share cards (link previews)
 
