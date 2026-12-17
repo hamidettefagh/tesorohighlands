@@ -232,8 +232,6 @@ body.th:not(:has(> .thnav)):not(:has(#th-hero)) > main::before{content:"";displa
 .thfoot b{color:var(--ink-2);}
 /* corrections invite, injected by nav.js on every page */
 .fixit{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2);}
-.fixit a{color:var(--accent);font-weight:640;text-decoration:none;}
-.fixit a:hover{text-decoration:underline;}
 
 /* keyboard focus — a clear, consistent high-contrast ring in both themes */
 a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:focus-visible{
