@@ -624,6 +624,19 @@ footer{font-size:12.5px;}
       <div id="powerList"><div class="skel">Checking…</div></div>
     </div>
 
+    <!-- OUTAGE TIPS for homes with solar and a battery: what neighbors worked out in the
+         October 2026 shutoff. Opens itself while SCE has our circuit off or about to go. -->
+    <details class="card playbook" id="outageCard">
+      <summary><span class="pbtitle"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-zap"/></svg> Power out? Solar &amp; battery tips</span><span class="pbhint">tap to open</span></summary>
+      <div class="src">What neighbors worked out during the October 2026 shutoff. Systems differ, so check yours with your installer.</div>
+      <ul class="plist">
+        <li><b>Panels showing 0 on a sunny day is normal.</b> With the grid down and the battery full, the system switches the panels off until there's room to charge again.</li>
+        <li><b>Only some rooms stay on.</b> The battery feeds the circuits on your backup panel, usually in the garage. Learn which outlets those are before you need them.</li>
+        <li><b>Internet needs power in two places:</b> your router, and any AT&amp;T equipment in the communications box on the outside wall. If either is on a circuit the battery doesn't feed, run an extension cord from an outlet it does.</li>
+        <li><b>Rooms still dark after the power's back?</b> Switch each breaker fully off, then on. One that looks on can be tripped.</li>
+      </ul>
+    </details>
+
     <!-- QUAKES — appears only when something actually shook nearby recently -->
     <div class="card" id="quakeCard" hidden>
       <h3>Recent shaking <span class="cardtag pill live">Live · USGS</span></h3>
@@ -669,7 +682,7 @@ footer{font-size:12.5px;}
   </div>
   <div class="card" style="margin-top:12px">
     <h3>If you get the order — leave early</h3>
-    <div class="q">Suggested routes out of Tesoro Highlands. Verify your official zone at genasysprotect.com.</div>
+    <div class="q">Suggested routes out of Tesoro Highlands. Our evacuation zone is SCL-REYESADOBE.</div>
     <div class="routes">
       <div class="route"><span class="rn">1</span><div><b>Copper Hill Dr → McBean Pkwy → I-5 South</b></div></div>
       <div class="route"><span class="rn">2</span><div><b>Newhall Ranch Rd → I-5 (north or south)</b></div></div>
@@ -710,7 +723,7 @@ footer{font-size:12.5px;}
        there's an order for our zone, that card drops the link and this is the one left. -->
   <div class="sechead" id="sources"><h2>Official sources</h2><div class="line"></div></div>
   <div class="links dense" style="margin-top:8px">
-    <a href="https://www.genasysprotect.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">Your evacuation zone <span>Genasys ↗</span></a>
+    <a href="https://www.genasysprotect.com/zones/US-CA-XLA-SCL-REYESADOBE" target="_blank" rel="noopener">Our evacuation zone <span style="white-space:nowrap">SCL-REYESADOBE ↗</span></a>
     <a href="https://www.fire.ca.gov/incidents" target="_blank" rel="noopener">CAL FIRE incidents <span>fire.ca.gov ↗</span></a>
     <a href="https://ready.lacounty.gov/" target="_blank" rel="noopener">Sign up for alerts <span>Ready LA ↗</span></a>
     <a href="sms:888777?&amp;body=SCEMERGENCY">City text alerts <span>Text SCEMERGENCY</span></a>
@@ -1331,7 +1344,8 @@ async function fetchOutages(lat, lon){
 }
 
 // Live evacuation status near home from the Cal OES statewide aggregation (mirrors Genasys zones).
-const GENASYS_LINK = '<a href="https://www.genasysprotect.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">Genasys Protect ↗</a>';
+// Straight to our own zone (the streets are all in SCL-REYESADOBE; scripts/evac-zone.test.mjs).
+const GENASYS_LINK = '<a href="https://www.genasysprotect.com/zones/US-CA-XLA-SCL-REYESADOBE" target="_blank" rel="noopener">Genasys Protect ↗</a>';
 async function fetchEvac(lat, lon){
   const env = `${(lon-0.35).toFixed(3)},${(lat-0.35).toFixed(3)},${(lon+0.35).toFixed(3)},${(lat+0.35).toFixed(3)}`;
   const url = "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/CA_EVACUATIONS_CalOESHosted_view/FeatureServer/0/query"
@@ -1383,7 +1397,7 @@ async function fetchEvac(lat, lon){
   if (nearOrder) return { lvl:0, near:{ kind:"order", dist:nearOrder.dist, dir:nearOrder.dir, mud:nearOrder.mud }, label:"Our zone has no order or warning. Nearby: an evacuation ORDER is active ~" + Math.round(nearOrder.dist) + " mi to our " + nearOrder.dir + why(nearOrder) + ". Watch it on the map above and " + GENASYS_LINK + ".", zone:"Live · Cal OES statewide feed" };
   if (nearShelter) return { lvl:0, near:{ kind:"shelter", dist:nearShelter.dist, dir:nearShelter.dir }, label:"Our zone has no order or warning. Nearby: a shelter-in-place is active ~" + Math.round(nearShelter.dist) + " mi to our " + nearShelter.dir + why(nearShelter) + ". Watch it on the map above.", zone:"Live · Cal OES statewide feed" };
   if (nearWarn)  return { lvl:0, near:{ kind:"warning", dist:nearWarn.dist, dir:nearWarn.dir, mud:nearWarn.mud }, label:"Our zone has no order or warning. Nearby: an evacuation warning ~" + Math.round(nearWarn.dist) + " mi to our " + nearWarn.dir + why(nearWarn) + ". Watch it on the map above.", zone:"Live · Cal OES statewide feed" };
-  return { lvl:0, label:"No active evacuation orders or warnings for this area right now, per the Cal OES statewide feed. Look up your zone name on "+GENASYS_LINK+" so you recognize it in an emergency.", zone:"Live · Cal OES statewide feed" };
+  return { lvl:0, label:"No active evacuation orders or warnings for this area right now, per the Cal OES statewide feed. Our streets are in zone <b>SCL-REYESADOBE</b>. That's the name an alert will use, not SCL-TESORODELVALLE, which is the neighborhood below us. See it on "+GENASYS_LINK+".", zone:"Live · Cal OES statewide feed" };
 }
 async function fetchAll(){
   const {lat, lon} = LOC;
@@ -1744,6 +1758,10 @@ function render(){
   // open the smoke playbook automatically when the air is actually bad
   const smoke = $("#smokeCard");
   if(smoke) smoke.open = (aqiInfo(v.aqi).lvl>=2) || v.fires.some(f=>alertable(f) && f.dist<=12 && (f.acres||0)>=50);
+  // …and the outage tips while SCE has our circuit off, coming back, or about to go.
+  // Only ever opens: a neighbor who opened it to read keeps it open.
+  const tips = $("#outageCard"), ourPower = live.power && live.power.ours;
+  if(tips && ((ourPower && /^(off|restoring|expected)$/.test(ourPower.stage)) || location.hash === "#outageCard")) tips.open = true;
   // the "smell smoke?" triage card opens itself only when the fire feed is down
   // (unknown ≠ quiet); on normal days it stays a one-line collapsed prompt.
   // live.ok must EXIST — before the first fetch completes, "not loaded yet"
@@ -1806,7 +1824,7 @@ const CHECK_ITEMS = [
   ["file-text", "Documents ready", "Passports, insurance, deed — photos on your phone count"],
   ["paw-print", "Pets sorted", "Carriers, leashes, food, vet records by the door"],
   ["fuel", "Cars fueled & facing out", "Keep tanks over half; back into the driveway"],
-  ["map-pin", "Know your zone", "Look yourself up on genasysprotect.com so you know your zone name"],
+  ["map-pin", "Know your zone", "Our streets are in zone SCL-REYESADOBE. Confirm your address on genasysprotect.com"],
   ["bell", "Alerts enabled", "Text SCEMERGENCY to 888777 for City of Santa Clarita alerts, sign up at ready.lacounty.gov, and turn on Wireless Emergency Alerts"],
   ["users", "Kids briefed", "Meeting spot, one comfort item each in their bag"],
   ["house", "Home hardened", "Vents screened, gutters clear, nothing flammable against the house"],
@@ -2003,7 +2021,7 @@ boot();
     } else {
       m = fireOk ? (nFires+" active wildfire"+(nFires===1?"":"s")+" in view") : "fire feed unavailable";
       if(evacOk) m += nEvac ? ' · <b style="color:var(--dan-fg)">'+nEvac+' evacuation zone(s) on the map</b>' : ' · <b style="color:var(--ok-fg)">no active evacuation zones in view</b>';
-      else m += ' · evacuation feed unavailable — <a href="https://www.genasysprotect.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">check Genasys</a>';
+      else m += ' · evacuation feed unavailable — <a href="https://www.genasysprotect.com/zones/US-CA-XLA-SCL-REYESADOBE" target="_blank" rel="noopener">check Genasys</a>';
       m += '. Live from NIFC/WFIGS + Cal OES · updated '+when+' · tap the map to zoom.';
     }
     legend.innerHTML = key + m;

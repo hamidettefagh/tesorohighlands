@@ -90,6 +90,8 @@
 .svc .nm .protag{font-size:11px;}
 /* A link that is a row's whole detail line is a tap target, not a word in a sentence. */
 .svc .dt a.tap{display:inline-flex;align-items:center;min-height:40px;}
+/* A fold with an id can be linked to (/living#warranty); the script at the foot opens it. */
+.fold[id]{scroll-margin-top:64px;}
 </style>
 </head>
 <body class="th">
@@ -117,10 +119,25 @@
         <ul class="clist">
           <li><b>Set up your utilities</b> — water, power, gas, and trash. Numbers and links are just below.</li>
           <li><b>Turn on emergency alerts</b> — text <b>SCEMERGENCY</b> to <a href="sms:888777?&amp;body=SCEMERGENCY">888777</a> for City of Santa Clarita alerts, register at <a href="https://ready.lacounty.gov/" target="_blank" rel="noopener">Ready LA County ↗</a>, and turn on Wireless Emergency Alerts on your phone. In an emergency the City posts updates at <a href="https://santaclaritaemergency.com/" target="_blank" rel="noopener">SantaClaritaEmergency.com ↗</a>.</li>
-          <li><b>Find your evacuation zone</b> — look yourself up on <a href="https://www.genasysprotect.com/search?query=Valencia%2C%20CA" target="_blank" rel="noopener">Genasys Protect ↗</a> so you recognize it in a fire. The <a href="/fire">Fire &amp; Emergency</a> page tracks it live.</li>
+          <li><b>Know your evacuation zone</b> — our streets are in zone <b>SCL-REYESADOBE</b>, the name an alert will use. See it on <a href="https://www.genasysprotect.com/zones/US-CA-XLA-SCL-REYESADOBE" target="_blank" rel="noopener">Genasys Protect ↗</a>. The <a href="/fire#evac">Fire &amp; Emergency</a> page tracks it live.</li>
           <li><b>Trash goes out Tuesday</b> — all three carts. Check your kids' assigned schools in the section below.</li>
-          <li><b>Save this site to your home screen</b> so it's one tap when something's happening.</li>
+          <li><b>Save this site to your home screen</b> so it's one tap when something's happening. On an iPhone, tap Share, then Add to Home Screen. On Android, open the browser's three-dot menu, then Add to Home screen.</li>
         </ul>
+        <details class="fold" id="landscape">
+          <summary>Before you landscape: two approvals first</summary>
+          <ul class="clist">
+            <li><b>County Fire first, then the HOA.</b> In our fire hazard zone a yard needs a fuel modification plan approved by LA County Fire, and the planting has to follow it. The HOA's architectural approval comes after that. County inspectors walked the neighborhood in May 2026. <a href="https://fire.lacounty.gov/forestry-fuel-modification/" target="_blank" rel="noopener">County Fire: fuel modification ↗</a></li>
+            <li><b>Keep the green SCE transformer box clear:</b> 8 feet in front and 3 feet on the sides and back, with no sprinklers spraying it. Call <a href="tel:811">811</a> at least 48 hours before you dig. <a href="https://www.sce.com/sites/default/files/inline-files/100730_SinglePhasePadMountedLandscaping_Residential.pdf" target="_blank" rel="noopener">SCE's landscaping guide ↗</a></li>
+          </ul>
+        </details>
+        <details class="fold" id="warranty">
+          <summary>Builder warranty: file before your one-year date</summary>
+          <ul class="clist">
+            <li><b>The first year covers the most.</b> Workmanship and finish coverage typically ends one year after you close escrow, and neighbors have had requests turned down days later. Walk the house a month before your date and file everything you find, in writing.</li>
+            <li><b>Where to file:</b> for a Lennar home, a service request in your Lennar account or the Lennar app. For a Toll Brothers home, <a href="https://homecare.tollbrothers.com/" target="_blank" rel="noopener">Toll Brothers Home Care ↗</a>.</li>
+            <li><b>Past one year isn't always too late.</b> <a href="https://www.lennar.com/warranty" target="_blank" rel="noopener">Lennar's warranty ↗</a> runs two years on systems such as plumbing and electrical, and ten on structure. State law also allows claims over plumbing and electrical defects for four years after closing (Civil Code 896). That part is a legal question, so ask a lawyer.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -130,14 +147,15 @@
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-door-open"/></svg></span><div class="bd"><div class="nm">The Retreat, our clubhouse</div><div class="dt">For all ages, with a pool and a fitness center. <span id="retreatOpen">Opens Monday, Dec 21 at 6 AM.</span><script>if (Date.now() >= Date.parse("2026-12-21T06:00:00-08:00")) document.getElementById("retreatOpen").textContent = "Open since Monday, Dec 21.";</script> The fitness center is open to homeowners around the clock, and the clubhouse keeps set hours. The pool and spa stay closed until the County health permit is issued. Wine Down Wednesdays there from Dec 23 (see <a href="/events#community">Events</a>), and the ribbon-cutting will be in January. <a href="/hoa#notices">What the HOA announced</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-waves"/></svg></span><div class="bd"><div class="nm">The Oasis <span class="protag">55+ Villas only</span></div><div class="dt">The Villas' own clubhouse: a pool, a fitness center, a putting green and a BBQ area.</div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-volleyball"/></svg></span><div class="bd"><div class="nm">Pickleball courts</div><div class="dt">Open to all residents. They aren't part of The Oasis. Want regular games? There's a pickleball &amp; socials group — ask to join it under <a href="/events#clubs">Clubs &amp; groups ↗</a>.</div></div></div>
-        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-tree-pine"/></svg></span><div class="bd"><div class="nm">Trails, parks and gardens</div><div class="dt">Walking trails run through the open space around us. The association and Lennar also list neighborhood parks, a dog park, bocce ball and a community garden.</div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-tree-pine"/></svg></span><div class="bd"><div class="nm">Trails and parks</div><div class="dt">Asphalt, decomposed-granite and natural trails run through the neighborhood, and the County's Cliffie Stone public trail runs along its east side. The association and Lennar also list neighborhood parks, a dog park, bocce ball and a community garden.<br><a class="tap" href="/img/tesoro-highlands-trail-map.webp" target="_blank" rel="noopener">Open the trail map ↗</a></div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-leaf"/></svg></span><div class="bd"><div class="nm">Gardens Park</div><div class="dt">On Avenida Sierra Madre, below the water tanks. Two large shaded pergolas and electric grills. The association's map calls it The Gardens.</div></div></div>
       </div>
-      <div class="note">From the association's website and <a href="https://www.lennar.com/new-homes/california/los-angeles-ventura-county/santa-clarita/tesoro-highlands/amenities" target="_blank" rel="noopener">Lennar's amenities page ↗</a>, checked Dec 13, 2026, and for The Retreat the association's Dec 17 notice. Something missing or wrong? Say so in the community group chat.</div>
+      <div class="note">From the association's website and <a href="https://www.lennar.com/new-homes/california/los-angeles-ventura-county/santa-clarita/tesoro-highlands/amenities" target="_blank" rel="noopener">Lennar's amenities page ↗</a>, checked Dec 13, 2026. The Retreat is from the association's Dec 17 notice, and the trail map is adapted from its community amenities map of June 8, 2026. Something missing or wrong? Say so in the community group chat.</div>
     </section>
 
     <section id="pros">
       <div class="sechead"><h2>Local pros</h2><div class="line"></div></div>
-      <div class="note" style="margin:0 2px 10px">Local businesses shared with our community.</div>
+      <div class="note" style="margin:0 2px 10px">Local businesses neighbors have used and passed along. Nobody here has vetted them, so get your own quotes. California requires a contractor's license for any job of $1,000 or more: <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" target="_blank" rel="noopener">check a license at CSLB ↗</a></div>
       <div class="card">
         <div class="svc">
           <span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-sun"/></svg></span>
@@ -151,18 +169,24 @@
             </div>
           </div>
         </div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-lightbulb"/></svg></span><div class="bd"><div class="nm">Aurix <span class="protag">Lighting · Solar cleaning</span></div><div class="dt">Holiday and permanent exterior lighting, plus solar panel and window cleaning. Based in Valencia, and two neighbors vouch for them. <a href="https://aurixlights.com/" target="_blank" rel="noopener">aurixlights.com ↗</a> · <a href="https://www.aurixsolarcleaning.com/" target="_blank" rel="noopener">aurixsolarcleaning.com ↗</a></div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-palette"/></svg></span><div class="bd"><div class="nm">BZ Pro Wallcovering <span class="protag">Wallpaper</span></div><div class="dt">Wallpaper installation. You buy the paper and they hang it. <a href="https://www.thumbtack.com/ca/los-angeles/wallpaper-installation/bz-pro-wallcovering/service/322091715274645634" target="_blank" rel="noopener">Thumbtack profile ↗</a></div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-hammer"/></svg></span><div class="bd"><div class="nm">Hahn Co <span class="protag">Moulding · Paint</span></div><div class="dt">Moulding, wall paneling and paint, based in Saugus. <a href="https://www.instagram.com/hahncomouldingandpaint" target="_blank" rel="noopener">Instagram ↗</a></div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-bug"/></svg></span><div class="bd"><div class="nm">Cragoe <span class="protag">Pest control</span></div><div class="dt">Pest control, including gophers. They worked in the neighborhood in spring 2026 and take homeowners' yards too. <a href="https://cragoe.net/" target="_blank" rel="noopener">cragoe.net ↗</a></div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-warehouse"/></svg></span><div class="bd"><div class="nm">David And Sons <span class="protag">Garage doors</span></div><div class="dt">Garage door service: a neighbor's pick once the builder's one-year coverage ran out. No public listing, so ask in the community chat for the number.</div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-heater"/></svg></span><div class="bd"><div class="nm">Save A Lot <span class="protag">Water heaters</span></div><div class="dt">Yearly service for tankless water heaters, based in Castaic. One neighbor pays $229 for it (Dec 2026). <a href="https://www.thumbtack.com/ca/castaic/water-heater-installation/save-lot-water-heaters/service/411553895300464642" target="_blank" rel="noopener">Thumbtack profile ↗</a></div></div></div>
       </div>
-      <div class="note">Know a pro worth adding — plumber, electrician, gardener, handyman, pool service? Share them in the community group chat and they'll show up here.</div>
+      <div class="note">Neighbors are still asking for a roofer, a gardener, an electrician and a handyman. Know a good one? Share them in the community group chat and they'll show up here.</div>
     </section>
 
     <section id="utilities">
       <div class="sechead"><h2>Utilities</h2><div class="line"></div></div>
       <div class="card">
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-droplet"/></svg></span><div class="bd"><div class="nm">Water — SCV Water</div><div class="dt">The regional water agency (formerly Valencia Water). <a href="https://www.yourscvwater.com/" target="_blank" rel="noopener">yourscvwater.com ↗</a> · Customer service <a href="tel:+16612940828">(661) 294-0828</a></div></div></div>
-        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-zap"/></svg></span><div class="bd"><div class="nm">Electricity — Southern California Edison (SCE)</div><div class="dt"><a href="https://www.sce.com/" target="_blank" rel="noopener">sce.com ↗</a> · <a href="https://www.sce.com/outages-safety/outage-center/check-outage-status" target="_blank" rel="noopener">Outage &amp; PSPS map ↗</a></div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-zap"/></svg></span><div class="bd"><div class="nm">Electricity — Southern California Edison (SCE)</div><div class="dt"><a href="https://www.sce.com/" target="_blank" rel="noopener">sce.com ↗</a> · <a href="https://www.sce.com/outages-safety/outage-center/check-outage-status" target="_blank" rel="noopener">Outage &amp; PSPS map ↗</a> · <a href="/fire#outageCard">Outage tips for solar and battery homes</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-flame"/></svg></span><div class="bd"><div class="nm">Gas — SoCalGas</div><div class="dt"><a class="tap" href="https://www.socalgas.com/" target="_blank" rel="noopener">socalgas.com ↗</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-trash-2"/></svg></span><div class="bd"><div class="nm">Trash &amp; recycling — Burrtec</div><div class="dt">The city's exclusive hauler. <a href="https://www.burrtec.com/scv/" target="_blank" rel="noopener">burrtec.com/scv ↗</a> · Start service / missed pickup <a href="tel:+16612222249">(661) 222-2249</a></div></div></div>
-        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wifi"/></svg></span><div class="bd"><div class="nm">Internet &amp; TV</div><div class="dt">Multiple providers serve the area (Spectrum, AT&amp;T Fiber where available, and others). Check your exact address with each for what's on your street.</div></div></div>
+        <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wifi"/></svg></span><div class="bd"><div class="nm">Internet, TV &amp; cell signal</div><div class="dt">AT&amp;T Fiber is what neighbors here have. Spectrum wasn't offering service yet when neighbors checked in October 2026, so check your address with each. Cell signal is weak at many homes (neighbors on T-Mobile and Verizon both say so), so turn on Wi-Fi calling in your phone's settings.</div></div></div>
       </div>
       <div class="callout">📞 <b>Power out, smell gas, flooding, or a tree down?</b> The 24/7 numbers are in one tap-to-call list: <a href="/fire#call" style="color:inherit;font-weight:680">Who to call →</a></div>
     </section>
@@ -245,6 +269,14 @@
     <footer class="thfoot"><p><b>A neighbor project — not the official HOA, and not professional advice.</b> Info here is gathered from official public sources and can change — always confirm with the provider or agency before you rely on it. &nbsp;<a href="/">← Back to the hub</a></p></footer>
   <script src="/trash.js?v=1"></script>
   <script>
+  // A link to a folded section (/living#warranty) opens it.
+  (function () {
+    function openLinked() {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === "DETAILS") el.open = true;
+    }
+    openLinked(); window.addEventListener("hashchange", openLinked);
+  })();
   // Trash section: next pickup + the coming six holidays, from trash.js.
   (function () {
     var T = window.tesoroTrash; if (!T) return;
