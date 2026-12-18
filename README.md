@@ -59,6 +59,8 @@ functions (some need repo secrets on Vercel).
              one list) + the Friday AI weekend roundup with Copy-for-WhatsApp
 /living      utilities, trash, schools, health, fire-zone insurance, amenities,
              neighbor-recommended local pros
+/trails      the trail map: point at a trail or its name (or tap it) and it lights up and
+             says how long it is. Linked from Living Here (see "Trail map")
 /hoa         the association's contacts, its notices to residents (summarized), CA
              homeowner rights, your documents, the dispute ladder
              (deliberately no board schedules or internal community matters)
@@ -112,6 +114,7 @@ event-tips.json       outside events a neighbor passed along (store freebies), h
 events.json ai-events.json alert.json roundup.json purpleair-history.json
                       bot-written — never hand-edit, they get overwritten
 updates.json          the "new on this site" changelog, hand-maintained
+trail-map.json        the trail shapes and lengths that /trails draws (see "Trail map")
 ```
 
 ## Scheduled jobs
@@ -424,6 +427,35 @@ can change it. A phone's token and saved code are shared with the treat map too.
 - **Test:** `node scripts/lights.test.mjs` covers the lights map's own choices and
   season, and that the two maps keep their pins apart; the shared rules are tested in
   `scripts/treats.test.mjs`.
+
+## Trail map
+
+`/trails` shows `img/tesoro-highlands-trail-map.webp` (the association's community
+amenities map of June 8, 2026, trails and parks only) in a Leaflet map with flat
+coordinates, and draws the same trails on top as shapes so each one can light up.
+
+- **`trail-map.json`** holds the shapes: one entry per kind of trail (asphalt,
+  decomposed granite, natural, Cliffie Stone, plus sidewalks and service roads), each
+  with its `trails`. A trail has a `d` (an SVG path in the picture's own pixels, 2512 by
+  2960), a `box` and a length in feet. The shapes were traced from the map's line work
+  by hand-run scripts that are not in this repo, so a new edition of the map means
+  tracing it again and replacing both the picture and this file together.
+- **Lengths** are measured along each shape at the map's printed scale, 1 inch = 200
+  feet (one pixel is 200/72 ft). The scale was checked against OpenStreetMap street
+  lines and holds within about 1%. Stretches less than about 70 ft apart, a street
+  crossing, count as one trail, and the crossing is part of its length.
+- **Lighting up:** the page's names are buttons. Pointing at one (or tabbing to it)
+  lights every trail of that kind, and pressing it keeps them lit until it is pressed
+  again. Pointing at a trail on the map lights that one stretch; a click or a tap
+  keeps it lit. Sidewalks and service roads have no length and light up from their
+  name only.
+- **Phones:** zoomed all the way out, a finger on the map scrolls the page and a pinch
+  zooms; once zoomed in, a finger moves the map.
+- **Night:** the picture is inverted with a CSS filter in the dark theme, and the
+  trail colors switch to brighter ones (the `--t-*` colors at the top of the page).
+- **If the script or the shapes fail to load,** the picture stays, with its own legend.
+- **Share card:** `node scripts/make-og.mjs --trails` draws `og-trails.jpg` from
+  `trail-map.json`, so run it again if the shapes change.
 
 ## Theming
 

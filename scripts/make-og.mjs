@@ -9,6 +9,7 @@
 //   node scripts/make-og.mjs --lights [out.jpg] the holiday lights map card (default: og-lights.jpg)
 //   node scripts/make-og.mjs --holidays [out.jpg] the lights scene with no words, the banner on /holidays (default: img/holidays/banner.jpg)
 //   node scripts/make-og.mjs --holidays-card [out.jpg] the Holidays page card (default: og-holidays.jpg)
+//   node scripts/make-og.mjs --trails [out.jpg] the trail map card, drawn from trail-map.json (default: og-trails.jpg)
 //
 // Run it whenever a featured event (community-events.json: "featured": true plus a
 // "flyer") is added, changed or removed. It writes one card per "phase" — all the
@@ -275,6 +276,31 @@ function cardHolidays() {
     ${foot("tesorohighlands.com/holidays")}`);
 }
 
+// The trail map card: the real trail shapes from trail-map.json on the map's night sheet,
+// with the longest asphalt trail lit the way /trails lights the one you point at.
+function cardTrails() {
+  const map = JSON.parse(fs.readFileSync(path.join(ROOT, "trail-map.json"), "utf8"));
+  const COLOR = { sidewalk: "#7d8796", service: "#5f6772", cliffie: "#fb7185", natural: "#e0935c", dg: "#facc15", asphalt: "#4ade80" };
+  // Crop to where the trails are, with a little room around them.
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const k of map.kinds) for (const t of k.trails) if (t.box) { x0 = Math.min(x0, t.box[0]); y0 = Math.min(y0, t.box[1]); x1 = Math.max(x1, t.box[2]); y1 = Math.max(y1, t.box[3]); }
+  const pad = 110; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const vw = x1 - x0, vh = y1 - y0, ph = 540, pw = Math.round(ph * vw / vh), u = vh / ph;   // u: map units per card pixel
+  const lit = map.kinds.find((k) => k.id === "asphalt").trails[0];
+  const lines = map.kinds.map((k) => k.trails.filter((t) => t !== lit).map((t) =>
+    `<path d="${t.d}" fill="${COLOR[k.id]}" fill-rule="evenodd" stroke="${COLOR[k.id]}" stroke-width="${((t.box ? 2.6 : 0.5) * u).toFixed(1)}" stroke-linejoin="round" opacity="${t.box ? 0.92 : 0.6}"/>`).join("")).join("");
+  const glow = `<path d="${lit.d}" fill="none" stroke="${COLOR.asphalt}" stroke-width="${(18 * u).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round" opacity=".28"/>
+    <path d="${lit.d}" fill="${COLOR.asphalt}" stroke="${COLOR.asphalt}" stroke-width="${(4.6 * u).toFixed(1)}" stroke-linejoin="round"/>`;
+  const key = (id, label) => `<span class="pill"><i style="display:inline-block;width:26px;height:7px;border-radius:4px;background:${COLOR[id]};margin-right:10px;vertical-align:middle"></i>${label}</span>`;
+  return page(`${scene({ withHouses: false })}<div class="scrim"></div>
+    <div style="position:absolute;right:56px;top:45px;width:${pw}px;height:${ph}px;border-radius:24px;background:#0d0d0d;border:1.5px solid rgba(255,255,255,.18);box-shadow:0 24px 54px rgba(8,4,20,.58),0 3px 10px rgba(8,4,20,.35);overflow:hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${vw} ${vh}" width="${pw}" height="${ph}">${lines}${glow}</svg></div>
+    <div class="copy"><div class="eyebrow">Tesoro Highlands · Valencia, CA</div><h1 class="big">Trail<br>map</h1>
+    <div class="sub">Point at a trail and it lights up. Every trail, with its length.</div>
+    <div class="pills" style="font-variant-ligatures:none">${key("asphalt", "Asphalt")}${key("dg", "Granite")}${key("cliffie", "Cliffie Stone")}</div></div>
+    ${foot("tesorohighlands.com/trails")}`);
+}
+
 // ---------------------------------------------------------------- headless Chrome over CDP
 function findChrome() {
   const c = [process.env.CHROME_PATH,
@@ -343,6 +369,8 @@ try {
     await render(chrome, cardHolidays(), args[1] ? path.resolve(args[1]) : path.join(ROOT, "og-holidays.jpg"));
   } else if (args[0] === "--holidays") {
     await render(chrome, page(lightsScene()), args[1] ? path.resolve(args[1]) : path.join(ROOT, "img", "holidays", "banner.jpg"));
+  } else if (args[0] === "--trails") {
+    await render(chrome, cardTrails(), args[1] ? path.resolve(args[1]) : path.join(ROOT, "og-trails.jpg"));
   } else if (args[0] === "--lights") {
     await render(chrome, cardLights(), args[1] ? path.resolve(args[1]) : path.join(ROOT, "og-lights.jpg"));
   } else {

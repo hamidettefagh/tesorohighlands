@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tesoro Highlands trail map — every trail and its length, Valencia, CA</title>
+<meta name="description" content="Interactive trail map for Tesoro Highlands in Valencia, CA. Point at a trail or its name and it lights up: asphalt, decomposed granite and natural trails, the Cliffie Stone public trail, and the sidewalks." />
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="/icon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="canonical" href="https://tesorohighlands.com/trails" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Tesoro Highlands" />
+<meta property="og:title" content="Tesoro Highlands trail map — every trail and its length, Valencia, CA" />
+<meta property="og:description" content="Point at a trail or its name and it lights up. Asphalt, decomposed granite and natural trails, the Cliffie Stone public trail, and the sidewalks." />
+<meta property="og:url" content="https://tesorohighlands.com/trails" />
+<meta property="og:image" content="https://tesorohighlands.com/og-trails.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Tesoro Highlands trail map: the neighborhood’s trails drawn in color, one of them lit" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Tesoro Highlands trail map — every trail and its length, Valencia, CA" />
+<meta name="twitter:description" content="Point at a trail or its name and it lights up. Trails by surface, with lengths." />
+<meta name="twitter:image" content="https://tesorohighlands.com/og-trails.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tesorohighlands.com/#website",
+      "url": "https://tesorohighlands.com/",
+      "name": "Tesoro Highlands Community Hub"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tesorohighlands.com/trails#webpage",
+      "url": "https://tesorohighlands.com/trails",
+      "name": "Tesoro Highlands trail map — every trail and its length, Valencia, CA",
+      "description": "Interactive map of the trails in Tesoro Highlands: asphalt, decomposed granite and natural trails, the Cliffie Stone public trail and the sidewalks, each with its length.",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://tesorohighlands.com/#website" },
+      "about": {
+        "@type": "Place",
+        "name": "Tesoro Highlands",
+        "address": { "@type": "PostalAddress", "addressLocality": "Valencia", "addressRegion": "CA", "postalCode": "91354", "addressCountry": "US" },
+        "containedInPlace": { "@type": "City", "name": "Santa Clarita, California" }
+      }
+    }
+  ]
+}
+</script>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/th.css" />
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+<link rel="preload" href="/trail-map.json" as="fetch" crossorigin="anonymous" />
+<style>
+  /* Trail colours keep the families of the association's map (green asphalt, gold granite,
+     brown natural, pink Cliffie Stone, dark grey sidewalk, mid grey service road), darkened to read on white and
+     brightened for the night sheet. --sheet is the paper the map is printed on. */
+  :root{--t-asphalt:#15803d;--t-dg:#c48a04;--t-natural:#7a3b10;--t-cliffie:#db2777;--t-sidewalk:#5b6675;--t-service:#8b8f97;--sheet:#fff;--sheet-filter:none;--veil:.6;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t-asphalt:#4ade80;--t-dg:#facc15;--t-natural:#e0935c;--t-cliffie:#fb7185;--t-sidewalk:#a9b4c2;--t-service:#737c89;--sheet:#0d0d0d;--sheet-filter:invert(1) hue-rotate(180deg) contrast(.9);--veil:.68;}}
+  :root[data-theme="dark"]{--t-asphalt:#4ade80;--t-dg:#facc15;--t-natural:#e0935c;--t-cliffie:#fb7185;--t-sidewalk:#a9b4c2;--t-service:#737c89;--sheet:#0d0d0d;--sheet-filter:invert(1) hue-rotate(180deg) contrast(.9);--veil:.68;}
+  .k-asphalt{--c:var(--t-asphalt);} .k-dg{--c:var(--t-dg);} .k-natural{--c:var(--t-natural);} .k-cliffie{--c:var(--t-cliffie);} .k-sidewalk{--c:var(--t-sidewalk);} .k-service{--c:var(--t-service);}
+
+  /* One sentence of how-to, worded for the hand that is using it. */
+  .by-touch{display:none;}
+  @media (hover:none),(pointer:coarse){.by-mouse{display:none;} .by-touch{display:inline;}}
+
+  .tm{display:grid;gap:12px;margin-top:14px;}
+  /* The names, under the map on a phone and beside it on a wide screen. Each one is a button:
+     point at it (or tab to it) and its trails light up; press it and they stay lit. */
+  .tm-names{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .nm{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;align-content:center;column-gap:10px;row-gap:1px;min-height:52px;padding:7px 11px;
+    border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;
+    transition:border-color .15s ease,background-color .15s ease;-webkit-tap-highlight-color:transparent;}
+  .nm .sw{grid-row:1 / span 2;width:22px;height:6px;border-radius:3px;background:var(--c);}
+  .nm .n{font-size:13.5px;font-weight:650;line-height:1.25;}
+  .nm .m{grid-column:2;font-size:12.5px;line-height:1.3;color:var(--muted);}
+  .nm.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 11%,var(--surface));}
+  .nm.on .m{color:var(--ink-2);}   /* --muted on the gold tint drops to 4.48:1 in the dark theme */
+  .nm.on .sw{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent);}
+  .nm[aria-pressed="true"]{border-width:2px;padding:6.5px 10.5px;}
+
+  .tm-map{position:relative;border-radius:var(--radius);overflow:hidden;isolation:isolate;border:1px solid var(--line);background:var(--sheet);box-shadow:var(--shadow);}
+  /* The box is the sheet's own shape, so the whole map shows with no bands on a phone. */
+  #tmap{width:100%;aspect-ratio:2512 / 2960;max-height:min(80vh,900px);max-height:min(80svh,900px);background:var(--sheet);font:inherit;}
+  #tmap .still{display:block;width:100%;height:100%;object-fit:contain;filter:var(--sheet-filter);}
+  #tmap .tm-sheet{filter:var(--sheet-filter);}
+  #tmap.leaflet-container{cursor:default;outline-offset:-2px;}
+  #tmap.leaflet-grab{cursor:grab;}
+  #tmap.leaflet-dragging{cursor:grabbing;}
+
+  /* The trail lines. --u is how many map units one screen pixel covers; the script keeps it
+     current, so a line is the same width on screen however far in you are. */
+  #tmap svg.tm-over{pointer-events:none;--u:6;}
+  .tm-over .cover{fill:var(--sheet);}
+  .tm-over .veil{fill:var(--sheet);opacity:0;transition:opacity .2s ease;}
+  .tm-over.has-lit .veil{opacity:var(--veil);}
+  .tm-over .line{fill:var(--c);fill-rule:evenodd;stroke:var(--c);stroke-linejoin:round;stroke-width:calc(var(--u) * 1.5px);transition:opacity .18s ease;}
+  .tm-over .halo{fill:none;stroke:var(--c);stroke-linejoin:round;stroke-linecap:round;stroke-width:calc(var(--u) * 13px);opacity:0;transition:opacity .18s ease;}
+  /* Sidewalks and service roads are drawn as their own shapes, so they need only a hairline. */
+  .tm-over .k-sidewalk .line,.tm-over .k-service .line{stroke-width:calc(var(--u) * .5px);}
+  .tm-over.has-lit .t:not(.lit):not(.kin) .line{opacity:.22;}
+  .tm-over .t.lit .line{stroke-width:calc(var(--u) * 3.2px);}
+  .tm-over .t.lit .halo{opacity:.3;}
+  .tm-over .k-sidewalk .t.lit .line,.tm-over .k-service .t.lit .line{stroke-width:calc(var(--u) * 1.1px);}
+  .tm-over .k-sidewalk .t.lit .halo,.tm-over .k-service .t.lit .halo{stroke-width:calc(var(--u) * 5px);opacity:.18;}
+  /* What the pointer actually lands on: an unseen band around each trail, wide enough for a thumb. */
+  #tmap svg.tm-over .hit{pointer-events:stroke;cursor:pointer;fill:none;stroke:#000;stroke-opacity:0;stroke-linejoin:round;stroke-linecap:round;stroke-width:calc(var(--u) * 16px);}
+  @media (pointer:coarse){#tmap svg.tm-over .hit{stroke-width:calc(var(--u) * 26px);}}
+  @media (prefers-reduced-motion:reduce){.tm-over .veil,.tm-over .line,.tm-over .halo,.nm{transition:none;}}
+
+  /* Says what is lit. Sits in the sheet's empty top-left corner. */
+  .readout{position:absolute;left:10px;top:10px;z-index:1000;max-width:calc(100% - 20px);margin:0;padding:8px 13px 8px 11px;display:grid;grid-template-columns:18px auto;align-items:center;column-gap:9px;
+    border-radius:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);pointer-events:none;}
+  .readout i{grid-row:1 / span 2;width:18px;height:6px;border-radius:3px;background:var(--c);}
+  .readout b{font-size:13.5px;font-weight:650;line-height:1.25;}
+  .readout span{grid-column:2;font-size:12.5px;line-height:1.3;color:var(--muted);}
+
+  #tmap .leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+  #tmap .leaflet-bar a,#tmap .leaflet-bar a:hover{width:40px;height:40px;line-height:38px;font-size:20px;background:var(--surface);color:var(--ink);border-bottom-color:var(--line);}
+  #tmap .leaflet-bar a.leaflet-disabled{color:var(--muted);cursor:default;}
+
+  .tm-foot{font-size:12.5px;color:var(--muted);line-height:1.6;margin:12px 2px 0;}
+  .tm-foot a{color:var(--accent);}
+
+  @media (min-width:900px){
+    .thwrap.trailpage{max-width:1060px;}
+    .trailpage + .thfoot{max-width:1060px;}
+    .tm{grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start;}
+    .tm-names{grid-template-columns:1fr;}
+    .tm-foot{margin-top:14px;}
+    /* Tall enough to fill the window under the heading, never so tall the zoom buttons fall below it. */
+    #tmap{max-height:max(440px,calc(100vh - 236px));max-height:max(440px,calc(100svh - 236px));}
+  }
+  @media print{.tm-names{grid-template-columns:1fr 1fr;} .readout,#tmap .leaflet-control-container{display:none;}}
+</style>
+</head>
+<body class="th">
+  <main id="main" tabindex="-1" class="thwrap trailpage">
+    <div class="hub-head">
+      <h1>Tesoro Highlands trail map</h1>
+      <p><span class="by-mouse">Point at a trail, or at its name, and it lights up. Click to keep it lit. To look closer, use the + button or double-click the map.</span><span class="by-touch">Tap a trail, or its name, and it lights up. Pinch the map to look closer.</span></p>
+    </div>
+
+    <div class="tm">
+      <div class="tm-map">
+        <div id="tmap" role="region" aria-label="Map of the trails in Tesoro Highlands. The buttons after the map name each kind of trail and give its length.">
+          <img class="still" src="/img/tesoro-highlands-trail-map.webp" width="2512" height="2960" alt="Map of Tesoro Highlands showing its trails, parks and trailheads" fetchpriority="high" />
+        </div>
+        <p class="readout" id="readout" hidden></p>
+      </div>
+
+      <div class="tm-side">
+        <div class="tm-names" id="names" role="group" aria-label="Kinds of trail on the map">
+          <button type="button" class="nm k-asphalt" data-kind="asphalt" aria-pressed="false"><i class="sw"></i><span class="n">Asphalt trail</span><span class="m"><span class="len">2.0 mi</span> · HOA</span></button>
+          <button type="button" class="nm k-dg" data-kind="dg" aria-pressed="false"><i class="sw"></i><span class="n">Decomposed granite trail</span><span class="m"><span class="len">2.1 mi</span> · HOA</span></button>
+          <button type="button" class="nm k-natural" data-kind="natural" aria-pressed="false"><i class="sw"></i><span class="n">Natural trail</span><span class="m"><span class="len">0.2 mi</span> · HOA</span></button>
+          <button type="button" class="nm k-cliffie" data-kind="cliffie" aria-pressed="false"><i class="sw"></i><span class="n">Cliffie Stone public trail</span><span class="m"><span class="len">1.7 mi</span> here · LA County</span></button>
+          <button type="button" class="nm k-sidewalk" data-kind="sidewalk" aria-pressed="false"><i class="sw"></i><span class="n">Concrete sidewalk</span><span class="m">Along the streets</span></button>
+          <button type="button" class="nm k-service" data-kind="service" aria-pressed="false"><i class="sw"></i><span class="n">Service road</span><span class="m">At the parks and rec centers</span></button>
+        </div>
+      </div>
+    </div>
+
+    <p class="tm-foot">The map shows about 4.3 miles of HOA trails, plus 1.7 miles of the County's Cliffie Stone trail along the east side. Trails are traced from the association's community amenities map of June 8, 2026, and lengths are measured off that map, so read them as close, not exact. “HOA” and “LA County” are the map's own labels for each trail. <a href="/img/tesoro-highlands-trail-map.webp" target="_blank" rel="noopener">Open the map as a picture ↗</a> · <a href="/living#amenities">Parks and amenities on Living Here</a></p>
+  </main>
+  <footer class="thfoot"><p><b>A neighbor project — not the official HOA, and not professional advice.</b> Info here is gathered from official public sources and can change — always confirm with the provider or agency before you rely on it. &nbsp;<a href="/">← Back to the hub</a></p></footer>
+
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script>
+  // The trail map. The picture is the association's sheet (trails and parks only); on top of
+  // it sit the same trails as shapes, from /trail-map.json, so each one can light up.
+  // With no script, or if Leaflet or the shapes fail to load, the picture simply stays.
+  (function () {
+    "use strict";
+    var W = 2512, H = 2960, PIC = "/img/tesoro-highlands-trail-map.webp";
+    var LEGEND = [42, 25, 840, 749];   // x, y, width, height of the picture's own drawn legend, which the names here replace
+    var NS = "http://www.w3.org/2000/svg";
+    var box = document.getElementById("tmap"), names = document.getElementById("names"), out = document.getElementById("readout");
+    if (!box || !names || !out) return;
+    // What is lit: `hover` while the pointer is on something, otherwise `pinned` (pressed or tapped).
+    // A name stays pressed until it is pressed again. A trail picked on the map also lets go when
+    // you click an empty part of the map, so clicking the map to zoom does not drop a pressed name.
+    var map = null, svg = null, kinds = {}, groups = [], pinned = null, hover = null;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function dist(ft) {
+      if (ft >= 1056) return (ft / 5280).toFixed(1) + " mi";
+      var r = ft >= 100 ? Math.round(ft / 50) * 50 : Math.max(10, Math.round(ft / 10) * 10);
+      return r.toLocaleString("en-US") + " ft";
+    }
+    function el(name, attrs, parent) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function same(a, b) { return (!a && !b) || (!!a && !!b && a.kind === b.kind && a.t === b.t); }
+    // A kind with a single trail: lighting the trail is lighting the kind.
+    function tidy(s) { return s && kinds[s.kind] && kinds[s.kind].trails.length < 2 ? { kind: s.kind } : s; }
+
+    function say(sel) {
+      var k = sel && kinds[sel.kind];
+      if (!k) { out.hidden = true; out.textContent = ""; return; }
+      var one = sel.t != null ? k.trails[sel.t] : null, line;
+      if (!k.ft) line = k.note || "";            // sidewalks and service roads: where they are, not how long
+      else if (one) line = "This stretch: about " + dist(one.ft);
+      else line = "About " + dist(k.ft) + (k.id === "cliffie" ? " on this map" : " in all");
+      if (k.by) line += " · " + k.by;
+      out.className = "readout k-" + k.id;
+      out.textContent = "";
+      out.appendChild(document.createElement("i"));
+      var b = document.createElement("b"); b.textContent = k.name; out.appendChild(b);
+      var s = document.createElement("span"); s.textContent = line; out.appendChild(s);
+      out.hidden = false;
+    }
+    function paint() {
+      var sel = hover || pinned;
+      if (svg) {
+        svg.classList.toggle("has-lit", !!sel);
+        groups.forEach(function (g) {
+          var mine = !!sel && g.kind === sel.kind, lit = mine && (sel.t == null || sel.t === g.t);
+          g.el.classList.toggle("lit", lit);
+          g.el.classList.toggle("kin", mine && !lit);
+        });
+      }
+      Array.prototype.forEach.call(names.querySelectorAll(".nm"), function (b) {
+        var k = b.getAttribute("data-kind");
+        b.classList.toggle("on", !!sel && sel.kind === k);
+        b.setAttribute("aria-pressed", String(!!pinned && pinned.kind === k && pinned.t == null));
+      });
+      say(svg ? sel : null);
+    }
+    // Leaving a trail waits a moment before the light goes out, so a pointer that wobbles off
+    // the line, or crosses a gap on its way along it, doesn't make the map blink.
+    var leaving = 0;
+    function setHover(s, linger) {
+      clearTimeout(leaving);
+      if (!s && linger) { leaving = setTimeout(function () { setHover(null); }, 110); return; }
+      if (!same(s, hover)) { hover = s; paint(); }
+    }
+
+    /* ---- the names ---- */
+    function kindOf(target) { var b = target && target.closest ? target.closest(".nm") : null; return b ? b.getAttribute("data-kind") : null; }
+    names.addEventListener("pointerover", function (e) { var k = kindOf(e.target); if (k && e.pointerType === "mouse") setHover({ kind: k }); });
+    names.addEventListener("pointerout", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var b = e.target.closest(".nm"); if (b && !b.contains(e.relatedTarget)) setHover(null);
+    });
+    names.addEventListener("focusin", function (e) {
+      var k = kindOf(e.target), keyed = true;
+      try { keyed = e.target.matches(":focus-visible"); } catch (err) {}
+      if (k && keyed) setHover({ kind: k });
+    });
+    names.addEventListener("focusout", function () { setHover(null); });
+    names.addEventListener("click", function (e) {
+      var k = kindOf(e.target); if (!k || !svg) return;
+      pinned = pinned && pinned.kind === k && pinned.t == null ? null : { kind: k, from: "name" };
+      if (pinned) reveal(k);
+      paint();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && (pinned || hover)) { pinned = null; hover = null; paint(); } });
+
+    // If you are zoomed in somewhere else, bring the trails you just picked into view.
+    function reveal(kind) {
+      var k = kinds[kind]; if (!map || !k || !k.bounds) return;
+      if (map.getBounds().contains(k.bounds)) return;      // all of it is on screen already (always so when zoomed right out)
+      var room = k.bounds.pad(0.1);
+      if (calm) map.fitBounds(room, { animate: false }); else map.flyToBounds(room, { duration: 0.6 });
+    }
+
+    function start() {
+      var L = window.L; if (!L) return;
+      var sheet = L.latLngBounds([[0, 0], [H, W]]);
+      map = L.map(box, { crs: L.CRS.Simple, attributionControl: false, zoomControl: false, zoomSnap: 0, zoomDelta: 0.75, wheelPxPerZoomLevel: 110,
+        scrollWheelZoom: false, maxBounds: sheet, maxBoundsViscosity: 1, bounceAtZoomLimits: false, minZoom: -6, maxZoom: 0 });   // 0 = the picture at its own size; closer only blurs it
+      L.control.zoom({ position: "bottomright", zoomInTitle: "Zoom in", zoomOutTitle: "Zoom out" }).addTo(map);
+      map.setView([H / 2, W / 2], -3, { animate: false });
+      // The whole sheet is as far out as the map goes. There the page scrolls under a finger as
+      // usual; once you are zoomed in, a finger moves the map instead.
+      function fit(keep) {
+        var z = map.getBoundsZoom(sheet);
+        map.setMinZoom(z);
+        if (!keep || map.getZoom() <= z) map.fitBounds(sheet, { animate: false });
+      }
+      function unit() { if (svg) svg.style.setProperty("--u", Math.pow(2, -map.getZoom()).toFixed(4)); }
+      function drag() { if (map.getZoom() > map.getMinZoom() + 0.01) map.dragging.enable(); else map.dragging.disable(); }
+      fit(false); drag();
+      var pic = L.imageOverlay(PIC, sheet, { className: "tm-sheet", alt: "" }).addTo(map);
+      pic.once("load", function () { var s = box.querySelector("img.still"); if (s) s.parentNode.removeChild(s); });
+      map.on("zoom zoomend", unit);
+      map.on("zoomend", drag);
+      map.on("resize", function () { fit(true); unit(); drag(); });
+      // With a mouse, the wheel zooms once the map has been clicked, so a wheel over the
+      // map while reading the page still scrolls the page (same as the site's other maps).
+      map.on("focus", function () { map.scrollWheelZoom.enable(); });
+      map.on("blur", function () { map.scrollWheelZoom.disable(); });
+      map.on("click", function (e) {
+        var s = tidy(hitOf(e.originalEvent && e.originalEvent.target));
+        if (s) pinned = same(s, pinned) ? null : s;
+        else if (pinned && pinned.from !== "name") pinned = null;
+        else return;
+        paint();
+      });
+
+      fetch("/trail-map.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+        svg = el("svg", { viewBox: "0 0 " + W + " " + H, "aria-hidden": "true", focusable: "false" });
+        el("rect", { "class": "cover", x: LEGEND[0], y: LEGEND[1], width: LEGEND[2], height: LEGEND[3] }, svg);
+        el("rect", { "class": "veil", x: 0, y: 0, width: W, height: H }, svg);
+        var hits = el("g", { "class": "hits" });
+        data.kinds.forEach(function (k) {
+          kinds[k.id] = k;
+          var g = el("g", { "class": "k k-" + k.id }, svg), b = null;
+          k.trails.forEach(function (t, i) {
+            var tg = el("g", { "class": "t" }, g);
+            el("path", { "class": "halo", d: t.d }, tg);
+            el("path", { "class": "line", d: t.d }, tg);
+            groups.push({ kind: k.id, t: i, el: tg });
+            if (!t.box) return;                  // sidewalks and service roads light up from their name only
+            el("path", { "class": "hit", d: t.d, "data-kind": k.id, "data-t": i }, hits);
+            var tb = L.latLngBounds([[H - t.box[3], t.box[0]], [H - t.box[1], t.box[2]]]);
+            b = b ? b.extend(tb) : tb;
+          });
+          k.bounds = b || sheet;
+          var len = names.querySelector('.nm[data-kind="' + k.id + '"] .len');
+          if (len && k.ft) len.textContent = dist(k.ft);
+        });
+        svg.appendChild(hits);
+        L.svgOverlay(svg, sheet, { className: "tm-over" }).addTo(map);
+        svg.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") { var s = tidy(hitOf(e.target)); if (s) setHover(s); } });
+        svg.addEventListener("pointerout", function (e) { if (e.pointerType === "mouse" && hitOf(e.target)) setHover(null, true); });
+        unit(); paint();
+      }).catch(function () { /* the picture, with its own legend, is still a map */ });
+    }
+    function hitOf(target) {
+      var h = target && target.closest ? target.closest(".hit") : null;
+      return h ? { kind: h.getAttribute("data-kind"), t: +h.getAttribute("data-t") } : null;
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  })();
+  </script>
+  <script src="/nav.js?v=29" defer></script>
+</body>
+</html>
