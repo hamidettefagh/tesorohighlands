@@ -57,7 +57,7 @@
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/th.css" />
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
-<link rel="preload" href="/trail-map.json" as="fetch" crossorigin="anonymous" />
+<link rel="preload" href="/trail-map.json" as="fetch" crossorigin="anonymous" fetchpriority="low" />
 <style>
   /* Trail colours keep the families of the association's map (green asphalt, gold granite,
      brown natural, pink Cliffie Stone, dark grey sidewalk, mid grey service road), darkened to read on white and
@@ -151,7 +151,7 @@
     <div class="tm">
       <div class="tm-map">
         <div id="tmap" role="region" aria-label="Map of the trails in Tesoro Highlands. The buttons after the map name each kind of trail and give its length.">
-          <img class="still" src="/img/tesoro-highlands-trail-map.webp" width="2512" height="2960" alt="Map of Tesoro Highlands showing its trails, parks and trailheads" fetchpriority="high" />
+          <img class="still" src="/img/tesoro-highlands-trail-map-1256.webp" width="1256" height="1480" alt="Map of Tesoro Highlands showing its trails, parks and trailheads" fetchpriority="high" />
         </div>
         <p class="readout" id="readout" hidden></p>
       </div>
@@ -179,7 +179,7 @@
   // With no script, or if Leaflet or the shapes fail to load, the picture simply stays.
   (function () {
     "use strict";
-    var W = 2512, H = 2960, PIC = "/img/tesoro-highlands-trail-map.webp";
+    var W = 2512, H = 2960, PIC = "/img/tesoro-highlands-trail-map.webp", FIRST = "/img/tesoro-highlands-trail-map-1256.webp";
     var LEGEND = [42, 25, 840, 749];   // x, y, width, height of the picture's own drawn legend, which the names here replace
     var NS = "http://www.w3.org/2000/svg";
     var box = document.getElementById("tmap"), names = document.getElementById("names"), out = document.getElementById("readout");
@@ -284,26 +284,63 @@
       map.setView([H / 2, W / 2], -3, { animate: false });
       // The whole sheet is as far out as the map goes. There the page scrolls under a finger as
       // usual; once you are zoomed in, a finger moves the map instead.
+      var allIn = true;                  // the whole sheet is in view
       function fit(keep) {
-        var z = map.getBoundsZoom(sheet);
-        map.setMinZoom(z);
-        if (!keep || map.getZoom() <= z) map.fitBounds(sheet, { animate: false });
+        var size = map.getSize(); if (!size.x || !size.y) return;
+        // Worked out here, not with getBoundsZoom(): that never answers below the current
+        // minimum, so a map that got smaller (a phone turned on its side) would stay too big.
+        var z = Math.log(Math.min(size.x / W, size.y / H)) / Math.LN2;
+        var whole = !keep || map.getZoom() <= z;
+        // The floor goes on the option, not through setMinZoom(): when the map has to grow, that
+        // starts an animated zoom of its own, which lands a pixel off the reset below.
+        map.options.minZoom = z;
+        if (whole) map.setView([H / 2, W / 2], z, { reset: true });
+        map.fire("zoomlevelschange");    // greys out the − button at the new floor
       }
       function unit() { if (svg) svg.style.setProperty("--u", Math.pow(2, -map.getZoom()).toFixed(4)); }
-      function drag() { if (map.getZoom() > map.getMinZoom() + 0.01) map.dragging.enable(); else map.dragging.disable(); }
+      function drag() { allIn = map.getZoom() <= map.getMinZoom() + 0.01; if (allIn) map.dragging.disable(); else map.dragging.enable(); }
       fit(false); drag();
-      var pic = L.imageOverlay(PIC, sheet, { className: "tm-sheet", alt: "" }).addTo(map);
-      pic.once("load", function () { var s = box.querySelector("img.still"); if (s) s.parentNode.removeChild(s); });
+      // The picture already on the page becomes the map's layer (Leaflet takes an <img> as well
+      // as an address), so nothing is fetched or drawn twice and nothing blinks at the handover.
+      // It is the half-size one: a quarter of the bytes, and as sharp as a phone can show with
+      // the whole map in view. The full one is fetched the first time someone zooms in (or
+      // straight away on a screen big enough to show the difference) and takes its place once
+      // it has arrived.
+      var still = box.querySelector("img.still");
+      var pic = L.imageOverlay(still || FIRST, sheet, { className: "tm-sheet", alt: "" });
+      if (still) still.classList.remove("still");
+      pic.addTo(map);
+      var sharp = false;
+      function sharpen() {
+        if (sharp) return; sharp = true;
+        var full = new Image();
+        full.onload = function () { pic.setUrl(PIC); };
+        full.src = PIC;
+      }
+      function closer(z) { if (z > map.getMinZoom() + 0.05) sharpen(); }
+      map.on("zoomanim", function (e) { closer(e.zoom); });
+      map.on("zoom", function () { closer(map.getZoom()); });
+      box.addEventListener("touchstart", function (e) { if (e.touches && e.touches.length > 1) sharpen(); }, { passive: true });
+      function roomy() { if (W * Math.pow(2, map.getMinZoom()) * (window.devicePixelRatio || 1) > 1450) sharpen(); }
+      roomy();
       map.on("zoom zoomend", unit);
       map.on("zoomend", drag);
-      map.on("resize", function () { fit(true); unit(); drag(); });
+      // A window that changes size (a phone turned on its side) shows the whole sheet again,
+      // unless you had zoomed in.
+      map.on("resize", function () { fit(!allIn); unit(); drag(); roomy(); });
+      // Leaflet only listens for the window changing size; the box can also change when the
+      // layout around it does.
+      if (window.ResizeObserver) new ResizeObserver(function () { map.invalidateSize({ animate: false }); }).observe(box);
       // With a mouse, the wheel zooms once the map has been clicked, so a wheel over the
       // map while reading the page still scrolls the page (same as the site's other maps).
       map.on("focus", function () { map.scrollWheelZoom.enable(); });
       map.on("blur", function () { map.scrollWheelZoom.disable(); });
       map.on("click", function (e) {
         var s = tidy(hitOf(e.originalEvent && e.originalEvent.target));
-        if (s) pinned = same(s, pinned) ? null : s;
+        // A double-click or double-tap zooms in. Its second click must not let go of the trail
+        // the first one lit, or the trail would blink on and off as the map moves.
+        var twice = e.originalEvent && e.originalEvent.detail > 1;
+        if (s) pinned = !twice && same(s, pinned) ? null : s;
         else if (pinned && pinned.from !== "name") pinned = null;
         else return;
         paint();

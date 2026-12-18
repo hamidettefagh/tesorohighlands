@@ -109,6 +109,8 @@ vendor/leaflet/       self-hosted Leaflet 1.9.4 — no CDN dependency in an emer
 scripts/*.mjs         the data builders (see below)
 scripts/ux-probe.mjs  measured check of one page: contrast, text and control sizes,
                       focus rings, load jump (see CONTRIBUTING)
+scripts/trail-map-check.mjs  taps, points and resizes /trails in a headless Chrome and
+                      checks the map answers (see Trail map)
 community-events.json neighbor events, hand-maintained (schema below)
 event-tips.json       outside events a neighbor passed along (store freebies), hand-maintained
 events.json ai-events.json alert.json roundup.json purpleair-history.json
@@ -434,6 +436,10 @@ can change it. A phone's token and saved code are shared with the treat map too.
 amenities map of June 8, 2026, trails and parks only) in a Leaflet map with flat
 coordinates, and draws the same trails on top as shapes so each one can light up.
 
+- **Two pictures:** the page opens with `img/tesoro-highlands-trail-map-1256.webp`, the
+  same map at half size (about 95 KB instead of 420). That `<img>` in the page becomes
+  the map's layer, and the full picture is fetched the first time someone zooms in, or
+  at once on a very large screen. Replace both pictures together.
 - **`trail-map.json`** holds the shapes: one entry per kind of trail (asphalt,
   decomposed granite, natural, Cliffie Stone, plus sidewalks and service roads), each
   with its `trails`. A trail has a `d` (an SVG path in the picture's own pixels, 2512 by
@@ -450,12 +456,16 @@ coordinates, and draws the same trails on top as shapes so each one can light up
   keeps it lit. Sidewalks and service roads have no length and light up from their
   name only.
 - **Phones:** zoomed all the way out, a finger on the map scrolls the page and a pinch
-  zooms; once zoomed in, a finger moves the map.
+  zooms; once zoomed in, a finger moves the map. A double-tap on a trail zooms in and
+  leaves it lit. Turning the phone shows the whole map again unless you had zoomed in.
 - **Night:** the picture is inverted with a CSS filter in the dark theme, and the
   trail colors switch to brighter ones (the `--t-*` colors at the top of the page).
 - **If the script or the shapes fail to load,** the picture stays, with its own legend.
 - **Share card:** `node scripts/make-og.mjs --trails` draws `og-trails.jpg` from
   `trail-map.json`, so run it again if the shapes change.
+- **Check it:** `node scripts/trail-map-check.mjs` (with the local server running)
+  taps, pinches, points, clicks and resizes the page in a headless Chrome and fails if
+  the map does not answer as described above. Run it after any change to `trails.html`.
 
 ## Theming
 
