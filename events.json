@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:00:01.562Z",
+  "generatedAt": "2026-12-19T05:10:01.129Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -411,6 +411,20 @@
       ],
       "source": "Valencia Town Center",
       "added": "2026-12-16T03:43:55.914Z"
+    },
+    {
+      "title": "Santa Clarita Shuffle Scavenger Hunt",
+      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864387082",
+      "start": "2026-12-19T11:00",
+      "venue": "Coffee Kiosk",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": "$25",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Eventbrite",
+      "added": "2026-12-19T05:10:01.128Z"
     },
     {
       "title": "Hart Mansion Tour 11:00a.m.",
@@ -1385,6 +1399,20 @@
         "2027-01-06T16:30"
       ],
       "added": "2026-12-18T15:00:01.561Z"
+    },
+    {
+      "title": "Decades Music Bingo Night@ Dog Haus Biergarten",
+      "url": "https://www.eventbrite.com/e/decades-music-bingo-night-dog-haus-biergarten-tickets-2006674057123",
+      "start": "2027-01-08T18:00",
+      "venue": "Dog Haus Biergarten",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": "$23.18–$81.88",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Eventbrite",
+      "added": "2026-12-19T05:10:01.128Z"
     },
     {
       "title": "Candlelight: Coldplay vs. Imagine Dragons",
