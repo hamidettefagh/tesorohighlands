@@ -61,6 +61,75 @@
       "free": false,
       "price": "$3, or free with a toiletries donation",
       "audience": ["toddlers", "kids", "teens", "adults"]
+    },
+    {
+      "title": "Noon Year's Eve Ball Drop: a midday countdown for kids during open skate",
+      "start": "2026-12-31T10:00",
+      "venue": "The Rink Sports Pavilion",
+      "city": "Santa Clarita",
+      "url": "https://therink.santaclarita.gov/calendar/",
+      "free": false,
+      "price": "$9–$12",
+      "audience": ["kids"]
+    },
+    {
+      "title": "New Year's Eve at Six Flags Magic Mountain: live bands, family countdowns and midnight fireworks",
+      "start": "2026-12-31T20:00",
+      "venue": "Six Flags Magic Mountain",
+      "city": "Valencia",
+      "url": "https://www.sixflags.com/magicmountain/events/new-year-s-eve-at-six-flags-magic-mountain",
+      "free": false,
+      "audience": ["kids", "teens", "adults"]
+    },
+    {
+      "title": "Family Nature Walk: an easy one-hour guided walk",
+      "start": "2027-01-02T11:00",
+      "dates": ["2027-01-02T11:00", "2027-01-09T11:00", "2027-01-16T11:00", "2027-01-23T11:00", "2027-01-30T11:00", "2027-02-06T11:00", "2027-02-13T11:00", "2027-02-20T11:00", "2027-02-27T11:00"],
+      "venue": "Placerita Canyon Nature Center",
+      "city": "Newhall",
+      "url": "https://www.placerita.org/news/",
+      "free": false,
+      "audience": ["kids"]
+    },
+    {
+      "title": "Bird Walk with a naturalist (bring binoculars)",
+      "start": "2027-01-02T09:00",
+      "dates": ["2027-01-02T09:00", "2027-01-09T09:00", "2027-02-06T09:00", "2027-02-13T09:00"],
+      "venue": "Placerita Canyon Nature Center",
+      "city": "Newhall",
+      "url": "https://www.placerita.org/news/",
+      "free": false,
+      "audience": ["teens", "adults"]
+    },
+    {
+      "title": "Nature Tots: nature time for ages 3 to 6 (sign up first, space is limited)",
+      "start": "2027-01-09T09:30",
+      "dates": ["2027-01-09T09:30", "2027-02-13T09:30"],
+      "venue": "Placerita Canyon Nature Center",
+      "city": "Newhall",
+      "url": "https://www.placerita.org/news/",
+      "free": false,
+      "audience": ["toddlers", "kids"]
+    },
+    {
+      "title": "Dr. Martin Luther King, Jr. Day Unity Walk",
+      "start": "2027-01-18T09:00",
+      "venue": "Central Park",
+      "city": "Santa Clarita",
+      "url": "https://santaclarita.gov/blog/2026/12/15/carrying-the-dream-forward-at-the-citys-sixth-annual-dr-martin-luther-king-jr-day-unity-walk/",
+      "free": true,
+      "price": "Free",
+      "audience": ["toddlers", "kids", "teens", "adults"]
+    },
+    {
+      "title": "Winter 5K run/walk and Kids K",
+      "start": "2027-01-23T08:30",
+      "venue": "The Master's University, North Campus",
+      "city": "Santa Clarita",
+      "url": "https://gomustangs.com/sports/2018/1/10/winter-5k.aspx",
+      "free": false,
+      "price": "$15–$45",
+      "audience": ["kids", "teens", "adults"]
     }
   ]
 }

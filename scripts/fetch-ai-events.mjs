@@ -2,7 +2,7 @@
 //
 // Uses the Claude API's built-in web search to find local, in-person Santa
 // Clarita Valley events that the structured feeds (City calendar, Eventbrite,
-// library) miss — venue pages, farms, community orgs, Macaroni KID, churches.
+// the City and County libraries) miss — venue pages, farms, community orgs, Macaroni KID, churches.
 //
 // This is a SUPPLEMENT, not the backbone. An LLM can get a date or price wrong,
 // so: every event links to the page it was found on, the prompt is tuned hard
@@ -83,8 +83,6 @@ Today is ${ymd(today)}. Find events happening between ${ymd(today)} and ${ymd(wi
 
 Use web search to find real events. PRIORITIZE these local venues — they publish events only on their own pages, so no calendar feed ever picks them up:
 - Six Flags Magic Mountain (concerts, festivals, special nights — not regular park hours)
-- Canyon Theatre Guild (canyontheatre.org) and The MAIN in Old Town Newhall (current shows and their dates)
-- LA County Library branches in Castaic and Stevenson Ranch (storytimes, kids programs)
 - Gilchrist Farm, local farmers markets, and seasonal farm events
 - Breweries and taprooms that host events: Pocock Brewing, Brewery Draconum, Lucky Luke, Telco, Wolf Creek
 - Valencia Town Center and Westfield-area happenings, Old Town Newhall street events (SENSES block party), city Concerts in the Park

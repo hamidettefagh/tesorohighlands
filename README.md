@@ -186,7 +186,7 @@ cleanly and commit nothing. The PurpleAir history job needs `PURPLEAIR_API_KEY` 
 | Power outages incl. PSPS | Cal OES statewide utility feed | **Live**, no key |
 | Our own power: shutoff status of our circuit + repair outages near our streets | The layers behind SCE's outage map (not a published API), via `api/power.js` (edge-cached 60 s) and the alert bot | **Live**, no key |
 | Earthquakes | USGS | **Live**, no key |
-| Local events | City of Santa Clarita (Localist) + Eventbrite + SC Public Library + Performing Arts Center + Valencia Town Center + neighbor tips → `events.json` | **Auto** |
+| Local events | City of Santa Clarita (Localist) + Eventbrite + SC Public Library + LA County Library (Castaic, Stevenson Ranch) + Performing Arts Center + Canyon Theatre Guild and ESCAPE Theatre ticket pages + Valencia Town Center + neighbor tips → `events.json` | **Auto** |
 | Extra events from the wider web | Claude web search → `ai-events.json`, merged into the main list | **Auto** (needs key) |
 | Weekend picks | Claude, choosing by index from our own verified feed → `roundup.json` | **Auto** (needs key) |
 | Community events | `community-events.json` | Curated |
@@ -209,8 +209,13 @@ disagree sometimes — see `CONTRIBUTING.md`.
 (a Localist install, public `/api/2/events` JSON); **Eventbrite** public search pages
 for four SCV city slugs (embedded `__SERVER_DATA__`, filtered to SCV venues, spam
 dropped, each event page fetched for real pricing); the **Santa Clarita Public
-Library** per-day feed (using the library's own age taxonomy); the **Performing Arts
-Center** season page; **Valencia Town Center**'s events page (store events and the
+Library** per-day feed (using the library's own age taxonomy; its holiday-closing notices are skipped); **LA County Library**'s
+two branches in the valley, Castaic and Stevenson Ranch (one request to the JSON address
+the County's events calendar loads from, 30 days at a time, with the County's own age
+labels; cancelled and online-only programs are skipped); the **Performing Arts
+Center** season page; the **Canyon Theatre Guild** and **ESCAPE Theatre** ticket pages
+on Arts People (the productions on sale, each with every performance left; a show
+appears when its tickets go on sale); **Valencia Town Center**'s events page (store events and the
 mall's own trick-or-treating, Santa and pet-adoption days, read from the page's embedded
 `__NEXT_DATA__`; runs longer than three weeks, like a month-long pumpkin patch, and
 ribbon cuttings are skipped); and **`event-tips.json`**, below. Everything is tagged by
@@ -245,11 +250,18 @@ drop off by themselves; the next feed refresh (or `node scripts/fetch-events.mjs
 publishes a new one.
 
 **Sources checked and rejected** (so nobody re-litigates them): Visit Santa Clarita
-(no feed), KHTS (no API), SCVNews and santa-clarita.com (bot-blocked), The MAIN (404s;
-shows appear on Eventbrite anyway), College of the Canyons (no public API), Patch /
-SCVTV / Senior Center (no feed), SCV Chamber (unreachable), AllEvents.in and Meetup
-(aggregators, ToS-gray), LA County Library (JS-only Communico app), Canyon Theatre
-Guild (no event schema).
+and Old Town Newhall (both pages only embed the City calendar), KHTS (no API), SCVNews
+and santa-clarita.com (bot-blocked), The MAIN (lost to fire in 2026), the College's own
+calendar at events.canyons.edu (a handful of entries, mostly the arts center shows
+already read), Patch / SCVTV / Senior Center (no feed), SCV Chamber (business mixers and
+ribbon cuttings), AllEvents.in and Meetup (aggregators, ToS-gray), The Signal's calendar
+and The Master's University (their robots files say no), LA County Parks (its calendar
+loads only through a script call, behind bot protection, and the feed of its event pages
+stops in 2023), CalArts (no feed, dates without a year, and most listings are at REDCAT
+downtown), Hart Park (a hand-typed page with one event), hikesantaclarita.com (its
+Events page lists none) and The Canyon (closed in 2023). Placerita Canyon Nature Center
+and The Rink publish their schedules as running text, so their programs go into
+`event-tips.json` by hand (Placerita's dates come from its newsletter, every two months).
 
 **Fragility note:** the Eventbrite step parses page structure, which can change, and
 Eventbrite 405-blocks GitHub runner IPs intermittently. The script fails soft and the

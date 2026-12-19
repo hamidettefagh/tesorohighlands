@@ -5,11 +5,15 @@
 //   2. Santa Clarita Public Library calendar (santaclarita.librarycalendar.com)
 //      via its server-rendered per-day calendar feed — free programs with
 //      official age-group labels (Babies/Toddler/Preschool/Teens/Adults...).
-//   3. City of Santa Clarita calendar (Localist JSON).
-//   4. Santa Clarita Performing Arts Center season page.
-//   5. Valencia Town Center events page: store events, giveaways and the mall's
+//   3. LA County Library (visit.lacountylibrary.org): the County's two branches
+//      in the valley, Castaic and Stevenson Ranch, from the JSON its calendar reads.
+//   4. City of Santa Clarita calendar (Localist JSON).
+//   5. Santa Clarita Performing Arts Center season page.
+//   6. Canyon Theatre Guild and ESCAPE Theatre: the productions on sale on each
+//      company's ticket pages (Arts People), with every performance left.
+//   7. Valencia Town Center events page: store events, giveaways and the mall's
 //      own happenings (trick-or-treating, Santa's arrival, pet adoptions).
-//   6. event-tips.json: outside events a neighbor passed along by hand, such as
+//   8. event-tips.json: outside events a neighbor passed along by hand, such as
 //      a store freebie seen in an email. Past ones drop off by themselves.
 // Each event is tagged by audience (toddlers/kids/teens/adults) for the site's
 // filter chips. Run by .github/workflows/refresh-events.yml (note: Eventbrite
@@ -40,6 +44,7 @@ const LOCALIST_MAX = 80;  // events kept after a repeating one is folded into a 
 const LOCALIST_PAGES = 6; // the calendar answers 100 listings a page; 60 days runs to about 3
 const WINDOW_DAYS = 60;   // how far ahead to look (Eventbrite)
 const PAC_HOST = "pac.canyons.edu";  // Santa Clarita Performing Arts Center at COC
+const PAC_NAME = "Santa Clarita Performing Arts Center";
 const PAC_WINDOW_DAYS = 365;         // the PAC announces a whole season at once (~6 shows/yr),
                                      // so a 60-day window would show almost none of it
 const SCV = /santa clarita|valencia|newhall|saugus|canyon country|castaic|stevenson ranch|agua dulce|val verde/i;
@@ -218,6 +223,9 @@ function parseLibraryDay(html, date) {
   const out = [];
   for (const c of html.split('<article class="event-card').slice(1)) {
     if (/cancell/i.test(c)) continue;
+    // A holiday closing ("New Year's Eve, 1:00pm–8:00pm, Some Branches") sits in the
+    // same feed as the programs. It is a notice that the doors are shut, not an event.
+    if (/^[^>]*node--type-lc-closing/.test(c)) continue;
     const link = c.match(/href="(\/event\/[^"]+)"[^>]*class="lc-event__link"[^>]*>\s*([^<]+)/);
     if (!link) continue;
     const time = (c.match(/lc-event-info-item--time"\s*>\s*([^<]+)</) || [])[1] || "";
@@ -264,7 +272,85 @@ async function fetchLibrary() {
   return { events: [...groups.values()].slice(0, LIB_MAX), daysOk };
 }
 
-/* ---------------- Source 3: City of Santa Clarita calendar (Localist JSON) ---------------- */
+/* ---------------- LA County Library: the Castaic and Stevenson Ranch branches ----------------
+   The City runs its own three libraries (above); these two belong to the County.
+   The County's events site fills its calendar from one JSON address that takes a
+   first day, a number of days and the branches wanted, and answers with the
+   library's own age labels. */
+const LACO = "https://visit.lacountylibrary.org";
+const LACO_BRANCHES = { 2711: "Castaic", 2773: "Stevenson Ranch" };   // the site's id for a branch -> its town
+const LACO_DAYS = 30;     // one request covers the whole stretch
+const LACO_MAX = 20;      // programs kept, after a repeating one is folded into a single entry
+
+function countyAudience(ages, title) {
+  const set = new Set();
+  for (const a of ages) {
+    const s = String(a).toLowerCase();
+    if (/bab|toddler|preschool/.test(s)) set.add("toddlers");
+    if (/child|kid|tween|famil/.test(s)) set.add("kids");
+    if (/teen/.test(s)) set.add("teens");
+    if (/adult|senior/.test(s)) set.add("adults");
+  }
+  return set.size ? [...set] : classify(title);   // "All Ages" carries no label of its own
+}
+function parseCountyLibrary(list, today) {
+  const groups = new Map();
+  for (const e of list) {
+    const town = e && LACO_BRANCHES[e.location_id];   // checked here too: the site ignores a branch id it doesn't know
+    const when = String((e && e.event_start) || "").match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/);
+    if (!town || !e.title || !when || when[1] < today) continue;
+    // `changed` is the site's "Cancelled" banner.
+    if (+e.changed || +e.private_event || /cancel/i.test(e.title)) continue;
+    const kind = String(e.sub_title || "");
+    if (/virtual|online/i.test(kind) && !/in[- ]?person/i.test(kind)) continue;
+    const title = decode(e.title).replace(/\s+/g, " ");
+    const venue = decode(e.location || `${town} Library`);
+    const start = `${when[1]}T${when[2]}`;
+    const k = title.toLowerCase().replace(/\W+/g, " ").trim() + "|" + venue;
+    if (groups.has(k)) { groups.get(k).dates.push(start); continue; }
+    const cost = parseFloat(e.registration_cost) || 0;
+    const ages = Array.isArray(e.agesArray) ? e.agesArray : String(e.ages || "").split(",");
+    groups.set(k, {
+      title,
+      url: /^https:\/\/visit\.lacountylibrary\.org\/event\/\d+$/.test(e.url || "") ? e.url : `${LACO}/event/${e.id}`,
+      start,
+      venue,
+      city: town,
+      free: !cost,
+      price: cost ? "$" + (Number.isInteger(cost) ? cost : cost.toFixed(2)) : "Free",
+      audience: countyAudience(ages, title),
+      source: "LA County Library",
+      dates: [start],
+    });
+  }
+  return [...groups.values()].map((g) => {
+    g.dates = [...new Set(g.dates)].sort();
+    g.start = g.dates[0];
+    if (g.dates.length > 1) g.repeats = g.dates.length - 1;
+    return g;
+  }).sort((a, b) => (a.start < b.start ? -1 : 1)).slice(0, LACO_MAX);
+}
+async function fetchCountyLibrary() {
+  let events = [], ok = false;
+  try {
+    const today = laDate(0);
+    const req = { private: false, date: today, days: LACO_DAYS, locations: Object.keys(LACO_BRANCHES), ages: [], types: [] };
+    const res = await fetch(`${LACO}/eeventcaldata?event_type=0&req=${encodeURIComponent(JSON.stringify(req))}`, {
+      headers: { "User-Agent": UA, Accept: "application/json" },
+      signal: AbortSignal.timeout(25000),
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const list = await res.json();
+    if (!Array.isArray(list)) throw new Error("not a list of events");
+    events = parseCountyLibrary(list, today);
+    ok = true;
+  } catch (err) {
+    console.error("county library:", String(err).slice(0, 100));
+  }
+  return { events, ok };
+}
+
+/* ---------------- City of Santa Clarita calendar (Localist JSON) ---------------- */
 // The calendar lists every occurrence as its own entry, soonest first, 100 to a
 // page. Reading one page and keeping 30 entries kept about five days of daily
 // classes and nothing later, so the pages are all read and a repeating event is
@@ -404,7 +490,7 @@ async function fetchPac() {
           title,
           url: `https://${PAC_HOST}/shows/${slug}`,
           start: day + time,
-          venue: "Santa Clarita Performing Arts Center",
+          venue: PAC_NAME,
           city: "Santa Clarita",
           free: false,
           price: null,                     // ticket prices live on each show page
@@ -417,6 +503,70 @@ async function fetchPac() {
     console.error("pac:", String(err).slice(0, 100));
   }
   return { events, ok };
+}
+
+/* ---------------- Local stages: Canyon Theatre Guild and ESCAPE Theatre ----------------
+   Neither company's shows are on the City calendar. Both sell tickets through
+   Arts People: its listing page names the productions on sale, and each show
+   page names every performance left, with the year. So a production appears
+   here when its tickets go on sale and leaves after its last night. */
+const AP = "https://app.arts-people.com/index.php";
+const STAGES = [
+  { code: "ctg", source: "Canyon Theatre Guild", venue: "Canyon Theatre Guild", city: "Newhall" },
+  { code: "escap", source: "ESCAPE Theatre", venue: null, city: "Santa Clarita" },   // it rents a hall; the page says which
+];
+const STAGE_SHOWS = 6;    // productions read per company (one or two are on sale at a time)
+
+function parseStageShow(html, stage, id, today) {
+  const block = (html.match(/id="show_text"[^>]*>([\s\S]*?)<\/span>\s*<\/DIV>/i) || [])[1] || "";
+  const title = decode(((block.match(/<(strong|h1|h2)\b[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+  // Each performance is a link that reads "Sat, Dec 19th, 2026 at 2:00 pm".
+  const dates = [...html.matchAll(/>\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([A-Za-z]{3}) (\d{1,2})(?:st|nd|rd|th), (\d{4}) at (\d{1,2}):(\d{2}) (am|pm)\s*</gi)]
+    .map((m) => {
+      const mo = PAC_MON[m[1].toLowerCase()];
+      if (mo == null) return null;
+      const h = (+m[4] % 12) + (/pm/i.test(m[6]) ? 12 : 0);
+      return `${m[3]}-${String(mo + 1).padStart(2, "0")}-${String(m[2]).padStart(2, "0")}T${String(h).padStart(2, "0")}:${m[5]}`;
+    }).filter((d) => d && d.slice(0, 10) >= today);
+  if (!title || !dates.length) return null;
+  const text = decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+  // Ticket prices, not the few-dollar handling fee printed beside them.
+  const dollars = (text.match(/\$\d+(?:\.\d\d)?/g) || []).map((d) => parseFloat(d.slice(1))).filter((n) => n >= 5);
+  const lo = Math.min(...dollars), hi = Math.max(...dollars);
+  const money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+  const ds = [...new Set(dates)].sort();
+  return {
+    title,
+    url: `${AP}?show=${id}`,
+    start: ds[0],
+    ...(ds.length > 1 ? { dates: ds, repeats: ds.length - 1 } : {}),
+    venue: /performing arts center/i.test(block) ? PAC_NAME : stage.venue,
+    city: stage.city,
+    free: false,
+    price: dollars.length ? (hi > lo ? `${money(lo)}–${money(hi)}` : money(lo)) : null,
+    audience: classify(title),
+    source: stage.source,
+  };
+}
+async function fetchStages() {
+  const events = [], failed = [];
+  const today = laDate(0);
+  for (const stage of STAGES) {
+    try {
+      const listing = await get(`${AP}?ticketing=${stage.code}`);
+      const ids = [...new Set([...listing.matchAll(/href="[^"]*[?&]show=(\d+)"/gi)].map((m) => m[1]))].slice(0, STAGE_SHOWS);
+      const mine = [];
+      for (const id of ids) {
+        const show = parseStageShow(await get(`${AP}?show=${id}`), stage, id, today);
+        if (show) mine.push(show);
+      }
+      events.push(...mine);   // only a company read to the end replaces its last good list
+    } catch (err) {
+      console.error(`${stage.source}:`, String(err).slice(0, 100));
+      failed.push(stage.source);
+    }
+  }
+  return { events, failed };
 }
 
 /* ---------------- Valencia Town Center (the mall) ----------------
@@ -516,14 +666,14 @@ function readTips() {
 }
 
 /* ---------------- merge, dedupe, write ---------------- */
-const [eb, lib, loc, pac, vtc] = await Promise.all([fetchEventbrite(), fetchLibrary(), fetchLocalist(), fetchPac(), fetchTownCenter()]);
+const [eb, lib, co, loc, pac, st, vtc] = await Promise.all([fetchEventbrite(), fetchLibrary(), fetchCountyLibrary(), fetchLocalist(), fetchPac(), fetchStages(), fetchTownCenter()]);
 const tips = readTips();
-console.log(`eventbrite: ${eb.events.length} (${eb.pagesOk} pages) | library: ${lib.events.length} (${lib.daysOk}/${LIB_DAYS} days) | city: ${loc.events.length} (${loc.ok ? "ok" : "FAILED"}) | PAC: ${pac.events.length} (${pac.ok ? "ok" : "FAILED"}) | town center: ${vtc.events.length} (${vtc.ok ? "ok" : "FAILED"}) | tips: ${tips.length}`);
+console.log(`eventbrite: ${eb.events.length} (${eb.pagesOk} pages) | library: ${lib.events.length} (${lib.daysOk}/${LIB_DAYS} days) | county library: ${co.events.length} (${co.ok ? "ok" : "FAILED"}) | city: ${loc.events.length} (${loc.ok ? "ok" : "FAILED"}) | PAC: ${pac.events.length} (${pac.ok ? "ok" : "FAILED"}) | stages: ${st.events.length} (${st.failed.length ? "FAILED: " + st.failed.join(", ") : "ok"}) | town center: ${vtc.events.length} (${vtc.ok ? "ok" : "FAILED"}) | tips: ${tips.length}`);
 
 let old = null;
 try { old = JSON.parse(readFileSync(OUT, "utf8")); } catch {}
 
-if (eb.pagesOk === 0 && lib.daysOk === 0 && !loc.ok && !pac.ok && !vtc.ok) {
+if (eb.pagesOk === 0 && lib.daysOk === 0 && !co.ok && !loc.ok && !pac.ok && st.failed.length === STAGES.length && !vtc.ok) {
   console.error("All sources failed; keeping last good file.");
   process.exit(0);
 }
@@ -551,21 +701,23 @@ function carryForward(source) {
 // venueName() again on carried-forward Eventbrite events, which predate it.
 const ebEvents = (eb.pagesOk === 0 ? carryForward("Eventbrite") : eb.events).map((e) => ({ ...e, venue: venueName(e.venue) }));
 const libEvents = lib.daysOk === 0 ? carryForward("SC Library") : lib.events;
+const coEvents = !co.ok ? carryForward("LA County Library") : co.events;
 const locEvents = !loc.ok ? carryForward("City of Santa Clarita") : loc.events;
 const pacEvents = !pac.ok ? carryForward("SC Performing Arts Center") : pac.events;
+const stEvents = [...st.events, ...st.failed.flatMap((source) => carryForward(source))];
 // The mall's events often sit on the City calendar too, under a longer title
 // ("Circus Vargas" / "Circus Vargas: Masquerade"), so the mall's copy is kept
 // only when no other feed already has that event on one of its days.
 const normTitle = (s) => String(s || "").toLowerCase().replace(/\b(the|a|an|at|of|in|and|valencia|town center)\b/g, " ").replace(/\W+/g, " ").trim();
 const daysOf = (e) => (e.dates && e.dates.length ? e.dates : [e.start]).map((s) => String(s).slice(0, 10));
-const others = [...ebEvents, ...libEvents, ...locEvents, ...pacEvents];
+const others = [...ebEvents, ...libEvents, ...coEvents, ...locEvents, ...pacEvents, ...stEvents];
 const vtcEvents = (!vtc.ok ? carryForward("Valencia Town Center") : vtc.events).filter((v) => {
   const vn = normTitle(v.title), vd = new Set(daysOf(v));
   return !others.some((o) => { const on = normTitle(o.title); return vn && on && (on.includes(vn) || vn.includes(on)) && daysOf(o).some((d) => vd.has(d)); });
 });
 
 const seen = new Set();
-const events = [...ebEvents, ...libEvents, ...locEvents, ...pacEvents, ...vtcEvents, ...tips]
+const events = [...ebEvents, ...libEvents, ...coEvents, ...locEvents, ...pacEvents, ...stEvents, ...vtcEvents, ...tips]
   .map((e) => ({ ...e, title: tidyTitle(e.title) }))
   .filter((e) => {
     const k = e.title.toLowerCase().replace(/\W+/g, " ").trim() + "|" + e.start;
@@ -602,7 +754,7 @@ writeFileSync(
   JSON.stringify(
     {
       generatedAt: new Date().toISOString(),
-      note: "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
+      note: "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
       events,
     },
     null,

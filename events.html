@@ -250,7 +250,7 @@
         </div>
       </div>
       <div class="evcard"><div id="feedList"><div class="empty evload">Loading local events…</div></div></div>
-      <div class="evmeta" id="feedMeta">From the City, the library, Eventbrite, the COC arts center, Valencia Town Center and neighbors · confirm on the listing before you go.</div>
+      <div class="evmeta" id="feedMeta">From the City, the City and County libraries, Eventbrite, the COC arts center, local theatre companies, Valencia Town Center and neighbors · confirm on the listing before you go.</div>
     </section>
 
     <section class="evsec" id="community">
@@ -789,7 +789,7 @@
       var stale = (feed && feed.generatedAt && Date.now() - new Date(feed.generatedAt).getTime() > 5 * DAY) ||
                   (aiList.length && ai && ai.generatedAt && Date.now() - new Date(ai.generatedAt).getTime() > 5 * DAY);
       document.getElementById("feedMeta").innerHTML =
-        "From the City, the library, Eventbrite, the COC arts center, Valencia Town Center and neighbors" +
+        "From the City, the City and County libraries, Eventbrite, the COC arts center, local theatre companies, Valencia Town Center and neighbors" +
         (aiList.length ? ", plus AI web search" : "") +
         (when.length ? " · updated " + esc(when.join(" · ")) : "") +
         (stale ? ' · <b style="color:var(--cau-fg)">feed may be stale</b>' : "") +
