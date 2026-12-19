@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:08:54.573Z",
+  "generatedAt": "2026-12-19T23:00:10.834Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -86,21 +86,6 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Christmas Cheer with Cindy Lou Who & the Grinch",
-      "url": "https://www.valenciatowncenter.com/event/47166-christmas-cheer-cindy-lou-and-the-grinch",
-      "start": "2026-12-19T10:00",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers",
-        "kids"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-12-16T03:43:55.914Z"
     },
     {
       "title": "Santa Clarita Shuffle Scavenger Hunt",
