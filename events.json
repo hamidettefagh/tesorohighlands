@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T23:00:10.834Z",
+  "generatedAt": "2026-12-20T04:57:42.342Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, the City of Santa Clarita calendar, the Performing Arts Center and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -331,20 +331,6 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Innovation Show Choir Performance",
-      "url": "https://www.valenciatowncenter.com/event/47249-innovation-show-choir-performance",
-      "start": "2026-12-19T16:00",
-      "venue": "Valencia Town Center",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids"
-      ],
-      "source": "Valencia Town Center",
-      "added": "2026-12-16T23:02:18.265Z"
     },
     {
       "title": "Celebrate Holiday Festivities with Holidays at Hart & Main Pop-Up Bar",
