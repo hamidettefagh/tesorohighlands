@@ -1,25 +1,8 @@
 {
-  "generatedAt": "2026-12-19T17:43:22.102Z",
+  "generatedAt": "2026-12-20T17:51:20.202Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
-    {
-      "title": "It's a Wonderful Life at Canyon Theatre Guild",
-      "url": "https://www.canyontheatre.org/its-a-wonderful-life",
-      "start": "2026-12-19T14:00",
-      "venue": "Canyon Theatre Guild, 24242 Main St",
-      "city": "Newhall",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Canyon Theatre Guild",
-      "added": "2026-12-19T17:43:22.101Z"
-    },
     {
       "title": "Santa Clarita Certified Farmers' Market",
       "url": "https://www.vccfm.org/santa-clarita",
@@ -29,81 +12,93 @@
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "teens",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
-      "via": "VCCFM",
+      "via": "VCCFM Santa Clarita",
       "added": "2026-12-19T17:43:22.101Z"
     },
     {
       "title": "Valencia FivePoint Farmers' Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
       "start": "2026-12-20T08:30",
-      "venue": "Valencia FivePoint",
+      "venue": "Valencia FivePoint Farmers' Market",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "teens",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-18T18:13:06.694Z"
+      "added": "2026-12-20T17:51:20.202Z"
     },
     {
-      "title": "It's a Wonderful Life at Canyon Theatre Guild",
+      "title": "Holidays at Gilchrist Farm",
+      "url": "https://www.gilchristfarm.com/",
+      "start": "2026-12-20T09:00",
+      "venue": "Gilchrist Farm",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Gilchrist Farm",
+      "added": "2026-12-20T17:51:20.202Z"
+    },
+    {
+      "title": "It's a Wonderful Life",
       "url": "https://www.canyontheatre.org/its-a-wonderful-life",
       "start": "2026-12-20T19:00",
-      "venue": "Canyon Theatre Guild, 24242 Main St",
+      "venue": "Canyon Theatre Guild",
       "city": "Newhall",
       "free": false,
-      "price": null,
+      "price": "$25",
       "audience": [
-        "kids",
+        "adults",
         "teens",
-        "adults"
+        "kids"
       ],
       "source": "Web (AI)",
       "via": "Canyon Theatre Guild",
-      "added": "2026-12-19T17:43:22.101Z"
+      "added": "2026-12-20T17:51:20.202Z"
     },
     {
-      "title": "It's a Wonderful Life at Canyon Theatre Guild",
+      "title": "It's a Wonderful Life",
       "url": "https://www.canyontheatre.org/its-a-wonderful-life",
       "start": "2026-12-21T19:00",
-      "venue": "Canyon Theatre Guild, 24242 Main St",
+      "venue": "Canyon Theatre Guild",
       "city": "Newhall",
       "free": false,
-      "price": null,
+      "price": "$25",
       "audience": [
-        "kids",
+        "adults",
         "teens",
-        "adults"
+        "kids"
       ],
       "source": "Web (AI)",
       "via": "Canyon Theatre Guild",
-      "added": "2026-12-19T17:43:22.101Z"
+      "added": "2026-12-20T17:51:20.202Z"
     },
     {
-      "title": "It's a Wonderful Life at Canyon Theatre Guild",
+      "title": "It's a Wonderful Life",
       "url": "https://www.canyontheatre.org/its-a-wonderful-life",
       "start": "2026-12-22T19:00",
-      "venue": "Canyon Theatre Guild, 24242 Main St",
+      "venue": "Canyon Theatre Guild",
       "city": "Newhall",
       "free": false,
-      "price": null,
+      "price": "$25",
       "audience": [
-        "kids",
+        "adults",
         "teens",
-        "adults"
+        "kids"
       ],
       "source": "Web (AI)",
       "via": "Canyon Theatre Guild",
-      "added": "2026-12-19T17:43:22.101Z"
+      "added": "2026-12-20T17:51:20.202Z"
     },
     {
       "title": "Canyon Country Farmers Market",
@@ -114,47 +109,28 @@
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "teens",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
       "added": "2026-12-18T18:13:06.694Z"
     },
     {
-      "title": "It's a Wonderful Life at Canyon Theatre Guild",
+      "title": "It's a Wonderful Life",
       "url": "https://www.canyontheatre.org/its-a-wonderful-life",
       "start": "2026-12-23T19:00",
-      "venue": "Canyon Theatre Guild, 24242 Main St",
+      "venue": "Canyon Theatre Guild",
       "city": "Newhall",
       "free": false,
-      "price": null,
+      "price": "$25",
       "audience": [
-        "kids",
+        "adults",
         "teens",
-        "adults"
+        "kids"
       ],
       "source": "Web (AI)",
       "via": "Canyon Theatre Guild",
-      "added": "2026-12-19T17:43:22.101Z"
-    },
-    {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2026-12-25T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-19T17:43:22.101Z"
+      "added": "2026-12-20T17:51:20.202Z"
     },
     {
       "title": "Santa Clarita Certified Farmers' Market",
@@ -165,30 +141,26 @@
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "teens",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
-      "via": "VCCFM",
+      "via": "VCCFM Santa Clarita",
       "added": "2026-12-19T17:43:22.101Z"
     },
     {
       "title": "Valencia FivePoint Farmers' Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
       "start": "2026-12-27T08:30",
-      "venue": "Valencia FivePoint",
+      "venue": "Valencia FivePoint Farmers' Market",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "teens",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-18T18:13:06.694Z"
+      "added": "2026-12-20T17:51:20.202Z"
     },
     {
       "title": "Canyon Country Farmers Market",
@@ -199,29 +171,149 @@
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "teens",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
       "added": "2026-12-18T18:13:06.694Z"
     },
     {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2027-01-01T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
+      "title": "Live Music at Lucky Luke Brewing",
+      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
+      "start": "2027-01-01T18:00",
+      "venue": "Lucky Luke Brewing",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
       "audience": [
-        "kids",
-        "teens",
-        "adults"
+        "adults",
+        "teens"
       ],
       "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-20T17:51:20.202Z"
+    },
+    {
+      "title": "Home Depot Kids Workshop: Claw Machine Bank",
+      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
+      "start": "2027-01-02T09:00",
+      "venue": "Home Depot, Newhall Ranch Rd",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids"
+      ],
+      "source": "Web (AI)",
+      "via": "Home Depot",
+      "added": "2026-12-20T17:51:20.202Z"
+    },
+    {
+      "title": "Saturday Storytime with the Author",
+      "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
+      "start": "2027-01-02T11:00",
+      "venue": "Barnes & Noble, Valencia Blvd",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "toddlers"
+      ],
+      "source": "Web (AI)",
+      "via": "Barnes & Noble Valencia",
+      "added": "2026-12-20T17:51:20.202Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-03T08:00",
+      "venue": "College of the Canyons Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM Santa Clarita",
+      "added": "2026-12-19T17:43:22.101Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-03T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-20T17:51:20.202Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-06T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-18T18:13:06.694Z"
+    },
+    {
+      "title": "Weekly Thursday Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
+      "start": "2027-01-07T15:00",
+      "venue": "Barnes & Noble, Valencia Blvd",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "toddlers"
+      ],
+      "source": "Web (AI)",
+      "via": "Barnes & Noble Valencia",
+      "added": "2026-12-20T17:51:20.202Z"
+    },
+    {
+      "title": "Live Music at Lucky Luke Brewing",
+      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
+      "start": "2027-01-08T18:00",
+      "venue": "Lucky Luke Brewing",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults",
+        "teens"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-20T17:51:20.202Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-10T08:00",
+      "venue": "College of the Canyons Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM Santa Clarita",
       "added": "2026-12-19T17:43:22.101Z"
     }
   ]
