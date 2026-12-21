@@ -89,17 +89,18 @@
     "date": "2026-12-21T06:00",
     "time": "From 6:00 AM",
     "place": "The Retreat",
-    "note": "Our new clubhouse opens to homeowners. The fitness center is open around the clock. The pool and spa stay closed until the County health permit is issued, and the ribbon-cutting will be in January.",
+    "note": "Our new clubhouse opens to homeowners. The fitness center is open around the clock, and the clubhouse, pavilion, fire pits and BBQ grills from 6 AM to 10 PM. The pool and spa stay closed for now, and the ribbon-cutting will be in January.",
     "url": "/hoa#notices",
-    "detailsLabel": "What’s open",
+    "detailsLabel": "What’s open, and when",
     "details": [
       ["Fitness center", "Open to homeowners 24 hours a day, seven days a week."],
-      ["Clubhouse", "Open to homeowners during its operating hours. The notice doesn’t list them."],
+      ["Clubhouse and pavilion", "6 AM to 10 PM, every day. The fire pits and BBQ grills keep the same hours."],
       ["Restrooms", "The ones outside the fenced pool area stay open around the clock."],
-      ["Pool and spa", "The whole fenced area stays closed until the County Public Health permit is issued."],
+      ["Pool and spa", "Closed until the approvals are in. The association will announce the opening."],
+      ["Private events", "Homeowners will be able to rent the clubhouse or the pavilion, in March 2027 at the earliest."],
       ["Ribbon-cutting", "In January, with details to follow."]
     ],
-    "host": "From the association’s Dec 17 notice to residents. This site only shares it."
+    "host": "From the association’s Dec 17 and Dec 18 notices to residents. This site only shares them."
   },
   {
     "title": "Wine Down Wednesdays",

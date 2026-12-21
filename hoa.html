@@ -104,6 +104,8 @@
   .openlist .st.wait{background:var(--cau-bg);color:var(--cau-fg);border-color:var(--cau-line);}
   .openlist .why{grid-column:1 / -1;font-size:12.5px;color:var(--ink-2);line-height:1.5;}
   .notice .nmore{font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0;padding-top:11px;border-top:1px solid var(--line-2);}
+  .notice .nmore + .nmore{margin-top:11px;}
+  .notice .nmore b{color:var(--ink);font-weight:620;}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
   @media (max-width:520px){.links{grid-template-columns:1fr;}}
   .links a{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;font-size:13px;color:var(--ink);
@@ -152,29 +154,32 @@
 
     <!-- Notices the association sends every resident, summarized by us, newest first.
          Keep it plainly a summary (the note under the card). Leave out the manager's name
-         and anything about locks, doors or fobs: that stays in the association's email. -->
+         and anything about locks, doors, fobs or alarms: that stays in the association's own notice. -->
     <section id="notices">
       <div class="sechead"><h2>What the HOA announced</h2><div class="line"></div></div>
       <article class="card pad notice">
-        <p class="nwhen"><time datetime="2026-12-17">December 17, 2026</time></p>
+        <p class="nwhen"><time datetime="2026-12-18">December 18, 2026</time>, revising the December&nbsp;17 notice</p>
         <h3 id="retreatHead">The Retreat opens Monday, Dec&nbsp;21 at 6&nbsp;AM</h3>
-        <p class="nlead" id="retreatLead">From Monday, here is what homeowners can use.</p>
+        <p class="nlead" id="retreatLead">From Monday, here is what homeowners can use, and when.</p>
         <script>
           // Once the doors are open, say so.
           if (Date.now() >= Date.parse("2026-12-21T06:00:00-08:00")) {
             document.getElementById("retreatHead").textContent = "The Retreat opened Monday, Dec\u00a021";
-            document.getElementById("retreatLead").textContent = "Here is what homeowners can use.";
+            document.getElementById("retreatLead").textContent = "Here is what homeowners can use, and when.";
           }
         </script>
         <ul class="openlist">
           <li><span class="pl">Fitness center</span><span class="st">Open 24 hours</span><span class="why">For homeowners, seven days a week.</span></li>
-          <li><span class="pl">Clubhouse</span><span class="st set">Set hours</span><span class="why">Open to homeowners during its operating hours. The notice doesn't list them.</span></li>
           <li><span class="pl">Outside restrooms</span><span class="st">Open 24 hours</span><span class="why">The ones outside the fenced pool area.</span></li>
-          <li><span class="pl">Pool and spa</span><span class="st wait">Closed for now</span><span class="why">The whole fenced area stays closed until the County Public Health permit is issued.</span></li>
+          <li><span class="pl">Clubhouse and pavilion</span><span class="st set">6&nbsp;AM – 10&nbsp;PM</span><span class="why">Every day, all year. The fire pits and BBQ grills keep the same hours.</span></li>
+          <li><span class="pl">Pool and spa</span><span class="st wait">Closed for now</span><span class="why">Closed until the approvals are in. The association will announce the opening.</span></li>
         </ul>
-        <p class="nmore">The ribbon-cutting will be in January, with details to follow.</p>
+        <p class="nmore"><b>After 10&nbsp;PM.</b> Only the fitness center and the outside restrooms stay open. The association asks homeowners not to go into the other areas.</p>
+        <p class="nmore"><b>When the pool opens.</b> Planned hours are 7&nbsp;AM to 5&nbsp;PM from October through April, and 6&nbsp;AM to 8&nbsp;PM from May through September. The pool will be heated from May through September, and the spa all year.</p>
+        <p class="nmore"><b>Private events.</b> Homeowners will be able to rent the clubhouse or the pavilion, in March 2027 at the earliest. The new management company will send the reservation steps, prices and deposits once they are set.</p>
+        <p class="nmore"><b>Ribbon-cutting.</b> In January, with details to follow.</p>
       </article>
-      <div class="note">Our summary of the association's email to residents. For after-hours access, go by the email itself. Questions go to the management company.</div>
+      <div class="note">Our summary of the association's Dec 17 and Dec 18 notices to residents. For after-hours access, go by the notices themselves. Questions go to the management company.</div>
     </section>
 
     <section id="docs">
