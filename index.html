@@ -108,6 +108,32 @@
     </div>
     <div class="asof"><span class="livedot"></span><span id="asof">checking live data…</span></div>
 
+    <!-- The Retreat while it is new: what is open and when, the way a sign on the door would
+         list it. The full summary of the association's notices is at /hoa#notices; keep the
+         two in step. It takes itself down after January 2027 (the ribbon-cutting month). -->
+    <section class="rtcard" id="rtCard" aria-labelledby="rtHead">
+      <span class="rtnew">New</span>
+      <h2 id="rtHead">The Retreat is open</h2>
+      <p class="rtlead" id="rtLead">Our new clubhouse opened Monday, Dec&nbsp;21. Here is what homeowners can use.</p>
+      <ul class="rthours">
+        <li><span class="rp">Fitness center</span><span class="rh">Open 24 hours</span></li>
+        <li><span class="rp">Clubhouse and pavilion</span><span class="rh">6&nbsp;AM – 10&nbsp;PM</span></li>
+        <li><span class="rp">Pool and spa</span><span class="rh off">Closed for now</span></li>
+      </ul>
+      <a class="rtmore" href="/hoa#notices">Hours, pool plans and private rentals</a>
+      <script>
+        (function () {
+          var now = Date.now();
+          // Until the doors open, say when.
+          if (now < Date.parse("2026-12-21T06:00:00-08:00")) {
+            document.getElementById("rtHead").textContent = "The Retreat opens today at 6\u00a0AM";
+            document.getElementById("rtLead").textContent = "Our new clubhouse opens this morning. Here is what homeowners can use.";
+          }
+          if (now >= Date.parse("2027-02-01T00:00:00-08:00")) document.getElementById("rtCard").hidden = true;
+        })();
+      </script>
+    </section>
+
     <a class="tcell season" id="treatLink" href="/treats" hidden>
       <span class="tico">🎃</span><span class="tlab">Halloween treat map</span>
       <span class="tval"><b>See which houses are handing out treats</b>, or add yours. Neighbors only: the code is in the community WhatsApp group.</span>

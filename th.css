@@ -306,6 +306,25 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
 .holdoor .hd{flex:1;min-width:0;}
 .holdoor b{display:block;font-family:var(--font-head);font-size:16.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;}
 .holdoor .hd span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.9);}
+/* Home's highlight for The Retreat while it is new. It reads like the sign on a door: the
+   place, a dotted leader, its hours. A plain surface card on purpose: green, amber and red
+   stay reserved for safety status on this page, so the words say open and closed. The link
+   at the bottom stretches over the card, so a tap anywhere opens the full notice. */
+.rtcard{position:relative;margin-top:12px;padding:15px 16px 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:border-color .15s;}
+.rtcard:hover{border-color:var(--muted);}
+.rtcard .rtnew{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:4px 9px;border-radius:999px;background:var(--accent);color:var(--on-accent);}
+.rtcard h2{font-family:var(--font-head);font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);margin:9px 0 3px;text-wrap:balance;}
+.rtcard .rtlead{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin:0 0 7px;}
+.rthours{list-style:none;margin:0;padding:0 0 6px;}
+.rthours li{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:14px;line-height:1.35;}
+.rthours li::after{content:"";order:1;flex:1;min-width:10px;border-bottom:2px dotted var(--neu-line);transform:translateY(-4px);}
+.rthours .rp{order:0;min-width:0;font-weight:620;color:var(--ink);}
+.rthours .rh{order:2;flex:none;font-weight:680;color:var(--ink);white-space:nowrap;}
+.rthours .rh.off{font-weight:600;color:var(--ink-2);}
+.rtcard .rtmore{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-top:1px solid var(--line-2);font-size:13.5px;font-weight:640;color:var(--ink);text-decoration:none;}
+.rtcard .rtmore::before{content:"";position:absolute;inset:0;border-radius:var(--radius);}
+.rtcard .rtmore::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg);}
+@media(max-width:359px){.rtcard{padding-left:14px;padding-right:14px;} .rthours li{font-size:13px;gap:6px;}}
 
 /* ---- Tap targets: the 40px floor this file promises, actually applied ----
    Measured 2026-09-20: 11-21 controls per page came in under it, five under
