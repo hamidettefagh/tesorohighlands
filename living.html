@@ -34,17 +34,30 @@
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/th.css" />
 <style>
-  .jumpnav{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:14px 0 4px;-webkit-overflow-scrolling:touch;}
-  .jumpnav::-webkit-scrollbar{display:none;}
-  .jumpnav a{flex:none;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--surface);
-    border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap;}
-  .jumpnav a:hover{border-color:var(--muted);color:var(--ink);}
-  section[id]{scroll-margin-top:64px;}
-  .sechead{display:flex;align-items:center;gap:8px;margin:26px 2px 8px;}
-  .sechead h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0;font-weight:680;}
-  .sechead .line{flex:1;height:1px;background:var(--line);}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;box-shadow:var(--shadow);}
-  .card.pad{padding:15px 16px;}
+  /* ---- A directory (2026-12-21) ----
+     This page was nine sections laid end to end, 9.4 screens on a phone, under a row of
+     nine jump links. It now opens as a list of the nine: each row names a section and
+     what is in it, and opens on a tap. A link to a section (/living#pros), or to a fold
+     inside one (/living#warranty), opens it: see nav.js. More than one can be open. */
+  .dirlist{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .dir{border-top:1px solid var(--line);}
+  .dir:first-child{border-top:0;}
+  .dir > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 16px;column-gap:13px;align-items:center;min-height:68px;padding:13px 16px;}
+  .dir > summary::-webkit-details-marker{display:none;}
+  .dir > summary .dico{grid-row:1 / span 2;width:40px;height:40px;border-radius:12px;background:var(--neu-bg);border:1px solid var(--neu-line);display:grid;place-items:center;font-size:20px;color:var(--ink);}
+  .dir > summary h2{grid-column:2;align-self:end;margin:0;font-family:var(--font-head);font-size:16.5px;font-weight:700;letter-spacing:-0.01em;line-height:1.25;color:var(--ink);}
+  .dir > summary .dsub{grid-column:2;align-self:start;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--ink-2);}
+  /* The arrow: down when closed, up when open. */
+  .dir > summary::after{content:"";grid-column:3;grid-row:1 / span 2;justify-self:center;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-3px) rotate(45deg);transition:transform .15s ease;}
+  .dir[open] > summary::after{transform:translateY(2px) rotate(-135deg);}
+  @media (prefers-reduced-motion:reduce){.dir > summary::after{transition:none;}}
+  .dir > summary:hover .dico{border-color:var(--muted);}
+  .dir > summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:14px;}
+  .dir[open] > summary{background:var(--bg);border-bottom:1px solid var(--line);}
+  .dbody{padding:8px 16px 18px;}
+  /* Inside an open row the old cards are plain blocks: the list is the one surface. */
+  .card{padding:0;}
+  .card.pad{padding:6px 0 0;}
   .card + .card{margin-top:12px;}
   .svc{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line-2);}
   .svc:first-child{border-top:0;}
@@ -90,8 +103,6 @@
 .svc .nm .protag{font-size:11px;}
 /* A link that is a row's whole detail line is a tap target, not a word in a sentence. */
 .svc .dt a.tap{display:inline-flex;align-items:center;min-height:40px;}
-/* A fold with an id can be linked to (/living#warranty); the script at the foot opens it. */
-.fold[id]{scroll-margin-top:64px;}
 </style>
 </head>
 <body class="th">
@@ -101,20 +112,10 @@
       <p>The practical stuff — utilities, trash days, schools, and the fire-zone details that are a pain to hunt down.</p>
     </div>
 
-    <nav class="jumpnav" aria-label="Jump to a section">
-      <a href="#setup"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-sparkles"/></svg> New here</a>
-      <a href="#amenities"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-volleyball"/></svg> Amenities</a>
-      <a href="#pros"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wrench"/></svg> Local pros</a>
-      <a href="#utilities"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-plug"/></svg> Utilities</a>
-      <a href="#trash"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-recycle"/></svg> Trash</a>
-      <a href="#schools"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-graduation-cap"/></svg> Schools</a>
-      <a href="#health"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-hospital"/></svg> Health</a>
-      <a href="#fire"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-flame"/></svg> Fire &amp; insurance</a>
-      <a href="#city"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-landmark"/></svg> City</a>
-    </nav>
-
-    <section id="setup">
-      <div class="sechead"><h2>New here? Start here</h2><div class="line"></div></div>
+    <div class="dirlist">
+    <details class="dir" id="setup">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-sparkles"/></svg></span><h2>New here? Start here</h2><span class="dsub">A checklist, landscaping, warranty</span></summary>
+      <div class="dbody">
       <div class="card pad">
         <ul class="clist">
           <li><b>Set up your utilities</b> — water, power, gas, and trash. Numbers and links are just below.</li>
@@ -139,10 +140,12 @@
           </ul>
         </details>
       </div>
-    </section>
+      </div>
+    </details>
 
-    <section id="amenities">
-      <div class="sechead"><h2>Community amenities</h2><div class="line"></div></div>
+    <details class="dir" id="amenities">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-volleyball"/></svg></span><h2>Community amenities</h2><span class="dsub">The Retreat, courts, trails, parks</span></summary>
+      <div class="dbody">
       <div class="card">
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-door-open"/></svg></span><div class="bd"><div class="nm">The Retreat, our clubhouse</div><div class="dt">For all ages, with a fitness center, a pavilion, fire pits, BBQ grills, and a pool and spa. <span id="retreatOpen">Opens Monday, Dec 21 at 6 AM.</span><script>if (Date.now() >= Date.parse("2026-12-21T06:00:00-08:00")) document.getElementById("retreatOpen").textContent = "Open since Monday, Dec 21.";</script> The fitness center is open to homeowners around the clock, and the clubhouse, pavilion, fire pits and grills from 6&nbsp;AM to 10&nbsp;PM. The pool and spa stay closed for now. Wine Down Wednesdays there from Dec 23 (see <a href="/events#community">Events</a>), and the ribbon-cutting will be in January. <a href="/hoa#notices">Hours, pool plans and private rentals</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-waves"/></svg></span><div class="bd"><div class="nm">The Oasis <span class="protag">55+ Villas only</span></div><div class="dt">The Villas' own clubhouse: a pool, a fitness center, a putting green and a BBQ area.</div></div></div>
@@ -151,10 +154,12 @@
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-leaf"/></svg></span><div class="bd"><div class="nm">Gardens Park</div><div class="dt">On Avenida Sierra Madre, below the water tanks. Two large shaded pergolas and electric grills. The association's map calls it The Gardens.</div></div></div>
       </div>
       <div class="note">From the association's website and <a href="https://www.lennar.com/new-homes/california/los-angeles-ventura-county/santa-clarita/tesoro-highlands/amenities" target="_blank" rel="noopener">Lennar's amenities page ↗</a>, checked Dec 13, 2026. The Retreat is from the association's Dec 17 and Dec 18 notices, and the trail map is adapted from its community amenities map of June 8, 2026. Something missing or wrong? Say so in the community group chat.</div>
-    </section>
+      </div>
+    </details>
 
-    <section id="pros">
-      <div class="sechead"><h2>Local pros</h2><div class="line"></div></div>
+    <details class="dir" id="pros">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wrench"/></svg></span><h2>Local pros</h2><span class="dsub">Businesses neighbors have used</span></summary>
+      <div class="dbody">
       <div class="note" style="margin:0 2px 10px">Local businesses neighbors have used and passed along. Nobody here has vetted them, so get your own quotes. California requires a contractor's license for any job of $1,000 or more: <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" target="_blank" rel="noopener">check a license at CSLB ↗</a></div>
       <div class="card">
         <div class="svc">
@@ -177,10 +182,12 @@
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-heater"/></svg></span><div class="bd"><div class="nm">Save A Lot <span class="protag">Water heaters</span></div><div class="dt">Yearly service for tankless water heaters, based in Castaic. One neighbor pays $229 for it (Dec 2026). <a href="https://www.thumbtack.com/ca/castaic/water-heater-installation/save-lot-water-heaters/service/411553895300464642" target="_blank" rel="noopener">Thumbtack profile ↗</a></div></div></div>
       </div>
       <div class="note">Neighbors are still asking for a roofer, a gardener, an electrician and a handyman. Know a good one? Share them in the community group chat and they'll show up here.</div>
-    </section>
+      </div>
+    </details>
 
-    <section id="utilities">
-      <div class="sechead"><h2>Utilities</h2><div class="line"></div></div>
+    <details class="dir" id="utilities">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-plug"/></svg></span><h2>Utilities</h2><span class="dsub">Water, power, gas, trash, internet</span></summary>
+      <div class="dbody">
       <div class="card">
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-droplet"/></svg></span><div class="bd"><div class="nm">Water — SCV Water</div><div class="dt">The regional water agency (formerly Valencia Water). <a href="https://www.yourscvwater.com/" target="_blank" rel="noopener">yourscvwater.com ↗</a> · Customer service <a href="tel:+16612940828">(661) 294-0828</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-zap"/></svg></span><div class="bd"><div class="nm">Electricity — Southern California Edison (SCE)</div><div class="dt"><a href="https://www.sce.com/" target="_blank" rel="noopener">sce.com ↗</a> · <a href="https://www.sce.com/outages-safety/outage-center/check-outage-status" target="_blank" rel="noopener">Outage &amp; PSPS map ↗</a> · <a href="/fire#outageCard">Outage tips for solar and battery homes</a></div></div></div>
@@ -189,10 +196,12 @@
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wifi"/></svg></span><div class="bd"><div class="nm">Internet, TV &amp; cell signal</div><div class="dt">AT&amp;T Fiber is what neighbors here have. Spectrum wasn't offering service yet when neighbors checked in October 2026, so check your address with each. Cell signal is weak at many homes (neighbors on T-Mobile and Verizon both say so), so turn on Wi-Fi calling in your phone's settings.</div></div></div>
       </div>
       <div class="callout">📞 <b>Power out, smell gas, flooding, or a tree down?</b> The 24/7 numbers are in one tap-to-call list: <a href="/fire#call" style="color:inherit;font-weight:680">Who to call →</a></div>
-    </section>
+      </div>
+    </details>
 
-    <section id="trash">
-      <div class="sechead"><h2>Trash, recycling &amp; big stuff</h2><div class="line"></div></div>
+    <details class="dir" id="trash">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-recycle"/></svg></span><h2>Trash, recycling &amp; big stuff</h2><span class="dsub"><span id="trashSub">Tuesdays. Holiday weeks, bulky pickup</span></span></summary>
+      <div class="dbody">
       <div class="card pad">
         <ul class="clist">
           <li><b>Trash day is Tuesday.</b> All three carts go out together: trash, recycling, and organics (yard trimmings and food scraps). Out by 6 a.m., back in that evening. <span class="nextpick" id="trashNext"></span></li>
@@ -218,19 +227,23 @@
         </ul>
         </details>
       </div>
-    </section>
+      </div>
+    </details>
 
-    <section id="schools">
-      <div class="sechead"><h2>Schools</h2><div class="line"></div></div>
+    <details class="dir" id="schools">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-graduation-cap"/></svg></span><h2>Schools</h2><span class="dsub">Which schools are ours</span></summary>
+      <div class="dbody">
       <div class="card">
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-backpack"/></svg></span><div class="bd"><div class="nm">Elementary (TK–6) — Saugus Union School District</div><div class="dt">Our neighborhood school is Tesoro del Valle Elementary, 29171 N. Bernardo Way, right below us · <a href="tel:+16612945380">(661) 294-5380</a> · <a href="https://tesorodelvalle.saugususd.org/" target="_blank" rel="noopener">tesorodelvalle.saugususd.org ↗</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-graduation-cap"/></svg></span><div class="bd"><div class="nm">Junior high &amp; high (7–12) — Wm. S. Hart Union HSD</div><div class="dt">Tesoro del Valle kids roll over to Rio Norte Junior High, and Rio Norte feeds Valencia High School. <a href="https://www.hartdistrict.org/apps/pages/attendance-boundaries" target="_blank" rel="noopener">Hart District matriculation list ↗</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-map-pin"/></svg></span><div class="bd"><div class="nm">Not sure which school is yours?</div><div class="dt">Attendance areas go by exact address and can change. Run your address through the Hart District's <a href="https://www.hartdistrict.org/apps/pages/attendance-boundaries" target="_blank" rel="noopener">School Site Locator ↗</a>, or call Student Services at <a href="tel:+16612590033">(661) 259-0033</a>, before you count on a campus.</div></div></div>
       </div>
-    </section>
+      </div>
+    </details>
 
-    <section id="health">
-      <div class="sechead"><h2>Health &amp; emergency near us</h2><div class="line"></div></div>
+    <details class="dir" id="health">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-hospital"/></svg></span><h2>Health &amp; emergency near us</h2><span class="dsub">Hospital, urgent care, Sheriff</span></summary>
+      <div class="dbody">
       <div class="card">
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-hospital"/></svg></span><div class="bd"><div class="nm">Henry Mayo Newhall Hospital — ER, open 24/7</div><div class="dt">Our valley's hospital. 23845 McBean Pkwy, Valencia · <a href="tel:+16612002000">(661) 200-2000</a> · <a href="https://www.henrymayo.com/medical-services/emergency/" target="_blank" rel="noopener">henrymayo.com ↗</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-stethoscope"/></svg></span><div class="bd"><div class="nm">Henry Mayo Urgent Care</div><div class="dt">For non-emergencies. 23929 McBean Pkwy, #102 · <a href="tel:+16612002500">(661) 200-2500</a> · <a href="https://www.henrymayo.com/medical-services/urgent-care/" target="_blank" rel="noopener">hours &amp; wait times ↗</a></div></div></div>
@@ -238,10 +251,12 @@
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-paw-print"/></svg></span><div class="bd"><div class="nm">Bats &amp; rabies — never touch a bat</div><div class="dt">Most of LA County&#39;s rabid bats turn up in the Santa Clarita Valley. <b>Found one?</b> Keep people and pets away, cover it with a box if you safely can so it can be tested, and call LA County Animal Care, 24/7, <a class="em" href="tel:+16619404191">(661) 940-4191</a>. <b>Woke up with a bat in the room,</b> or found one near a sleeping child or pet? Call your doctor or Public Health right away: bat bites can be too small to notice. <a href="https://ph.lacounty.gov/rabies" target="_blank" rel="noopener">Public Health: rabies ↗</a></div></div></div>
         <div class="svc"><span class="ic"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-siren"/></svg></span><div class="bd"><div class="nm">Life-threatening emergency</div><div class="dt"><b>Call 911.</b> For live fire, smoke, air quality, and evacuation status, see the <a href="/fire">Fire &amp; Emergency</a> page.</div></div></div>
       </div>
-    </section>
+      </div>
+    </details>
 
-    <section id="fire">
-      <div class="sechead"><h2>Living in a fire zone — staying insured</h2><div class="line"></div></div>
+    <details class="dir" id="fire">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-flame"/></svg></span><h2>Fire zone and insurance</h2><span class="dsub">Hazard maps, hardening, the FAIR Plan</span></summary>
+      <div class="dbody">
       <div class="card pad">
         <ul class="clist">
           <li><b>We're in high fire-hazard country.</b> CAL FIRE maps much of the Santa Clarita Valley — including around Tesoro Highlands — as high or very-high fire hazard. Check your parcel: <a href="https://osfm.fire.ca.gov/what-we-do/community-wildfire-preparedness-and-mitigation/fire-hazard-severity-zones/" target="_blank" rel="noopener">CAL FIRE hazard-zone map ↗</a>.</li>
@@ -253,31 +268,27 @@
         <div class="callout">💡 <b>A community win worth chasing:</b> if Tesoro Highlands earns <a href="https://www.nfpa.org/education-and-research/wildfire/firewise-usa" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Firewise USA ↗</a> recognition, many insurers apply a <b>5–15% premium discount</b> to every home in the neighborhood — and it builds directly on the brush-clearance work. One for the HOA agenda.</div>
         <div class="note">General resources, not insurance advice — talk to a licensed agent about your own policy.</div>
       </div>
-    </section>
+      </div>
+    </details>
 
-    <section id="city">
-      <div class="sechead"><h2>City services &amp; getting around</h2><div class="line"></div></div>
+    <details class="dir" id="city">
+      <summary><span class="dico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-landmark"/></svg></span><h2>City services &amp; getting around</h2><span class="dsub">City Hall, library, Metrolink, buses</span></summary>
+      <div class="dbody">
       <div class="links">
         <a href="https://santaclarita.gov/" target="_blank" rel="noopener">City services &amp; report a problem <span>santaclarita.gov ↗</span></a>
         <a href="https://santaclarita.librarycalendar.com/" target="_blank" rel="noopener">Library branches &amp; programs <span>SC Public Library ↗</span></a>
         <a href="https://www.metrolinktrains.com/" target="_blank" rel="noopener">Commuter rail (Santa Clarita line) <span>Metrolink ↗</span></a>
         <a href="https://santaclaritatransit.com/" target="_blank" rel="noopener">Local buses &amp; commuter routes <span>Santa Clarita Transit ↗</span></a>
       </div>
-    </section>
+      </div>
+    </details>
+    </div>
 
   </main>
     <footer class="thfoot"><p><b>Run by neighbors, not the HOA.</b> <a href="/about">About and terms</a></p></footer>
   <script src="/trash.js?v=1"></script>
   <script>
-  // A link to a folded section (/living#warranty) opens it.
-  (function () {
-    function openLinked() {
-      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-      if (el && el.tagName === "DETAILS") el.open = true;
-    }
-    openLinked(); window.addEventListener("hashchange", openLinked);
-  })();
-  // Trash section: next pickup + the coming six holidays, from trash.js.
+  // Trash: the next pickup (on the row itself and inside it) and the coming six holidays, from trash.js.
   (function () {
     var T = window.tesoroTrash; if (!T) return;
     var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -288,6 +299,8 @@
       el.innerHTML = "Next pickup: <b>" + esc(T.fmt(p.date)) + "</b>" + (isToday ? " (today)" : "") +
         (p.delayed ? " — a day late for " + esc(p.holiday) + "." : ".");
     }
+    var sub = document.getElementById("trashSub");
+    if (sub) sub.textContent = "Next pickup: " + T.fmt(p.date) + (isToday ? " (today)" : p.delayed ? ", a day late" : "");
     var rows = document.getElementById("holRows");
     if (rows) {
       var y = T.today().getFullYear();

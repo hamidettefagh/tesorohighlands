@@ -183,7 +183,7 @@ const living = fs.readFileSync(path.join(ROOT, "living.html"), "utf8");
 const weatherSrc = fs.readFileSync(path.join(ROOT, "weather.html"), "utf8");
 const between = (s, from, to) => { const i = s.indexOf(from); if (i < 0) return ""; const j = s.indexOf(to, i); return j < 0 ? s.slice(i) : s.slice(i, j); };
 const calls = [...between(src, 'id="call"', 'id="sources"').matchAll(/href="tel:([+\d]+)"/g)].map(m => m[1]);
-const others = { "the Weather storm card": between(weatherSrc, 'id="storms"', "</section>"), "Living Here's utilities": between(living, 'id="utilities"', "</section>") };
+const others = { "the Weather storm card": between(weatherSrc, 'id="storms"', "</section>"), "Living Here's utilities": between(living, 'id="utilities"', 'id="trash"') };   // a row of the page's list since 2026-12-21; Trash is the next row
 if (calls.length < 8 || !calls.includes("911")) { failed++; console.log("FAIL the Who to call list lost numbers: " + calls.join(", ")); }
 else console.log("ok   the Who to call list has " + calls.length + " numbers, 911 first");
 for (const [where, html] of Object.entries(others)) {
