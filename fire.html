@@ -200,30 +200,34 @@
   .smokeline.away { background:var(--ok-bg); color:var(--ok-fg); border:1px solid var(--ok-line); }
   .smokeline.calm { background:var(--neu-bg); color:var(--neu-fg); border:1px solid var(--neu-line); }
 
-  /* go-bag checklist — compact tappable chips */
+  /* Go-bag checklist. Folded since 2026-12-21, so each row now says what goes into it
+     (that used to sit behind a second "What goes into each one?" toggle). */
   .checkgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   @media (max-width:520px){ .checkgrid { grid-template-columns:1fr; } }
-  .chk { display:flex; align-items:center; gap:9px; padding:9px 11px; border:1px solid var(--line);
+  .chk { display:flex; align-items:flex-start; gap:10px; padding:11px 12px; border:1px solid var(--line);
     border-radius:11px; cursor:pointer; background:var(--bg); user-select:none;
     transition:border-color .12s, background .12s, transform .05s; }
   .chk:hover { border-color:var(--muted); }
   .chk:active { transform:scale(.985); }
   .chk.done { background:var(--ok-bg); border-color:var(--ok-line); }
-  .chk .em { font-size:16px; flex:none; }
-  .chk .t { font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.25; }
+  .chk .em { font-size:17px; flex:none; line-height:1.3; }
+  .chk .t { min-width:0; font-size:15px; font-weight:640; color:var(--ink); line-height:1.3; }
+  .chk .t .d { display:block; margin-top:2px; font-size:13.5px; font-weight:400; color:var(--ink-2); line-height:1.45; }
   .chk.done .t { color:var(--ok-fg); }
-  .chk .tick { margin-left:auto; flex:none; width:18px; height:18px; border-radius:50%;
-    border:1.5px solid var(--line); display:grid; place-items:center; font-size:12.5px; color:transparent; }
+  .chk .tick { margin-left:auto; flex:none; width:22px; height:22px; border-radius:50%;
+    border:1.5px solid var(--muted); display:grid; place-items:center; font-size:13px; color:transparent; }
   .chk.done .tick { background:var(--ok-fg); border-color:var(--ok-fg); color:var(--surface); }
-  .chkmore { margin-top:12px; }
-  .chkmore summary { list-style:none; cursor:pointer; font-size:12.5px; color:var(--muted); font-weight:560; }
-  .chkmore summary::-webkit-details-marker { display:none; }
-  .chkmore summary::after { content:" ▾"; }
-  .chkmore[open] summary::after { content:" ▴"; }
-  .chkmore ul { margin:8px 0 0; padding-left:18px; }
-  .chkmore li { font-size:12.5px; color:var(--ink-2); line-height:1.55; margin-bottom:6px; }
-  .chkmore li b { color:var(--ink); font-weight:620; }
   .prog { height:7px; background:var(--line); border-radius:999px; overflow:hidden; margin:4px 0 14px; }
+  /* How many are done, beside the title while the list is folded. */
+  .pbcount { margin-left:6px; font-size:13.5px; font-weight:500; color:var(--muted); white-space:nowrap; }
+  .playbook > .q { margin-top:8px; }
+  /* The week ahead, folded 2026-12-21: its verdict stays in view under the title, and the
+     day-by-day table opens on a tap, or by itself when a risky day is in the forecast. */
+  .owfold summary { flex-wrap:wrap; }
+  .owfold .owsay { flex:1 0 100%; }
+  .owfold .owsay .note { display:block; margin-top:6px; }
+  .owcalm { display:block; font-size:13.5px; color:var(--ink-2); line-height:1.45; }
+  .owcalm b { color:var(--ink); font-weight:620; }
   .prog i { display:block; height:100%; background:var(--ok-fg); transition:width .3s; }
 
   .routes { display:flex; flex-direction:column; gap:8px; }
@@ -373,7 +377,7 @@ footer{font-size:12.5px;}
 /* Both only render when there is something to report, so neither capture measured them. */
 #quakeList .fs a{display:inline-flex;align-items:center;min-height:40px;}
 .card .detail:empty{display:none;}
-.playbook summary,.how summary,.chkmore summary{min-height:40px;display:flex;align-items:center;}
+.playbook summary,.how summary{min-height:40px;display:flex;align-items:center;}
 /* Leaflet controls follow the theme; the vendored CSS hard-codes white. */
 .leaflet-bar a,.leaflet-bar a:hover{background:var(--surface);color:var(--ink);border-bottom-color:var(--line);}
 .leaflet-touch .leaflet-bar a,.leaflet-bar a{width:40px;height:40px;line-height:40px;}
@@ -441,25 +445,19 @@ footer{font-size:12.5px;}
    the skeleton leaves out the advice box and the power card rather than drawing
    two boxes that are about to vanish. They are back the moment render() runs. */
 .wrap:has(#fireList > .skel) :is(#airAdvice,#airAdviceNote,#powerCard){display:none;}
-.wrap:has(#fireList > .skel) #owGrid{min-height:269px;}
 .wrap:has(#fireList > .skel) #owNote{min-height:58px;}
 .wrap:has(#fireList > .skel) #evacCard .verdict{min-height:70px;}
 .wrap:has(#fireList > .skel) #evacDetail:empty{display:block;min-height:86px;}
 /* The legend is written by the map's own script, on its own schedule: held until it has its coloured key. */
 #mapLegend:not(:has(*)){min-height:96px;}
 @media (max-width:380px){#mapLegend:not(:has(*)){min-height:114px;}}
-/* The go-bag list is drawn by a script at the end of the page; on a slow connection
-   the page can paint before that script arrives. */
-#checklist:empty{min-height:505px;}
 @media (min-width:521px){
   .wrap:has(#fireList > .skel) #fireList{min-height:58px;}
   .wrap:has(#fireList > .skel) #owNote{min-height:40px;}
   .wrap:has(#fireList > .skel) #evacCard .verdict{min-height:46px;}
   .wrap:has(#fireList > .skel) #evacDetail:empty{min-height:49px;}
   #mapLegend:not(:has(*)){min-height:77px;}
-  #checklist:empty{min-height:300px;}
 }
-@media (min-width:561px){.wrap:has(#fireList > .skel) #owGrid{min-height:205px;}}
 </style>
 </head>
 <body>
@@ -645,12 +643,12 @@ footer{font-size:12.5px;}
     </div>
 
     <!-- 7-DAY OUTLOOK -->
-    <div class="card" id="owCard">
-      <h3>Next 7 days — fire weather <span class="cardtag pill live">Live</span></h3>
+    <details class="card playbook owfold" id="owCard">
+      <summary><span class="pbtitle"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-calendar-days"/></svg> Next 7 days — fire weather</span><span class="pbhint">tap to open</span>
+        <span class="owsay" id="owNote"><span class="skel">Checking the week ahead…</span></span></summary>
       <div class="q">Spot Santa Ana setups before they arrive — peak wind, gusts, and how dry the air gets each day</div>
       <div class="owgrid" id="owGrid"><div class="skel">Loading forecast…</div></div>
-      <div id="owNote"></div>
-    </div>
+    </details>
   </div>
 
   <!-- FIRE MAP -->
@@ -674,12 +672,12 @@ footer{font-size:12.5px;}
     </div>
     <div class="detail" id="evacDetail"></div>
   </div>
-  <div class="card" style="margin-top:12px">
-    <h3>Your go-bag <span class="cardtag" id="progPct" style="font-size:12.5px;color:var(--muted);font-weight:600">0%</span></h3>
+  <details class="card playbook" id="gobag" style="margin-top:12px">
+    <summary><span class="pbtitle"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-backpack"/></svg> Your go-bag <span class="pbcount" id="progPct"></span></span><span class="pbhint">tap to open</span></summary>
     <div class="q">Tap what's done — saved on this device. Do it once now, not during a fire.</div>
     <div class="prog"><i id="progBar" style="width:0"></i></div>
     <div id="checklist"></div>
-  </div>
+  </details>
   <div class="card" style="margin-top:12px">
     <h3>If you get the order — leave early</h3>
     <div class="q">Suggested routes out of Tesoro Highlands. Our evacuation zone is SCL-REYESADOBE.</div>
@@ -1588,7 +1586,12 @@ function render(){
     : v.evac.shelter ? "Stay inside"
     : (evLvl===0 ? "No — no orders or warnings for our zone" : evLvl===1 ? "Get ready now" : "Leave now");
   $("#evacTxt").innerHTML = `<strong>${evTitle}</strong><span>${v.evac.zone}</span>`;
-  placeEvacBlock(!!(v.evac && !v.evac.unknown && v.evac.lvl >= 1 && !v.evac.shelter));
+  const leaving = !!(v.evac && !v.evac.unknown && v.evac.lvl >= 1 && !v.evac.shelter);
+  placeEvacBlock(leaving);
+  // With a warning or an order on our zone the go-bag list is open: nobody should have to
+  // look for it. Once only, so closing it sticks.
+  const bag = $("#gobag");
+  if(bag && leaving && !bag.dataset.auto){ bag.dataset.auto = "1"; bag.open = true; }
   $("#evacDetail").innerHTML = v.evac.label;
 
   // fire weather
@@ -1782,7 +1785,7 @@ function renderOutlook(){
   const h = live.weather && live.weather.hourly;
   if(!d || !d.time || !d.wind_speed_10m_max){
     grid.innerHTML = '<div class="skel">Forecast unavailable right now.</div>';
-    if(note) note.innerHTML = "";
+    if(note) note.innerHTML = '<span class="owcalm">The forecast isn’t loading right now.</span>';
     return;
   }
   // daily minimum humidity from the hourly series (24 values per day)
@@ -1812,9 +1815,12 @@ function renderOutlook(){
     if(worst.lvl > 0){
       const p = d.time[worst.i].split("-"); const dt = new Date(+p[0], +p[1]-1, +p[2]);
       const nm = worst.i === 0 ? "today" : "on " + dt.toLocaleDateString([], { weekday: "long" });
-      note.innerHTML = `<div class="note santa"><b>${worst.lvl>=2?"Extreme":"Elevated"} fire weather ${nm}</b> — winds to ${Math.round(d.wind_speed_10m_max[worst.i])} mph (gusts ${Math.round(d.wind_gusts_10m_max[worst.i])}), humidity down to ${rhMin[worst.i]!=null?Math.round(rhMin[worst.i]):"?"}%. Good day to have the go-bag topped off and the cars fueled.</div>`;
+      note.innerHTML = `<span class="note santa"><b>${worst.lvl>=2?"Extreme":"Elevated"} fire weather ${nm}</b> — winds to ${Math.round(d.wind_speed_10m_max[worst.i])} mph (gusts ${Math.round(d.wind_gusts_10m_max[worst.i])}), humidity down to ${rhMin[worst.i]!=null?Math.round(rhMin[worst.i]):"?"}%. Good day to have the go-bag topped off and the cars fueled.</span>`;
+      // A risky day ahead: the day-by-day table is open without a tap. Once only, so closing it sticks.
+      const card = $("#owCard");
+      if(card && !card.dataset.auto){ card.dataset.auto = "1"; card.open = true; }
     } else {
-      note.innerHTML = `<div class="note"><b>Calm week ahead.</b> No elevated fire-weather days in the 7-day forecast.</div>`;
+      note.innerHTML = `<span class="owcalm"><b>Calm week ahead.</b> No elevated fire-weather days in the 7-day forecast.</span>`;
     }
   }
 }
@@ -1837,16 +1843,15 @@ function updateProgress(){
   const done = CHECK_ITEMS.filter((_,i)=>state[i]).length;
   const pct = Math.round(done/CHECK_ITEMS.length*100);
   $("#progBar").style.width = pct+"%";
-  $("#progPct").textContent = pct+"%";
+  $("#progPct").textContent = done === CHECK_ITEMS.length ? "all " + done + " ready" : done + " of " + CHECK_ITEMS.length + " ready";
 }
 function renderChecklist(){
   const state = loadChecks();
   const el = $("#checklist");
   el.innerHTML = '<div class="checkgrid">' + CHECK_ITEMS.map((it,i)=>`
-    <div class="chk ${state[i]?"done":""}" role="checkbox" aria-checked="${!!state[i]}" tabindex="0" data-i="${i}" aria-label="${it[1]}">
-      <span class="em"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-${it[0]}"/></svg></span><span class="t">${it[1]}</span><span class="tick">✓</span>
-    </div>`).join("") + '</div>'
-    + `<details class="chkmore"><summary>What goes into each one?</summary><ul>${CHECK_ITEMS.map(it=>`<li><b>${it[1]}.</b> ${it[2]}</li>`).join("")}</ul></details>`;
+    <div class="chk ${state[i]?"done":""}" role="checkbox" aria-checked="${!!state[i]}" tabindex="0" data-i="${i}" aria-label="${it[1]}: ${it[2]}">
+      <span class="em"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-${it[0]}"/></svg></span><span class="t">${it[1]}<span class="d">${it[2]}</span></span><span class="tick">✓</span>
+    </div>`).join("") + '</div>';
   function toggle(node){
     const i = node.dataset.i, s = loadChecks();
     s[i] = !s[i];
