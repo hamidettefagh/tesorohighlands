@@ -1,195 +1,13 @@
 {
-  "generatedAt": "2026-12-21T21:44:46.964Z",
+  "generatedAt": "2026-12-22T19:57:20.243Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Critical Drinking Social at Brewery Draconum",
-      "url": "https://www.scvatheists.com/venue/brewery-draconum/",
-      "start": "2026-12-21T18:30",
-      "venue": "Brewery Draconum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Atheists of Santa Clarita",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Hart Mansion Group Tour",
-      "url": "https://santaclarita.librarycalendar.com/events/month",
-      "start": "2026-12-24T10:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "Call for pricing",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Library Calendar",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2026-12-25T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2026-12-25T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults",
-        "teens"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-20T17:51:20.202Z"
-    },
-    {
-      "title": "Hart Mansion Group Tour",
-      "url": "https://santaclarita.librarycalendar.com/events/month",
-      "start": "2026-12-26T10:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "Call for pricing",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Library Calendar",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Weekly Saturday Storytime",
-      "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
-      "start": "2026-12-26T11:00",
-      "venue": "Barnes & Noble, Valencia Town Center",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers",
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Hart Mansion Tour",
-      "url": "https://santaclarita.librarycalendar.com/events/month",
-      "start": "2026-12-30T14:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "Call for pricing",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Library Calendar",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Hart Mansion Group Tour",
-      "url": "https://santaclarita.librarycalendar.com/events/month",
-      "start": "2026-12-31T10:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "Call for pricing",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Library Calendar",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Free Family NYE Celebration at MB2 Entertainment",
-      "url": "https://calendar.santaclarita.gov/event/new_years_eve",
-      "start": "2026-12-31T14:00",
-      "venue": "MB2 Entertainment",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2027-01-01T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-01T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults",
-        "teens"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-20T17:51:20.202Z"
-    },
-    {
-      "title": "Free Home Depot Kids Workshop: Claw Machine Bank",
+      "title": "Free Kids Workshop: Claw Machine Bank at Home Depot",
       "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
       "start": "2027-01-02T09:00",
-      "venue": "The Home Depot, Newhall Ranch Rd",
+      "venue": "Home Depot, Newhall Ranch Rd, Valencia",
       "city": "Valencia",
       "free": true,
       "price": "Free",
@@ -197,78 +15,14 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "The Home Depot",
-      "added": "2026-12-21T21:44:46.964Z"
+      "via": "Home Depot",
+      "added": "2026-12-22T19:57:20.243Z"
     },
     {
-      "title": "Hart Mansion Tour",
-      "url": "https://santaclarita.librarycalendar.com/events/month",
-      "start": "2027-01-02T13:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "Call for pricing",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Library Calendar",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "DEAF & ASL Event at Pocock Brewing Company",
-      "url": "https://deafcal.org/venue/pocock-brewing-company/",
-      "start": "2027-01-02T17:00",
-      "venue": "Pocock Brewing Company",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Deaf Cal",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Weekly Thursday Storytime",
-      "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
-      "start": "2027-01-07T15:00",
-      "venue": "Barnes & Noble, Valencia Town Center",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers",
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
-      "added": "2026-12-21T21:44:46.964Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-08T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults",
-        "teens"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-20T17:51:20.202Z"
-    },
-    {
-      "title": "Free Lowe's Kids Workshop: Winter Play Lodge",
-      "url": "https://www.lowes.com/l/kids-club/",
+      "title": "Free Kids Workshop: Winter Play Lodge at Lowe's",
+      "url": "https://thekrazycouponlady.com/tips/store-hacks/lowes-kids-workshop-kits",
       "start": "2027-01-16T10:00",
-      "venue": "Lowe's (select stores, call ahead)",
+      "venue": "Lowe's, Bouquet Canyon Rd, Santa Clarita (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -276,8 +30,8 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "Lowe's",
-      "added": "2026-12-21T21:44:46.964Z"
+      "via": "The Krazy Coupon Lady",
+      "added": "2026-12-22T19:57:20.243Z"
     }
   ]
 }
