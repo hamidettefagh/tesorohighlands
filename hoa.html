@@ -50,9 +50,9 @@
   .svc:first-child{border-top:0;}
   .svc .ic{font-size:19px;flex:none;width:26px;text-align:center;line-height:1.4;}
   .svc .bd{flex:1;min-width:0;}
-  .svc .nm{font-size:14px;font-weight:620;color:var(--ink);letter-spacing:-0.005em;}
+  .svc .nm{font-size:var(--fs-name,16px);font-weight:620;color:var(--ink);letter-spacing:-0.005em;}
   .svc .nm .code{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--neu-bg);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap;vertical-align:1px;}
-  .svc .dt{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin-top:2px;}
+  .svc .dt{font-size:var(--fs-read,15px);color:var(--ink-2);line-height:1.55;margin-top:2px;}
   .svc .dt a{color:var(--accent);text-decoration:none;font-weight:600;}
   .svc .dt a:hover{text-decoration:underline;}
   /* Each document and each right folds to its title (2026-10-24): the page reads
@@ -64,54 +64,54 @@
   details.svcf[open] > summary::after{content:"▴";}
   details.svcf > summary:hover .nm{text-decoration:underline;text-underline-offset:3px;}
   details.svcf > .dt{margin:-4px 0 0;padding:0 18px 13px 38px;}
-  .foldhint{font-size:12.5px;color:var(--muted);margin:0 2px 8px;}
+  .foldhint{font-size:13px;color:var(--muted);margin:0 2px 8px;}
   .clist{list-style:none;margin:0;padding:2px 0;}
-  .clist li{font-size:13.5px;color:var(--ink-2);line-height:1.55;padding:9px 0 9px 30px;position:relative;border-top:1px solid var(--line-2);}
+  .clist li{font-size:var(--fs-read,15px);color:var(--ink-2);line-height:1.55;padding:9px 0 9px 30px;position:relative;border-top:1px solid var(--line-2);}
   .clist li:first-child{border-top:0;}
   .clist li:before{content:"○";position:absolute;left:6px;top:9px;color:var(--muted);font-size:13px;}
   .clist b{color:var(--ink);font-weight:620;}
   .clist a{color:var(--accent);text-decoration:none;font-weight:600;}
   .steps{counter-reset:step;list-style:none;margin:0;padding:2px 0;}
-  .steps li{font-size:13.5px;color:var(--ink-2);line-height:1.55;padding:10px 0 10px 36px;position:relative;border-top:1px solid var(--line-2);counter-increment:step;}
+  .steps li{font-size:var(--fs-read,15px);color:var(--ink-2);line-height:1.55;padding:10px 0 10px 36px;position:relative;border-top:1px solid var(--line-2);counter-increment:step;}
   .steps li:first-child{border-top:0;}
   .steps li:before{content:counter(step);position:absolute;left:2px;top:10px;width:22px;height:22px;border-radius:999px;
     background:var(--neu-bg);color:var(--neu-fg);font-size:11.5px;font-weight:700;display:grid;place-items:center;}
   .steps b{color:var(--ink);font-weight:620;}
-  .note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:8px 2px 0;}
+  .note{font-size:var(--fs-note,13.5px);color:var(--muted);line-height:1.55;margin:8px 2px 0;}
   /* Reach the HOA: the same tap-the-whole-row list as "Who to call" on /fire. */
   .hub-head p b{color:var(--ink);font-weight:640;}
-  .lead{font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0 2px;}
+  .lead{font-size:var(--fs-read,15px);color:var(--ink-2);line-height:1.55;margin:0 2px;}
   .calls{display:grid;gap:8px;margin-top:10px;}
   @media (min-width:640px){.calls{grid-template-columns:1fr 1fr;}}
   .calls a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:9px 14px;border:1px solid var(--line);
     border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);}
   .calls a:hover{border-color:var(--muted);}
-  .calls .what{font-size:13.5px;font-weight:620;line-height:1.3;min-width:0;}
-  .calls .who{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px;}
+  .calls .what{font-size:var(--fs-read,15px);font-weight:620;line-height:1.3;min-width:0;}
+  .calls .who{display:block;font-size:var(--fs-note,13.5px);font-weight:400;color:var(--muted);margin-top:2px;}
   .calls .nb{white-space:nowrap;}
-  .calls .num{flex:none;font-size:14.5px;font-weight:700;white-space:nowrap;}
+  .calls .num{flex:none;font-size:15.5px;font-weight:700;white-space:nowrap;}
   /* What the HOA announced: our summary of a notice the association sent residents.
      Each line is a place and whether it's open; the words carry it, the color only helps. */
-  .notice .nwhen{font-size:12.5px;color:var(--muted);margin:0;}
+  .notice .nwhen{font-size:var(--fs-note,13.5px);color:var(--muted);margin:0;}
   .notice h3{font-family:var(--font-head);font-size:17.5px;line-height:1.3;letter-spacing:-0.012em;color:var(--ink);margin:2px 0 4px;text-wrap:balance;}
-  .notice .nlead{font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0 0 6px;}
+  .notice .nlead{font-size:var(--fs-read,15px);color:var(--ink-2);line-height:1.55;margin:0 0 6px;}
   .openlist{list-style:none;margin:0;padding:0;}
   .openlist li{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line-2);}
-  .openlist .pl{font-size:14px;font-weight:620;color:var(--ink);}
+  .openlist .pl{font-size:var(--fs-read,15px);font-weight:620;color:var(--ink);}
   .openlist .st{font-size:12.5px;font-weight:680;white-space:nowrap;border-radius:999px;padding:3px 10px;
     background:var(--ok-bg);color:var(--ok-fg);border:1px solid var(--ok-line);}
   .openlist .st.set{background:var(--neu-bg);color:var(--neu-fg);border-color:var(--neu-line);}
   .openlist .st.wait{background:var(--cau-bg);color:var(--cau-fg);border-color:var(--cau-line);}
-  .openlist .why{grid-column:1 / -1;font-size:12.5px;color:var(--ink-2);line-height:1.5;}
-  .notice .nmore{font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0;padding-top:11px;border-top:1px solid var(--line-2);}
+  .openlist .why{grid-column:1 / -1;font-size:var(--fs-note,13.5px);color:var(--ink-2);line-height:1.5;}
+  .notice .nmore{font-size:var(--fs-read,15px);color:var(--ink-2);line-height:1.55;margin:0;padding-top:11px;border-top:1px solid var(--line-2);}
   .notice .nmore + .nmore{margin-top:11px;}
   .notice .nmore b{color:var(--ink);font-weight:620;}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
   @media (max-width:520px){.links{grid-template-columns:1fr;}}
-  .links a{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;font-size:13px;color:var(--ink);
+  .links a{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;color:var(--ink);
     padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);}
   .links a:hover{border-color:var(--muted);}
-  .links a span{color:var(--muted);font-size:12.5px;flex:none;}
+  .links a span{color:var(--muted);font-size:13px;flex:none;}
 
 /* ---- Phone readability floor — see th.css ---- */
 .svc .nm .code{font-size:12.5px;}

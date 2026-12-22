@@ -61,7 +61,7 @@
   .sechead{display:flex;align-items:center;gap:8px;margin:26px 2px 8px;}
   .sechead h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0;font-weight:680;}
   .sechead .line{flex:1;height:1px;background:var(--line);}
-  .fcsub{font-size:12.5px;color:var(--muted);margin:0 2px 10px;}
+  .fcsub{font-size:var(--fs-note,13.5px);color:var(--muted);margin:0 2px 10px;}
   .nowgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   @media(max-width:560px){.nowgrid{grid-template-columns:1fr;}}
   .nowcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-height:120px;}
@@ -127,10 +127,10 @@
     .dcell{flex:none;width:72px;}
   }
   /* Folded (2026-12-21): 170 words of small print that most visits never need. */
-  .sources{font-size:12.5px;color:var(--muted);line-height:1.6;margin:28px 2px 0;border-top:1px solid var(--line);}
-  .sources summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:13.5px;font-weight:620;color:var(--ink-2);}
+  .sources{font-size:var(--fs-note,13.5px);color:var(--muted);line-height:1.6;margin:28px 2px 0;border-top:1px solid var(--line);}
+  .sources summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14.5px;font-weight:620;color:var(--ink-2);}
   .sources summary::-webkit-details-marker{display:none;}
-  .sources summary::after{content:"Show ▾";flex:none;font-size:12.5px;font-weight:600;color:var(--muted);}
+  .sources summary::after{content:"Show ▾";flex:none;font-size:13px;font-weight:600;color:var(--muted);}
   .sources[open] summary::after{content:"Hide ▴";}
   .sources p{margin:0 0 6px;}
   .sources a{color:var(--accent);font-weight:600;text-decoration:none;}
@@ -150,6 +150,7 @@
   @media(min-width:641px){#dailyBand:has(> .band-unavail){min-height:328px;}}
   .demo-banner{display:none;margin:0 0 16px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);background:var(--neu-bg);border:1px dashed var(--muted);}
   .demo-banner.on{display:block;}
+  .hub-head .demo-banner{font-size:14px;}
 
 /* ---- Rain (2026-12-01) ----
    Blue is new here, and it means water and nothing else: green, amber and red stay
@@ -206,6 +207,7 @@
 /* The line under the title and the alert row that replaces it share one held height, so
    the page does not move when an alert arrives a moment after the first paint. */
 .lede{min-height:52px;}
+@media(max-width:374px){.lede{min-height:68px;}}
 .wxal{margin:6px 0 0;border:1px solid var(--cau-line);background:var(--cau-bg);border-radius:12px;}
 .wxal summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:3px 12px;font-size:13.5px;line-height:1.4;color:var(--cau-fg);font-weight:540;border-radius:12px;}
 .wxal summary::-webkit-details-marker{display:none;}
@@ -219,32 +221,32 @@
 .wxal-body{padding:0 12px 12px;}
 .wxal-it{padding:10px 0;border-top:1px solid var(--cau-line);}
 .wxal.danger .wxal-it{border-top-color:var(--dan-line);}
-.wxal-it h3{margin:0;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4;}
+.wxal-it h3{margin:0;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.4;}
 .wxal-it h3 span{font-weight:500;color:var(--ink-2);}
-.wxal-it p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);}
+.wxal-it p{margin:4px 0 0;font-size:var(--fs-read,15px);line-height:1.5;color:var(--ink-2);}
 .wxal-it p b{color:var(--ink);font-weight:640;}
-.wxal-src{font-size:12.5px;color:var(--ink-2);margin:0;padding-top:10px;border-top:1px solid var(--cau-line);line-height:1.5;}
+.wxal-src{font-size:var(--fs-note,13.5px);color:var(--ink-2);margin:0;padding-top:10px;border-top:1px solid var(--cau-line);line-height:1.5;}
 .wxal.danger .wxal-src{border-top-color:var(--dan-line);}
 .wxal-src a{color:var(--ink);font-weight:600;}
 /* Radar loop, fetched only when asked for (it is about a megabyte). */
-.radar summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-weight:600;font-size:14px;}
+.radar summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-weight:600;font-size:var(--fs-read,15px);}
 .radar summary::-webkit-details-marker{display:none;}
 .radar summary::after{content:" ▾";margin-left:4px;color:var(--muted);}
 .radar[open] summary::after{content:" ▴";}
 .radar summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;}
 .radar img{display:block;width:100%;max-width:600px;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--neu-bg);}
-.radar p{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.5;}
+.radar p{font-size:var(--fs-note,13.5px);color:var(--muted);margin:6px 0 0;line-height:1.5;}
 
 /* ---- Rain totals this season (2026-12-09) ----
    One row for each run of rainy days, newest first, with a bar scaled to the wettest one.
    It is the last card on the page on purpose: it grows by a row with every storm, and down
    here that moves nothing but the sources note. */
 .seas{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
-.ssay{margin:7px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink-2);}
+.ssay{margin:7px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink-2);}
 .stab{width:100%;border-collapse:collapse;margin-top:12px;border-top:1px solid var(--line-2);}
 /* The caption and the column names are for screen readers; the card says the same above. */
 .stab caption,.stab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-.stab th,.stab td{padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.4;white-space:nowrap;vertical-align:middle;}
+.stab th,.stab td{padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14.5px;line-height:1.4;white-space:nowrap;vertical-align:middle;}
 .stab tbody tr:last-child th,.stab tbody tr:last-child td{border-bottom:0;padding-bottom:2px;}
 .stab tbody th{text-align:left;font-weight:500;color:var(--ink-2);}
 .stab .sb{width:100%;padding-left:14px;padding-right:14px;}
@@ -262,14 +264,14 @@
 .storm .fold{margin-top:12px;}
 .storm .fold + .fold{margin-top:0;}
 .storm .fold[open] > summary{margin-bottom:0;}
-.storm .slede{margin:0;padding:12px 14px;background:var(--neu-bg);border:1px solid var(--neu-line);border-left:3px solid var(--accent);border-radius:10px;font-size:14px;line-height:1.55;color:var(--ink-2);}
+.storm .slede{margin:0;padding:12px 14px;background:var(--neu-bg);border:1px solid var(--neu-line);border-left:3px solid var(--accent);border-radius:10px;font-size:var(--fs-read,15px);line-height:1.55;color:var(--ink-2);}
 .storm .slede b{color:var(--ink);}
 .storm ul{list-style:none;margin:0;padding:0;}
-.storm li{font-size:14px;line-height:1.55;color:var(--ink-2);padding:9px 0;border-top:1px solid var(--line-2);}
+.storm li{font-size:var(--fs-read,15px);line-height:1.55;color:var(--ink-2);padding:9px 0;border-top:1px solid var(--line-2);}
 .storm li:first-child{border-top:0;}
 .storm li b{color:var(--ink);}
 .storm a{color:var(--accent);font-weight:600;}
-.storm .snote{font-size:12.5px;color:var(--muted);margin:0;padding-top:12px;border-top:1px solid var(--line-2);line-height:1.55;}
+.storm .snote{font-size:var(--fs-note,13.5px);color:var(--muted);margin:0;padding-top:12px;border-top:1px solid var(--line-2);line-height:1.55;}
 .storm .snote b{color:var(--ink);}
 
 /* ---- Phone readability floor — see th.css ---- */

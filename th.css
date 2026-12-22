@@ -119,14 +119,14 @@ body.th:not(:has(> .thnav)):not(:has(#th-hero)) > main::before{content:"";displa
 /* hub landing */
 .hub-head{padding:26px 0 4px;}
 .hub-head h1{font-size:26px;margin:0;letter-spacing:-0.02em;font-weight:700;}
-.hub-head p{color:var(--muted);margin:6px 0 0;font-size:14px;}
+.hub-head p{color:var(--muted);margin:6px 0 0;font-size:var(--fs-read);}
 .hub-hero{margin:16px 0 6px;border-radius:var(--radius);border:1px solid;padding:18px 20px;box-shadow:var(--shadow);}
 .hub-hero.ok{background:var(--ok-bg);border-color:var(--ok-line);} .hub-hero.caution{background:var(--cau-bg);border-color:var(--cau-line);}
 .hub-hero.danger{background:var(--dan-bg);border-color:var(--dan-line);} .hub-hero.neutral{background:var(--neu-bg);border-color:var(--neu-line);}
 .hub-hero .eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:680;}
 .hub-hero.ok .eyebrow,.hub-hero.ok .htext{color:var(--ok-fg);} .hub-hero.caution .eyebrow,.hub-hero.caution .htext{color:var(--cau-fg);} .hub-hero.danger .eyebrow,.hub-hero.danger .htext{color:var(--dan-fg);}
 .hub-hero .htext{font-size:17px;font-weight:620;letter-spacing:-0.01em;margin:4px 0 10px;line-height:1.35;}
-.hub-hero .hlink{font-size:13px;font-weight:640;text-decoration:none;color:inherit;}
+.hub-hero .hlink{font-size:14px;font-weight:640;text-decoration:none;color:inherit;}
 /* every active NWS alert, so heat/red-flag stay visible behind a bigger headline */
 .hub-hero .halerts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px;}
 .hub-hero .halert{font-size:11.5px;font-weight:640;padding:2px 9px;border-radius:999px;
@@ -145,16 +145,16 @@ body.th:not(:has(> .thnav)):not(:has(#th-hero)) > main::before{content:"";displa
 .week{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px 11px;box-shadow:var(--shadow);}
 .week .wkhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
 .week .wkhead h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0;font-weight:680;}
-.week .wkhead a{font-size:12.5px;font-weight:640;color:var(--accent);text-decoration:none;white-space:nowrap;}
+.week .wkhead a{font-size:var(--fs-note);font-weight:640;color:var(--accent);text-decoration:none;white-space:nowrap;}
 .wkrow{display:flex;align-items:baseline;gap:10px;padding:5px 0 5px 2px;text-decoration:none;}
 .wkday-head{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
   padding:10px 0 3px;border-top:1px solid var(--line-2);margin-top:4px;}
 .wkday-head:first-child{border-top:0;margin-top:0;padding-top:4px;}
 .wkrow .wkt b{color:var(--ink);font-weight:680;}
-.wkrow .wkt{flex:1;min-width:0;font-size:13px;color:var(--ink-2);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wkrow .wkt{flex:1;min-width:0;font-size:14.5px;color:var(--ink-2);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .wkrow:hover .wkt{color:var(--ink);}
 .week .wknew{font-size:11px;color:var(--ok-fg);font-weight:640;margin-top:6px;}
-.week .wkempty{font-size:12.5px;color:var(--muted);padding:6px 0 2px;}
+.week .wkempty{font-size:var(--fs-note);color:var(--muted);padding:6px 0 2px;}
 
 /* live one-liner inside hub cards */
 .cardlive{display:block;margin-top:9px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line-2);padding-top:8px;min-height:0;}
@@ -163,7 +163,7 @@ body.th:not(:has(> .thnav)):not(:has(#th-hero)) > main::before{content:"";displa
 /* "new on this site" strip */
 .sitenews{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 15px;box-shadow:var(--shadow);}
 .sitenews h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 4px;font-weight:680;}
-.sitenews a{display:block;font-size:12.5px;color:var(--ink-2);text-decoration:none;padding:5px 0;border-top:1px solid var(--line-2);line-height:1.45;min-height:40px;}
+.sitenews a{display:block;font-size:14.5px;color:var(--ink-2);text-decoration:none;padding:5px 0;border-top:1px solid var(--line-2);line-height:1.45;min-height:40px;}
 .sitenews a:first-of-type{border-top:0;}
 /* A headline with no full stop or colon in it is held to two lines. */
 .sitenews .nl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
@@ -173,14 +173,14 @@ body.th:not(:has(> .thnav)):not(:has(#th-hero)) > main::before{content:"";displa
 .tcell:hover{border-color:var(--muted);}
 .tcell .tico{font-size:14px;margin-right:6px;vertical-align:-1px;}
 .tcell .tlab{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;}
-.tcell .tval{display:block;margin-top:5px;font-size:12.5px;color:var(--ink-2);line-height:1.45;}
+.tcell .tval{display:block;margin-top:5px;font-size:var(--fs-note);color:var(--ink-2);line-height:1.45;}
 .tcell .tval b{color:var(--ink);}
 .tcell.season{margin-top:12px;border-left:4px solid var(--cau-fg);}
 /* power check-in during a shutoff ("Is your power back?") — home hero and Fire page */
-.pwask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--ink-2);}
+.pwask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;color:var(--ink-2);}
 .pwask span{flex-basis:100%;font-weight:640;color:var(--ink);}
 .pwask button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;
-  font-size:13.5px;font-weight:640;min-height:42px;cursor:pointer;font-family:inherit;}
+  font-size:14.5px;font-weight:640;min-height:42px;cursor:pointer;font-family:inherit;}
 .pwask button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
 .pwask button:disabled{opacity:.6;}
 .hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
@@ -189,7 +189,7 @@ body.th:not(:has(> .thnav)):not(:has(#th-hero)) > main::before{content:"";displa
 .hub-card:hover{border-color:var(--muted);} .hub-card:active{transform:translateY(1px);}
 .hub-card .ico{font-size:24px;line-height:1;}
 .hub-card h3{margin:10px 0 4px;font-size:16px;letter-spacing:-0.01em;}
-.hub-card p{margin:0;color:var(--ink-2);font-size:12.5px;line-height:1.5;}
+.hub-card p{margin:0;color:var(--ink-2);font-size:var(--fs-note);line-height:1.5;}
 .hub-card .tag{display:inline-block;margin-top:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--neu-bg);padding:2px 8px;border-radius:999px;}
 .hub-card .tag.live{color:var(--ok-fg);background:var(--ok-bg);}
 
@@ -201,24 +201,24 @@ body.th:not(:has(> .thnav)):not(:has(#th-hero)) > main::before{content:"";displa
 .goal summary .ghint{font-size:11px;color:var(--muted);flex:none;}
 .goal[open] summary{margin-bottom:5px;}
 .goal h2{font-size:16px;margin:0;letter-spacing:-0.01em;font-weight:700;display:inline;}
-.goal .glede{margin:0 0 12px;color:var(--ink-2);font-size:13.5px;line-height:1.5;}
-.goalrow{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-2);line-height:1.55;}
+.goal .glede{margin:0 0 12px;color:var(--ink-2);font-size:var(--fs-read);line-height:1.5;}
+.goalrow{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line-2);font-size:var(--fs-read);color:var(--ink-2);line-height:1.55;}
 .goalrow .gi{flex:none;font-size:18px;width:24px;text-align:center;}
 .goalrow b{color:var(--ink);font-weight:620;}
 .goalrow a{color:var(--accent);font-weight:600;text-decoration:none;}
 .goalrow a:hover{text-decoration:underline;}
-.goal .ggoal{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-2);font-style:italic;line-height:1.5;}
+.goal .ggoal{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:var(--fs-note);color:var(--ink-2);font-style:italic;line-height:1.5;}
 .goal .ggoal a{color:var(--accent);font-weight:600;font-style:normal;text-decoration:none;white-space:nowrap;}
 
 /* stubs */
 .stub{padding:44px 0 24px;text-align:center;}
 .stub .ico{font-size:40px;line-height:1;}
 .stub h1{font-size:24px;margin:12px 0 6px;letter-spacing:-0.02em;}
-.stub .lede{color:var(--ink-2);font-size:14.5px;max-width:460px;margin:0 auto;}
+.stub .lede{color:var(--ink-2);font-size:var(--fs-read);max-width:460px;margin:0 auto;}
 .stub .soon{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cau-fg);background:var(--cau-bg);border:1px solid var(--cau-line);padding:3px 11px;border-radius:999px;}
 .stub .planned{max-width:470px;margin:24px auto 0;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);}
 .stub .planned h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 10px;font-weight:680;}
-.stub .planned li{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin-bottom:9px;list-style:none;padding-left:22px;position:relative;}
+.stub .planned li{font-size:var(--fs-read);color:var(--ink-2);line-height:1.5;margin-bottom:9px;list-style:none;padding-left:22px;position:relative;}
 .stub .planned li:before{content:"→";position:absolute;left:0;color:var(--muted);}
 .stub .planned li b{color:var(--ink);font-weight:620;}
 
@@ -311,7 +311,7 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
 .holdoor svg.ic{font-size:26px;color:#fde68a;}
 .holdoor .hd{flex:1;min-width:0;}
 .holdoor b{display:block;font-family:var(--font-head);font-size:16.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;}
-.holdoor .hd span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.9);}
+.holdoor .hd span{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:rgba(255,255,255,.9);}
 /* Home's highlight for The Retreat while it is new. It reads like the sign on a door: the
    place, a dotted leader, its hours. A plain surface card on purpose: green, amber and red
    stay reserved for safety status on this page, so the words say open and closed. The link
@@ -320,17 +320,17 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
 .rtcard:hover{border-color:var(--muted);}
 .rtcard .rtnew{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:4px 9px;border-radius:999px;background:var(--accent);color:var(--on-accent);}
 .rtcard h2{font-family:var(--font-head);font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);margin:9px 0 3px;text-wrap:balance;}
-.rtcard .rtlead{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin:0 0 7px;}
+.rtcard .rtlead{font-size:var(--fs-read);line-height:1.5;color:var(--ink-2);margin:0 0 7px;}
 .rthours{list-style:none;margin:0;padding:0 0 6px;}
-.rthours li{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:14px;line-height:1.35;}
+.rthours li{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:var(--fs-read);line-height:1.35;}
 .rthours li::after{content:"";order:1;flex:1;min-width:10px;border-bottom:2px dotted var(--neu-line);transform:translateY(-4px);}
 .rthours .rp{order:0;min-width:0;font-weight:620;color:var(--ink);}
 .rthours .rh{order:2;flex:none;font-weight:680;color:var(--ink);white-space:nowrap;}
 .rthours .rh.off{font-weight:600;color:var(--ink-2);}
-.rtcard .rtmore{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-top:1px solid var(--line-2);font-size:13.5px;font-weight:640;color:var(--ink);text-decoration:none;}
+.rtcard .rtmore{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-top:1px solid var(--line-2);font-size:14.5px;font-weight:640;color:var(--ink);text-decoration:none;}
 .rtcard .rtmore::before{content:"";position:absolute;inset:0;border-radius:var(--radius);}
 .rtcard .rtmore::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg);}
-@media(max-width:359px){.rtcard{padding-left:14px;padding-right:14px;} .rthours li{font-size:13px;gap:6px;}}
+@media(max-width:359px){.rtcard{padding-left:14px;padding-right:14px;} .rthours li{font-size:14px;gap:6px;}}
 
 /* ---- Tap targets: the 40px floor this file promises, actually applied ----
    Measured 2026-09-20: 11-21 controls per page came in under it, five under
@@ -345,16 +345,23 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
 .hub-hero .halert{font-size:12.5px;}
 .asof{font-size:12.5px;}
 .wkday-head{font-size:11px;}
-.week .wknew{font-size:12.5px;}
-.cardlive{font-size:12.5px;}
+.week .wknew{font-size:13px;}
+.cardlive{font-size:var(--fs-note);}
 .sitenews .nd{font-size:12.5px;}
 .tcell .tlab{font-size:11px;}
 .hub-card .tag{font-size:11px;}
-.goal summary .ghint{font-size:12.5px;}
+.goal summary .ghint{font-size:13px;}
 .thfoot{font-size:12.5px;}
 .wkrow{padding:11px 0 11px 2px;}
 .goal summary{min-height:40px;}
 .hub-hero .hlink{display:inline-block;padding:6px 0;}
+
+/* ---- One reading size (2026-12-21) ----
+   Until now most sentences sat on that 12.5px floor. A sentence someone reads is now 15px,
+   the note under it 13.5px, and the name on a row 16px. Pages take the three sizes from
+   the variables below, so the whole site moves together. Uppercase labels, chips, data
+   tiles and the menu keep their own sizes, and the floor above still holds for them. */
+:root{--fs-read:15px;--fs-note:13.5px;--fs-name:16px;}
 
 /* ---- Home tiles share the hero's tiers (2026-09-05) ----
    Air: Good = green, Moderate = plain, Unhealthy-for-sensitive = amber, worse = red —
@@ -374,7 +381,7 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
    purpose: green/amber/red stay reserved for safety status. */
 .wkrow.wkpin{background:var(--neu-bg);border:1px solid var(--neu-line);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;margin:4px 0;}
 .wkrow.wkpin .wkt{white-space:normal;color:var(--ink);}
-.wkrow.wkpin .wkt small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px;}
+.wkrow.wkpin .wkt small{display:block;font-size:var(--fs-note);color:var(--ink-2);margin-top:2px;}
 
 /* ---- Hold space for live data (2026-10-24) ----
    The hero and the two Home tiles fill in a second after the page draws. Without
@@ -391,9 +398,9 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
    table, the longer HOA explainers) sits behind a plain-words "Show" toggle.
    Print opens them all (see the print block's details rule). */
 .fold{border-top:1px solid var(--line-2);margin-top:10px;}
-.fold > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;font-size:14px;font-weight:650;color:var(--ink);line-height:1.35;}
+.fold > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;font-size:var(--fs-read);font-weight:650;color:var(--ink);line-height:1.35;}
 .fold > summary::-webkit-details-marker{display:none;}
-.fold > summary::after{content:"Show ▾";flex:none;font-size:12.5px;font-weight:600;color:var(--muted);}
+.fold > summary::after{content:"Show ▾";flex:none;font-size:13px;font-weight:600;color:var(--muted);}
 .fold[open] > summary::after{content:"Hide ▴";}
 .fold > summary:hover::after{color:var(--ink);}
 .fold[open] > summary{margin-bottom:4px;}
@@ -412,7 +419,7 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
 }
 /* "Coming up" is drawn straight away with a placeholder its usual height
    (it used to appear ~0.6s in and push the section cards 300px down). */
-.week .wkload{min-height:270px;font-size:12.5px;color:var(--muted);padding:10px 0;}
+.week .wkload{min-height:281px;font-size:var(--fs-note);color:var(--muted);padding:10px 0;}
 
 /* ---- A face for the place (2026-11-13) ----
    Home opens on a photo of the neighborhood (a frame from a neighbor's backyard
@@ -439,14 +446,14 @@ body.th h1,.thnav .brand,.hub-hero .htext,.hub-card h3,.goal h2,.tcell .tbig{fon
 .hub-hero{padding:20px 22px;}
 .hub-hero .htext{font-size:24px;font-weight:700;letter-spacing:-0.02em;line-height:1.25;margin:6px 0 10px;}
 .tcell .tbig{display:block;font-size:24px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);}
-.tcell .tsub{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--ink-2);}
+.tcell .tsub{display:block;margin-top:3px;font-size:var(--fs-note);line-height:1.45;color:var(--ink-2);}
 .tcell .tsrc{color:var(--muted);}
-#thToday .tval{min-height:50px;}
+#thToday .tval{min-height:52px;}
 @media (max-width:520px){
   .hub-hero{padding:17px 18px;}
   .hub-hero .htext{font-size:21px;min-height:2.5em;}
   .tcell .tbig{font-size:22px;}
-  #thToday .tval{min-height:66px;}
+  #thToday .tval{min-height:69px;}
 }
 
 /* ---- Drawn icons on Home (2026-11-13) ----

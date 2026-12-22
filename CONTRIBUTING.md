@@ -87,6 +87,14 @@ name reaches them too. On 2026-11-22 the Living Here trash-holiday table's `.hol
 of the phone menu until "Weather" was cut off. Shared names now start with `th` or `tab`
 (`.thnav`, `.thstrip`, `.tabhol`); keep page-only names clear of them.
 
+**Reading text has three sizes, set once in `th.css`.** A sentence someone reads is
+`var(--fs-read,15px)`, the note under it `var(--fs-note,13.5px)`, and the name on a row
+`var(--fs-name,16px)`. Use them for new text instead of a number of your own (the size
+after the comma covers a visitor whose browser still holds the old stylesheet). Labels,
+chips, data tiles and the menu keep their own sizes. Bigger text wraps sooner, so after
+changing a size, measure again every block whose loading height is held (Home's tiles
+and "Coming up", the Fire page's quiet-day heights, Weather's cards, the Events feed).
+
 **A new page is invisible to search engines until you tell them.**
 `/holidays` had been live for four days when Search Console still said "URL is unknown
 to Google": the sitemap is only re-read every few days. When you add a page that people
