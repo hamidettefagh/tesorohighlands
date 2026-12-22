@@ -257,7 +257,11 @@
 /* ---- Storm season card (2026-09-30) ----
    Neutral surfaces on purpose: green, amber and red stay reserved for live status. */
 .storm{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
-.storm h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:18px 0 4px;}
+/* The two lists fold (2026-12-21): over a screen of advice on a phone. "During a storm" opens
+   by itself while the station measures rain. */
+.storm .fold{margin-top:12px;}
+.storm .fold + .fold{margin-top:0;}
+.storm .fold[open] > summary{margin-bottom:0;}
 .storm .slede{margin:0;padding:12px 14px;background:var(--neu-bg);border:1px solid var(--neu-line);border-left:3px solid var(--accent);border-radius:10px;font-size:14px;line-height:1.55;color:var(--ink-2);}
 .storm .slede b{color:var(--ink);}
 .storm ul{list-style:none;margin:0;padding:0;}
@@ -265,7 +269,7 @@
 .storm li:first-child{border-top:0;}
 .storm li b{color:var(--ink);}
 .storm a{color:var(--accent);font-weight:600;}
-.storm .snote{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.55;}
+.storm .snote{font-size:12.5px;color:var(--muted);margin:0;padding-top:12px;border-top:1px solid var(--line-2);line-height:1.55;}
 .storm .snote b{color:var(--ink);}
 
 /* ---- Phone readability floor — see th.css ---- */
@@ -316,7 +320,8 @@
     <div class="storm">
       <p class="slede" data-until="2027-04-30"><b>A strong El Niño is under way.</b> NOAA’s Dec 10 update says it already rivals the strongest ones and will likely peak in the next month or two. California declared a state of emergency on Sept 21 to get ready. Strong El Niños often bring a wet winter here, but not always: 2015–16 was one of the strongest on record and turned out dry. Getting ready is cheap either way. <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank" rel="noopener">NOAA&#39;s monthly update ↗</a></p>
 
-      <h3>Before the rain</h3>
+      <details class="fold" id="before">
+      <summary>Before the rain</summary>
       <ul>
         <li><b>Flood insurance usually takes 30 days to start,</b> and most homeowners policies don&#39;t cover flooding. <a href="https://msc.fema.gov/portal/search" target="_blank" rel="noopener">Look up your address on FEMA&#39;s flood map ↗</a> · <a href="https://www.floodsmart.gov/" target="_blank" rel="noopener">FloodSmart ↗</a></li>
         <li><b>Clear gutters, downspouts and yard drains,</b> and check the roof before the first storm.</li>
@@ -324,8 +329,10 @@
         <li><b>City alerts:</b> text <b>SCEMERGENCY</b> to <a href="sms:888777?&amp;body=SCEMERGENCY">888777</a>.</li>
         <li><b>Ready for an outage:</b> water and food, flashlights, batteries and a power bank. A generator runs outdoors only, at least 20 feet from windows, doors and the garage. <a href="https://www.ready.gov/power-outages" target="_blank" rel="noopener">Ready.gov ↗</a></li>
       </ul>
+      </details>
 
-      <h3>During a storm</h3>
+      <details class="fold" id="during">
+      <summary>During a storm</summary>
       <ul>
         <li><b>Never drive or walk into moving water.</b> Six inches can knock you over, and a foot can carry away most cars. Turn around. <a href="https://www.weather.gov/safety/flood-turn-around-dont-drown" target="_blank" rel="noopener">Weather Service ↗</a></li>
         <li><b>Stay off canyon roads and away from flood channels.</b> Heavy rain on burn areas can send mud and debris downhill fast. Evacuation warnings for those areas show live on our <a href="/fire#map">fire &amp; evacuation map →</a> · <a href="https://dpw.lacounty.gov/wrd/forecast/index.cfm" target="_blank" rel="noopener">LA County debris-flow forecast ↗</a></li>
@@ -338,6 +345,7 @@
           </details>
         </li>
       </ul>
+      </details>
 
       <p class="snote">📞 <b>Flooding, a tree down, or the power out?</b> The 24/7 numbers are in one tap-to-call list: <a href="/fire#call">Who to call →</a> Flood alerts from the Weather Service show in the status bar at the top of every page. City storm hub: <a href="https://readyforrain.santaclarita.gov/" target="_blank" rel="noopener">ReadyforRain.SantaClarita.gov ↗</a></p>
     </div>
@@ -363,7 +371,7 @@
 </main>
 
   <footer class="thfoot"><p><b>Run by neighbors, not the HOA.</b> <a href="/about">About and terms</a></p></footer>
-<script src="/nav.js?v=30" defer></script>
+<script src="/nav.js?v=31" defer></script>
 <script>
 "use strict";
 
@@ -584,7 +592,7 @@ function renderRain(rain, fc){
   const toCome=!fcOk||!today||today.precipIn==null?"–":today.precipIn<0.01?"none":today.precipIn<0.1?"under 0.1 in":"about "+fmtFc(today.precipIn);
   const fcRows='<div><dt>Forecast, rest of today</dt><dd>'+esc(toCome)+'</dd></div>'+
     '<div><dt>Forecast, next rain</dt><dd>'+esc(fcOk?nextRain(fc):"–")+'</dd></div>';
-  const help=$("#storms")&&!$("#storms").hidden?'<a class="rlink" href="#storms">Radar, road closures and who to call ↓</a>':"";
+  const help=$("#storms")&&!$("#storms").hidden?'<a class="rlink" href="#during">Radar, road closures and who to call ↓</a>':"";
   if(!ok){
     el.innerHTML='<p class="ey">Rain here</p><div class="band-unavail">Rain totals aren&rsquo;t loading right now. The station may be offline.</div>'+
       '<dl class="rstats">'+fcRows+'</dl>'+help;
@@ -598,6 +606,10 @@ function renderRain(rain, fc){
   else if(t.in>0){ head="Not raining now"; sub=t.minutes?"It rained for "+minutesText(t.minutes)+" today":""; }
   else if(t.minutes>0){ head="A trace today"; sub="Drizzle for "+minutesText(t.minutes)+", too little to measure"; }
   else { head="No rain today"; sub=rain.lastRain?"Last rain: "+YMD.weekday(rain.lastRain.date)+", "+YMD.monthDay(rain.lastRain.date)+" ("+fmtRain(rain.lastRain.in)+" in)":"None measured yet this season"; }
+  // While the station is measuring rain, "During a storm" is open without a tap. Once only:
+  // a neighbor who closes it is not overruled at the next refresh.
+  const tips=$("#during");
+  if(tips&&!tips.dataset.auto&&t&&(t.rainingNow||t.lastHourIn>=0.01)){ tips.dataset.auto="1"; tips.open=true; }
   // Seven columns: the six days before today, then today so far.
   const cols=(past||[]).map(d=>({ label:YMD.weekday(d.date), long:YMD.weekdayLong(d.date), v:d.in, partial:!!d.partial }));
   while(cols.length<6) cols.unshift({ label:"–", long:"", v:null });
