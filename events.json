@@ -1,32 +1,12 @@
 {
-  "generatedAt": "2026-12-21T17:54:56.665Z",
+  "generatedAt": "2026-12-22T11:34:54.942Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
-      "title": "Wolfcreek Brewery Trivia Night",
-      "url": "https://calendar.santaclarita.gov/event/wolfcreek-brewery-trivia-night",
-      "start": "2026-12-21T00:00",
-      "dates": [
-        "2026-12-21T00:00",
-        "2026-12-28T00:00"
-      ],
-      "repeats": 1,
-      "venue": null,
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
       "title": "Winter Camp Youth Adventures 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-youth-adventures-2026",
-      "start": "2026-12-21T08:00",
+      "start": "2026-12-22T08:00",
       "dates": [
-        "2026-12-21T08:00",
         "2026-12-22T08:00",
         "2026-12-23T08:00",
         "2026-12-28T08:00",
@@ -38,7 +18,7 @@
         "2027-01-07T08:00",
         "2027-01-08T08:00"
       ],
-      "repeats": 10,
+      "repeats": 9,
       "venue": "Newhall Community Center",
       "city": "Santa Clarita",
       "free": false,
@@ -52,9 +32,8 @@
     {
       "title": "Winter Camp Teen Experience 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-teen-experience-20262027-at-newhall-community-center",
-      "start": "2026-12-21T09:00",
+      "start": "2026-12-22T09:00",
       "dates": [
-        "2026-12-21T09:00",
         "2026-12-22T09:00",
         "2026-12-23T09:00",
         "2026-12-28T09:00",
@@ -66,7 +45,7 @@
         "2027-01-07T09:00",
         "2027-01-08T09:00"
       ],
-      "repeats": 10,
+      "repeats": 9,
       "venue": "Newhall Community Center",
       "city": "Santa Clarita",
       "free": false,
@@ -77,77 +56,6 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Santa Clarita Shuffle Scavenger Hunt",
-      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864391094",
-      "start": "2026-12-21T11:00",
-      "venue": "Coffee Kiosk",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$25",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-12-19T05:10:01.128Z"
-    },
-    {
-      "title": "Brick Builders Club",
-      "url": "https://visit.lacountylibrary.org/event/17724915",
-      "start": "2026-12-21T16:30",
-      "venue": "Stevenson Ranch Library",
-      "city": "Stevenson Ranch",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "LA County Library",
-      "dates": [
-        "2026-12-21T16:30"
-      ],
-      "added": "2026-12-19T10:14:40.620Z"
-    },
-    {
-      "title": "Celebrate Holiday Festivities with Holidays at Hart & Main Pop-Up Bar",
-      "url": "https://calendar.santaclarita.gov/event/celebrate-holiday-festivities-with-holidays-at-hart-main-pop-up-bar",
-      "start": "2026-12-21T17:00",
-      "dates": [
-        "2026-12-21T17:00",
-        "2026-12-22T17:00",
-        "2026-12-23T17:00"
-      ],
-      "repeats": 2,
-      "venue": null,
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "It's a Wonderful Life",
-      "url": "https://app.arts-people.com/index.php?show=355914",
-      "start": "2026-12-21T19:00",
-      "dates": [
-        "2026-12-21T19:00",
-        "2026-12-22T19:00",
-        "2026-12-23T19:00"
-      ],
-      "repeats": 2,
-      "venue": "Canyon Theatre Guild",
-      "city": "Newhall",
-      "free": false,
-      "price": "$21–$25",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Canyon Theatre Guild",
-      "added": "2026-12-19T17:42:21.159Z"
     },
     {
       "title": "Smarty Pants Storytime",
@@ -184,6 +92,25 @@
       "added": "2026-12-19T10:14:40.620Z"
     },
     {
+      "title": "Celebrate Holiday Festivities with Holidays at Hart & Main Pop-Up Bar",
+      "url": "https://calendar.santaclarita.gov/event/celebrate-holiday-festivities-with-holidays-at-hart-main-pop-up-bar",
+      "start": "2026-12-22T17:00",
+      "dates": [
+        "2026-12-22T17:00",
+        "2026-12-23T17:00"
+      ],
+      "repeats": 1,
+      "venue": null,
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
       "title": "Open Mic Night @ Route 66",
       "url": "https://calendar.santaclarita.gov/event/open-mic-night-route-66",
       "start": "2026-12-22T18:00",
@@ -203,6 +130,25 @@
       "added": "2026-12-13T09:31:44.426Z"
     },
     {
+      "title": "It's a Wonderful Life",
+      "url": "https://app.arts-people.com/index.php?show=355914",
+      "start": "2026-12-22T19:00",
+      "dates": [
+        "2026-12-22T19:00",
+        "2026-12-23T19:00"
+      ],
+      "repeats": 1,
+      "venue": "Canyon Theatre Guild",
+      "city": "Newhall",
+      "free": false,
+      "price": "$21–$25",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Canyon Theatre Guild",
+      "added": "2026-12-19T17:42:21.159Z"
+    },
+    {
       "title": "Smarty Pants Storytime",
       "url": "https://visit.lacountylibrary.org/event/17746717",
       "start": "2026-12-23T10:15",
@@ -216,9 +162,10 @@
       "source": "LA County Library",
       "dates": [
         "2026-12-23T10:15",
-        "2027-01-13T10:15"
+        "2027-01-13T10:15",
+        "2027-01-20T10:15"
       ],
-      "repeats": 1,
+      "repeats": 2,
       "added": "2026-12-19T10:14:40.620Z"
     },
     {
@@ -780,6 +727,24 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "Wolfcreek Brewery Trivia Night",
+      "url": "https://calendar.santaclarita.gov/event/wolfcreek-brewery-trivia-night",
+      "start": "2026-12-28T00:00",
+      "dates": [
+        "2026-12-28T00:00"
+      ],
+      "repeats": 0,
+      "venue": null,
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
     },
     {
       "title": "American Red Cross Blood Drive",
