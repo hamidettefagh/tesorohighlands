@@ -23,6 +23,28 @@
   head.appendChild(p);
 })();
 
+/* A link to a folded section (/living#pros, #during) opens it and whatever it sits inside,
+   then brings it into view. Printing opens every fold, so paper never shows a bare title. */
+(function () {
+  function openLinked(id) {
+    var el = null;
+    try { el = id && document.getElementById(decodeURIComponent(id)); } catch (e) {}
+    if (!el) return;
+    var moved = false;
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS" && !d.open) { d.open = true; moved = true; }
+    if (moved && el.scrollIntoView) el.scrollIntoView();
+  }
+  openLinked(location.hash.slice(1));
+  window.addEventListener("hashchange", function () { openLinked(location.hash.slice(1)); });
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openLinked(a.getAttribute("href").slice(1));
+  });
+  window.addEventListener("beforeprint", function () {
+    [].forEach.call(document.querySelectorAll("details"), function (d) { d.open = true; });
+  });
+})();
+
 (function () {
   "use strict";
 
