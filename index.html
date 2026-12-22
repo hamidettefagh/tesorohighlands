@@ -153,32 +153,32 @@
       <a class="hub-card" href="/fire">
         <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-fire"/></svg></div>
         <h3>Fire &amp; Emergency</h3>
-        <p>Live air quality, fire weather, a nearby-fire map, evacuation status, and a saved go-bag checklist.</p>
+        <p>Air, fire weather, fire map, evacuation.</p>
         <span class="tag live">Live</span>
       </a>
       <a class="hub-card" href="/weather">
         <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-weather"/></svg></div>
         <h3>Weather</h3>
-        <p>Live backyard temp, wind, and corrected AQI from our neighborhood sensors, plus a 10-day forecast.</p>
+        <p>Backyard station and a 10-day forecast.</p>
         <span class="tag live">Live</span>
       </a>
       <a class="hub-card" href="/living">
         <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></div>
         <h3>Living Here</h3>
-        <p>Trash day, utilities, schools, hospitals, and fire-zone insurance help for our area.</p>
+        <p>Trash day, utilities, schools, local pros.</p>
         <span class="cardlive" id="clLiving" hidden></span>
       </a>
       <a class="hub-card" href="/events">
         <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></div>
         <h3>Events &amp; Clubs</h3>
-        <p>Local events you can actually attend — tagged for toddlers, kids, teens, and adults, free or paid — plus community happenings.</p>
+        <p>Here and around Santa Clarita, plus clubs.</p>
         <span class="cardlive" id="clEvents" hidden></span>
         <span class="tag live">Auto-updated</span>
       </a>
       <a class="hub-card" href="/hoa">
         <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-hoa"/></svg></div>
         <h3>HOA &amp; Resources</h3>
-        <p>Your HOA documents decoded, the rights every California homeowner has, and how to get involved.</p>
+        <p>Contacts, notices and your rights.</p>
       </a>
     </div>
 
@@ -195,23 +195,11 @@
       <div class="goalrow"><span class="gi">🎒</span><div><b>Schools.</b> Saugus Union School District for TK–6 and the William S. Hart Union High School District for grades 7–12. <a href="/living#schools">Which school is yours</a>.</div></div>
       <div class="goalrow"><span class="gi">📜</span><div><b>The HOA.</b> Every owner belongs to the homeowners association. <a href="/hoa">Our Tesoro Highlands HOA guide</a> explains the CC&amp;Rs, the bylaws and your rights under California law.</div></div>
       <div class="goalrow"><span class="gi">🔥</span><div><b>Wildfire.</b> The hills around us are open brush, and in the January 2025 Hughes Fire our streets were under an evacuation order. <a href="/fire">The Fire page</a> tracks air, fire weather and evacuation zones for our own streets.</div></div>
-      <p class="ggoal">Run by neighbors. This site isn't the HOA, a builder or a real-estate agent.</p>
-    </details>
-
-    <details class="goal">
-      <summary><h2>Why this exists</h2><span class="ghint">tap to read</span></summary>
-      <p class="glede">One calm place for the things that matter to our community — instead of hunting across a dozen apps and group chats when it counts.</p>
-      <div class="goalrow"><span class="gi">🛡️</span><div><b>Safety, centralized.</b> Air quality, fire weather, active fires, and evacuation status pulled from several official sources and brought into one view — tuned to Tesoro Highlands, not a whole region.</div></div>
-      <div class="goalrow"><span class="gi">🏘️</span><div><b>Everyday life, too.</b> Local events for every age and the neighborhood know-how that usually lives buried in chat threads.</div></div>
-      <div class="goalrow"><span class="gi">🤝</span><div><b>Honest and private.</b> Every source is official and public — nothing invented. No accounts, no ads, no cookies — just anonymous visit counts so we can see if it's helping, nothing personal about you. And if a feed goes down, the page says so instead of faking an all-clear.</div></div>
-      <div class="goalrow"><span class="gi">✍️</span><div><b>By neighbors, for neighbors.</b> Built and curated by neighbors, and open to ideas. Spot something wrong, know a great local spot, or want a new feature? Share it in the group chat — this grows with us.</div></div>
-      <p class="ggoal">The goal: the first thing you open when something feels off — and still worth a look when everything's fine.</p>
+      <p class="ggoal">Run by neighbors. This site isn't the HOA, a builder or a real-estate agent. <a href="/about">About this site</a></p>
     </details>
 
   </main>
-    <footer class="thfoot">
-      <p><b>A neighbor project — not the official HOA, and not an official warning system.</b> In an emergency, call 911 and follow CAL FIRE, LA County Fire, and Sheriff evacuation orders. Live fire, air, and weather data come from public government feeds and can lag or be incomplete — always confirm with official sources. Ideas for the site? Bring them to the community group chat.</p>
-    </footer>
+    <footer class="thfoot"><p><b>Run by neighbors, not the HOA.</b> <a href="/about">About and terms</a></p></footer>
   <script src="/trash.js?v=1"></script>
   <script>
   // Living card: only speaks up when trash runs a day late (Burrtec holiday weeks).
@@ -245,7 +233,7 @@
     window.addEventListener("hashchange", openAbout);
   })();
   </script>
-  <script src="/nav.js?v=29" defer></script>
+  <script src="/nav.js?v=30" defer></script>
   <script>
   // "Today" digest: air, fire weather, next events — small live glances.
   (function () {
@@ -499,15 +487,17 @@
     // "New on this site" — a tiny changelog kept in updates.json.
     fetch("/updates.json").then(function (r) { return r.json(); }).then(function (list) {
       if (!Array.isArray(list) || !list.length) return;
-      // The newest three only. Six long lines made this the biggest block on the page,
-      // larger than the five section cards above it.
+      // The newest three only, and only each one's headline: the words up to the first full
+      // stop or colon. Three full entries ran to 300px of small print, and the page each one
+      // links to has the rest. Write new entries headline first.
+      var headOf = function (t) { var m = /^(.{18,}?)(?::\s+|\.\s+(?=[A-Z0-9]))/.exec(String(t || "")); return m ? m[1] : String(t || ""); };
       var dOf = function (s) { var p = String(s || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; };
       $("#snList").innerHTML = list.slice(0, 3).map(function (u) {
         var dd = dOf(u.date);
         var d = dd ? dd.toLocaleDateString([], { month: "short", day: "numeric" }) : "";
         // updates.json is ours, but same rule as every feed: only real paths/URLs become links.
         var h = /^(\/|https?:\/\/)/i.test(u.href || "") ? u.href : "/";
-        return '<a href="' + esc(h) + '"><span class="nd">' + esc(d) + "</span>" + esc(u.text || "") + "</a>";
+        return '<a href="' + esc(h) + '"><span class="nl"><span class="nd">' + esc(d) + "</span>" + esc(headOf(u.text)) + "</span></a>";
       }).join("");
       $("#siteNews").hidden = false;
     }).catch(function () {});

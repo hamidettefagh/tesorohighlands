@@ -248,6 +248,9 @@ invalid text that crashes URL encoding. Use `[...str]` to work in code points.
 - **Nothing invented.** Every fact links to or comes from an official source.
 - **The site is unofficial.** It's not the HOA and not an emergency service. Copy
   should never imply otherwise.
+- **Small print lives on `/about`.** A page's footer is one line: who runs the site, and
+  a link to About. Add a caution to a page only where it changes what someone should do
+  there, like the Fire page's line about calling 911.
 - **No board meeting schedules or internal HOA matters.** Neighbors asked for this
   specifically. Beyond the association's contacts and short summaries of notices it
   sends every resident (an amenity opening, a new management company), the HOA page

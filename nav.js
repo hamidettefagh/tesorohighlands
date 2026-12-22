@@ -122,13 +122,11 @@
      all pages get the same one and it can't drift. One route, the group chat: it's
      where neighbors already send them, and it needs no extra account. */
   (function () {
-    var foot = document.querySelector(".thfoot") || document.getElementById("foot");
+    var foot = document.querySelector(".thfoot") || document.getElementById("footAbout") || document.getElementById("foot");
     if (!foot) return;
     var p = document.createElement("p");
     p.className = "fixit";
-    p.innerHTML = '<b>Spot something wrong?</b> Out-of-date phone number, wrong hours, a broken link — ' +
-      'tell a neighbor in the community group chat. ' +
-      'Corrections are the most useful thing you can send.';
+    p.innerHTML = '<b>Spot a mistake?</b> Tell the community group chat.';
     // The fire page's footer is itself a <p>, and a <p> can't nest — insert after.
     if (foot.tagName === "P") foot.parentNode.insertBefore(p, foot.nextSibling);
     else foot.appendChild(p);

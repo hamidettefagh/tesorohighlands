@@ -126,7 +126,13 @@
     .dstrip::-webkit-scrollbar{display:none;}
     .dcell{flex:none;width:72px;}
   }
-  .sources{font-size:12.5px;color:var(--muted);line-height:1.6;margin:28px 2px 0;padding-top:14px;border-top:1px solid var(--line);}
+  /* Folded (2026-12-21): 170 words of small print that most visits never need. */
+  .sources{font-size:12.5px;color:var(--muted);line-height:1.6;margin:28px 2px 0;border-top:1px solid var(--line);}
+  .sources summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:13.5px;font-weight:620;color:var(--ink-2);}
+  .sources summary::-webkit-details-marker{display:none;}
+  .sources summary::after{content:"Show ▾";flex:none;font-size:12.5px;font-weight:600;color:var(--muted);}
+  .sources[open] summary::after{content:"Hide ▴";}
+  .sources p{margin:0 0 6px;}
   .sources a{color:var(--accent);font-weight:600;text-decoration:none;}
   .sources a:hover{text-decoration:underline;}
   .band-unavail{font-size:13px;color:var(--muted);padding:12px 2px;}
@@ -344,21 +350,20 @@
     <div class="seas" id="seasonLog"></div>
   </section>
 
-  <div class="sources" id="sources">
-    <b>Sources.</b> Right-now weather is a backyard WeatherFlow Tempest in Tesoro Highlands, in Valencia, CA 91354 (Santa Clarita).
+  <details class="sources" id="sources">
+    <summary>Where these numbers come from</summary>
+    <p>Right-now weather is a backyard WeatherFlow Tempest in Tesoro Highlands, in Valencia, CA 91354 (Santa Clarita).
     Air quality is a backyard PurpleAir, shown as EPA-corrected US AQI; when it's down or fails its quality check, the nearest EPA monitor stands in.
     Rain totals are measured by that same station. WeatherFlow checks each day&rsquo;s total against radar and nearby gauges and may adjust it, so a recent day can change a little; <a href="https://pw.lacounty.gov/core-service-areas/water-resources/precipitation/" target="_blank" rel="noopener">LA County&rsquo;s official rain gauges ↗</a> are there to compare.
     The 24-hour chart and bands, the 10-day band, and every forecast amount are WeatherFlow&rsquo;s Better Forecast for that same station — a model, not something the sensors measured.
     Alerts under the title are from the National Weather Service.
-    For fires, evacuation, and official alerts, see <a href="/fire">Fire &amp; Emergency</a>.
-  </div>
+    For fires, evacuation, and official alerts, see <a href="/fire">Fire &amp; Emergency</a>.</p>
+  </details>
 
 </main>
 
-  <footer class="thfoot">
-    <p><b>A neighbor project — not the official HOA, and not an official warning system.</b> These are neighborhood sensors and a commercial forecast, not a government monitor network. In an emergency, call 911 and follow official orders. &nbsp;<a href="/">← Back to the hub</a></p>
-  </footer>
-<script src="/nav.js?v=29" defer></script>
+  <footer class="thfoot"><p><b>Run by neighbors, not the HOA.</b> <a href="/about">About and terms</a></p></footer>
+<script src="/nav.js?v=30" defer></script>
 <script>
 "use strict";
 

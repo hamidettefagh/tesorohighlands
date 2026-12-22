@@ -64,6 +64,8 @@ functions (some need repo secrets on Vercel).
 /hoa         the association's contacts, its notices to residents (summarized), CA
              homeowner rights, your documents, the dispute ladder
              (deliberately no board schedules or internal community matters)
+/about       who runs the site and its small print: not the HOA, not an official warning
+             system, not advice, what stays off the site, privacy. Every footer links here
 /business    neighbor-owned businesses: owners submit a form, the site owner approves.
              Hidden until it launches: unlinked, out of the sitemap, noindex
 /treats      Halloween treat map for the houses behind the gate: neighbors-only
@@ -78,7 +80,7 @@ functions (some need repo secrets on Vercel).
 ## Project layout
 
 ```
-index.html weather.html fire.html events.html living.html hoa.html 404.html
+index.html weather.html fire.html events.html living.html hoa.html about.html 404.html
 th.css                the only stylesheet — design tokens (light/dark) + shell
 theme.js              theme boot, runs before first paint so there's no flash
 nav.js                injected nav, theme toggle, site-wide live status strip
