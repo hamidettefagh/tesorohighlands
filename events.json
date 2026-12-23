@@ -1,13 +1,12 @@
 {
-  "generatedAt": "2026-12-22T11:34:54.942Z",
+  "generatedAt": "2026-12-23T11:27:51.062Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
       "title": "Winter Camp Youth Adventures 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-youth-adventures-2026",
-      "start": "2026-12-22T08:00",
+      "start": "2026-12-23T08:00",
       "dates": [
-        "2026-12-22T08:00",
         "2026-12-23T08:00",
         "2026-12-28T08:00",
         "2026-12-29T08:00",
@@ -18,7 +17,7 @@
         "2027-01-07T08:00",
         "2027-01-08T08:00"
       ],
-      "repeats": 9,
+      "repeats": 8,
       "venue": "Newhall Community Center",
       "city": "Santa Clarita",
       "free": false,
@@ -32,9 +31,8 @@
     {
       "title": "Winter Camp Teen Experience 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-teen-experience-20262027-at-newhall-community-center",
-      "start": "2026-12-22T09:00",
+      "start": "2026-12-23T09:00",
       "dates": [
-        "2026-12-22T09:00",
         "2026-12-23T09:00",
         "2026-12-28T09:00",
         "2026-12-29T09:00",
@@ -45,7 +43,7 @@
         "2027-01-07T09:00",
         "2027-01-08T09:00"
       ],
-      "repeats": 9,
+      "repeats": 8,
       "venue": "Newhall Community Center",
       "city": "Santa Clarita",
       "free": false,
@@ -56,97 +54,6 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Smarty Pants Storytime",
-      "url": "https://visit.lacountylibrary.org/event/17739226",
-      "start": "2026-12-22T10:30",
-      "venue": "Castaic Library",
-      "city": "Castaic",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers"
-      ],
-      "source": "LA County Library",
-      "dates": [
-        "2026-12-22T10:30"
-      ],
-      "added": "2026-12-19T10:14:40.620Z"
-    },
-    {
-      "title": "Bestsellers Book Club: Bright Lights, Big Christmas by Mary Kay Andrews",
-      "url": "https://visit.lacountylibrary.org/event/17882381",
-      "start": "2026-12-22T12:00",
-      "venue": "Stevenson Ranch Library",
-      "city": "Stevenson Ranch",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "LA County Library",
-      "dates": [
-        "2026-12-22T12:00"
-      ],
-      "added": "2026-12-19T10:14:40.620Z"
-    },
-    {
-      "title": "Celebrate Holiday Festivities with Holidays at Hart & Main Pop-Up Bar",
-      "url": "https://calendar.santaclarita.gov/event/celebrate-holiday-festivities-with-holidays-at-hart-main-pop-up-bar",
-      "start": "2026-12-22T17:00",
-      "dates": [
-        "2026-12-22T17:00",
-        "2026-12-23T17:00"
-      ],
-      "repeats": 1,
-      "venue": null,
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Open Mic Night @ Route 66",
-      "url": "https://calendar.santaclarita.gov/event/open-mic-night-route-66",
-      "start": "2026-12-22T18:00",
-      "dates": [
-        "2026-12-22T18:00",
-        "2026-12-29T18:00"
-      ],
-      "repeats": 1,
-      "venue": "Route 66 Classic Grill",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "It's a Wonderful Life",
-      "url": "https://app.arts-people.com/index.php?show=355914",
-      "start": "2026-12-22T19:00",
-      "dates": [
-        "2026-12-22T19:00",
-        "2026-12-23T19:00"
-      ],
-      "repeats": 1,
-      "venue": "Canyon Theatre Guild",
-      "city": "Newhall",
-      "free": false,
-      "price": "$21–$25",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Canyon Theatre Guild",
-      "added": "2026-12-19T17:42:21.159Z"
     },
     {
       "title": "Smarty Pants Storytime",
@@ -297,6 +204,24 @@
       "added": "2026-10-20T13:32:46.873Z"
     },
     {
+      "title": "Celebrate Holiday Festivities with Holidays at Hart & Main Pop-Up Bar",
+      "url": "https://calendar.santaclarita.gov/event/celebrate-holiday-festivities-with-holidays-at-hart-main-pop-up-bar",
+      "start": "2026-12-23T17:00",
+      "dates": [
+        "2026-12-23T17:00"
+      ],
+      "repeats": 0,
+      "venue": null,
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
       "title": "Different Zines, Different Themes",
       "url": "https://santaclarita.librarycalendar.com/event/different-zines-different-themes-26302",
       "start": "2026-12-23T18:00",
@@ -376,6 +301,20 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
+      "title": "It's a Wonderful Life",
+      "url": "https://app.arts-people.com/index.php?show=355914",
+      "start": "2026-12-23T19:00",
+      "venue": "Canyon Theatre Guild",
+      "city": "Newhall",
+      "free": false,
+      "price": "$21–$25",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Canyon Theatre Guild",
+      "added": "2026-12-19T17:42:21.159Z"
     },
     {
       "title": "Hart Mansion Group Tour 10:00a.m.",
@@ -759,6 +698,24 @@
       ],
       "source": "Valencia Town Center",
       "added": "2026-11-04T12:06:26.438Z"
+    },
+    {
+      "title": "Open Mic Night @ Route 66",
+      "url": "https://calendar.santaclarita.gov/event/open-mic-night-route-66",
+      "start": "2026-12-29T18:00",
+      "dates": [
+        "2026-12-29T18:00"
+      ],
+      "repeats": 0,
+      "venue": "Route 66 Classic Grill",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
     },
     {
       "title": "Noon Year's Eve Ball Drop: a midday countdown for kids during open skate",
