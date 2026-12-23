@@ -1,13 +1,106 @@
 {
-  "generatedAt": "2026-12-22T19:57:20.243Z",
+  "generatedAt": "2026-12-23T19:38:56.462Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Free Kids Workshop: Claw Machine Bank at Home Depot",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2026-12-23T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Weekly Thursday Storytime at Barnes & Noble",
+      "url": "https://stores.barnesandnoble.com/store/2642?view=calendar",
+      "start": "2026-12-24T15:00",
+      "venue": "Barnes & Noble, 23630 Valencia Blvd",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers",
+        "kids"
+      ],
+      "source": "Web (AI)",
+      "via": "Barnes & Noble",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2026-12-27T08:00",
+      "venue": "College of the Canyons, Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2026-12-27T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2026-12-30T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "New Year's Eve Celebration at Six Flags Magic Mountain",
+      "url": "https://www.sixflags.com/magicmountain/events/new-year-s-eve-at-six-flags-magic-mountain",
+      "start": "2026-12-31T20:00",
+      "venue": "Six Flags Magic Mountain",
+      "city": "Valencia",
+      "free": false,
+      "price": null,
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Six Flags Magic Mountain",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Free Claw Machine Bank Kids Workshop at Home Depot",
       "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
       "start": "2027-01-02T09:00",
-      "venue": "Home Depot, Newhall Ranch Rd, Valencia",
+      "venue": "Home Depot, Newhall Ranch Rd",
       "city": "Valencia",
       "free": true,
       "price": "Free",
@@ -15,14 +108,152 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "Home Depot",
-      "added": "2026-12-22T19:57:20.243Z"
+      "via": "The Home Depot",
+      "added": "2026-12-23T19:38:56.462Z"
     },
     {
-      "title": "Free Kids Workshop: Winter Play Lodge at Lowe's",
+      "title": "DEAF & ASL Social Gathering at Pocock Brewing Company",
+      "url": "https://deafcal.org/venue/pocock-brewing-company/",
+      "start": "2027-01-02T17:00",
+      "venue": "Pocock Brewing Company",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Deaf Cal",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-03T08:00",
+      "venue": "College of the Canyons, Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-03T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-06T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-10T08:00",
+      "venue": "College of the Canyons, Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-10T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Candlelight: Vivaldi's Four Seasons",
+      "url": "https://feverup.com/en/santa-clarita-ca-us/candlelight",
+      "start": "2027-01-10T18:00",
+      "venue": "Hyatt Regency Valencia",
+      "city": "Valencia",
+      "free": false,
+      "price": "$34.99",
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Fever / Candlelight",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Candlelight: Coldplay vs. Imagine Dragons",
+      "url": "https://feverup.com/en/santa-clarita-ca-us/candlelight",
+      "start": "2027-01-10T20:15",
+      "venue": "Hyatt Regency Valencia",
+      "city": "Valencia",
+      "free": false,
+      "price": "$31.97",
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Fever / Candlelight",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-13T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Free Winter Play Lodge Kids Workshop at Lowe's",
       "url": "https://thekrazycouponlady.com/tips/store-hacks/lowes-kids-workshop-kits",
       "start": "2027-01-16T10:00",
-      "venue": "Lowe's, Bouquet Canyon Rd, Santa Clarita (select stores, call ahead)",
+      "venue": "Lowe's (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -30,8 +261,116 @@
         "kids"
       ],
       "source": "Web (AI)",
-      "via": "The Krazy Coupon Lady",
-      "added": "2026-12-22T19:57:20.243Z"
+      "via": "Lowe's",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Candlelight: Tribute to Michael Jackson",
+      "url": "https://feverup.com/en/santa-clarita-ca-us/candlelight",
+      "start": "2027-01-16T17:00",
+      "venue": "Valencia United Methodist Church",
+      "city": "Valencia",
+      "free": false,
+      "price": "$44.06",
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Fever / Candlelight",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Candlelight: Tribute to Fleetwood Mac",
+      "url": "https://feverup.com/en/santa-clarita-ca-us/candlelight",
+      "start": "2027-01-16T19:15",
+      "venue": "Valencia United Methodist Church",
+      "city": "Valencia",
+      "free": false,
+      "price": "$33.64",
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Fever / Candlelight",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-17T08:00",
+      "venue": "College of the Canyons, Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-17T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-20T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Candlelight: Queen vs. ABBA",
+      "url": "https://feverup.com/en/santa-clarita-ca-us/candlelight",
+      "start": "2027-01-24T18:45",
+      "venue": "Hyatt Regency Valencia",
+      "city": "Valencia",
+      "free": false,
+      "price": "$23.00",
+      "audience": [
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Fever / Candlelight",
+      "added": "2026-12-23T19:38:56.462Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-27T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-23T19:38:56.462Z"
     }
   ]
 }
