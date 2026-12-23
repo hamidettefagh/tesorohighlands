@@ -118,5 +118,16 @@
     "flyerH": 1250,
     "flyerAlt": "Flyer: The Retreat. Wine Down Wednesdays at The Retreat. Starts at 5:00 PM. First date: 12/23. Bring your own wine to share! The details are written out in the text beside it.",
     "host": "Details from The Retreat’s flyer. This site only shares them."
+  },
+  {
+    "title": "Monday Night Football: Giants vs. Lions",
+    "short": "Monday Night Football",
+    "emoji": "🏈",
+    "featured": true,
+    "date": "2026-12-28T17:15",
+    "time": "5:15 PM",
+    "place": "The Retreat",
+    "note": "Game night with friends and neighbors. Wear your jersey, bring refreshments, cheer on your team and be a good sport.",
+    "url": ""
   }
 ]
