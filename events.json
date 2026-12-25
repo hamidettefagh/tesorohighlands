@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T15:42:56.661Z",
+  "generatedAt": "2026-12-25T21:19:08.638Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
       "title": "Santa Clarita Shuffle Scavenger Hunt",
-      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864399118",
-      "start": "2026-12-25T11:00",
+      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864400121",
+      "start": "2026-12-25T13:00",
       "venue": "Coffee Kiosk",
       "city": "Santa Clarita",
       "free": false,
