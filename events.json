@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:27:47.722Z",
+  "generatedAt": "2026-12-25T06:05:08.351Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -24,20 +24,6 @@
       ],
       "repeats": 5,
       "added": "2026-12-15T05:03:59.884Z"
-    },
-    {
-      "title": "Santa Clarita Shuffle Scavenger Hunt",
-      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864397112",
-      "start": "2026-12-24T11:00",
-      "venue": "Coffee Kiosk",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$25",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-12-24T00:20:39.630Z"
     },
     {
       "title": "Hart Mansion Group Tour 11:00a.m.",
@@ -161,6 +147,20 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "Santa Clarita Shuffle Scavenger Hunt",
+      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864399118",
+      "start": "2026-12-25T11:00",
+      "venue": "Coffee Kiosk",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": "$25",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Eventbrite",
+      "added": "2026-12-24T00:20:39.630Z"
     },
     {
       "title": "Live Music at Lucky Luke Brewing",
@@ -1731,6 +1731,20 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "ROCKY WHATULE -  Laugh Track's Comedy Club - Valencia CA",
+      "url": "https://www.eventbrite.com/e/rocky-whatule-laugh-tracks-comedy-club-valencia-ca-tickets-2004976096477",
+      "start": "2027-02-12T19:00",
+      "venue": "Embassy Suites by Hilton Valencia",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": "$28.52–$60.54",
+      "audience": [
+        "adults"
+      ],
+      "source": "Eventbrite",
+      "added": "2026-12-25T06:05:08.351Z"
     },
     {
       "title": "Mahjong [the play} Performance at the 360 Suites",
