@@ -1,153 +1,7 @@
 {
-  "generatedAt": "2026-12-25T06:05:08.351Z",
+  "generatedAt": "2026-12-25T15:42:56.661Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Hart Mansion Group Tour 10:00a.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/copy-hart-mansion-group-tour-1000am-36560",
-      "start": "2026-12-24T10:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-24T10:00",
-        "2026-12-26T10:00",
-        "2026-12-31T10:00",
-        "2027-01-02T10:00",
-        "2027-01-07T10:00",
-        "2027-01-08T10:00"
-      ],
-      "repeats": 5,
-      "added": "2026-12-15T05:03:59.884Z"
-    },
-    {
-      "title": "Hart Mansion Group Tour 11:00a.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-group-tour-1100am-36639",
-      "start": "2026-12-24T11:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-24T11:00",
-        "2026-12-30T11:00",
-        "2026-12-31T11:00",
-        "2027-01-06T11:00",
-        "2027-01-07T11:00",
-        "2027-01-08T11:00",
-        "2027-01-13T11:00"
-      ],
-      "repeats": 6,
-      "added": "2026-12-13T00:06:31.164Z"
-    },
-    {
-      "title": "Greater Thursdays & Saturdays at Greater Pacific Restaurant",
-      "url": "https://calendar.santaclarita.gov/event/great-pacific-oktoberfest",
-      "start": "2026-12-24T17:00",
-      "dates": [
-        "2026-12-24T17:00",
-        "2026-12-26T17:00",
-        "2026-12-31T17:00",
-        "2027-01-02T17:00",
-        "2027-01-07T17:00",
-        "2027-01-09T17:00",
-        "2027-01-14T17:00",
-        "2027-01-16T17:00",
-        "2027-01-21T17:00",
-        "2027-01-23T17:00",
-        "2027-01-28T17:00",
-        "2027-01-30T17:00",
-        "2027-02-04T17:00",
-        "2027-02-06T17:00",
-        "2027-02-11T17:00",
-        "2027-02-13T17:00"
-      ],
-      "repeats": 15,
-      "venue": "Greater Pacific Restaurant",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Christmas Eve Candlelight Service at Church of the Canyons",
-      "url": "https://calendar.santaclarita.gov/event/christmas-eve-candlelight-service-at-church-of-the-canyons-4293",
-      "start": "2026-12-24T18:00",
-      "dates": [
-        "2026-12-24T18:00"
-      ],
-      "repeats": 0,
-      "venue": null,
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Bingo with Budds",
-      "url": "https://calendar.santaclarita.gov/event/bingo-with-budds",
-      "start": "2026-12-24T19:00",
-      "dates": [
-        "2026-12-24T19:00",
-        "2026-12-31T19:00",
-        "2027-01-07T19:00",
-        "2027-01-14T19:00",
-        "2027-01-21T19:00",
-        "2027-01-28T19:00"
-      ],
-      "repeats": 5,
-      "venue": "Pocock Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Borderline Country Line Dancing Night",
-      "url": "https://calendar.santaclarita.gov/event/borderline-country-line-dancing-night",
-      "start": "2026-12-24T20:00",
-      "dates": [
-        "2026-12-24T20:00",
-        "2026-12-31T20:00",
-        "2027-01-07T20:00",
-        "2027-01-14T20:00",
-        "2027-01-21T20:00",
-        "2027-01-28T20:00",
-        "2027-02-04T20:00",
-        "2027-02-11T20:00"
-      ],
-      "repeats": 7,
-      "venue": "Santa Clarita Sports Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:39:02.513Z"
-    },
     {
       "title": "Santa Clarita Shuffle Scavenger Hunt",
       "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864399118",
@@ -210,6 +64,29 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "Hart Mansion Group Tour 10:00a.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/copy-hart-mansion-group-tour-1000am-36561",
+      "start": "2026-12-26T10:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-26T10:00",
+        "2026-12-31T10:00",
+        "2027-01-02T10:00",
+        "2027-01-07T10:00",
+        "2027-01-08T10:00",
+        "2027-01-14T10:00"
+      ],
+      "repeats": 5,
+      "added": "2026-12-15T05:03:59.884Z"
     },
     {
       "title": "Sit and Stitch",
@@ -293,9 +170,10 @@
         "2027-01-08T12:00",
         "2027-01-09T12:00",
         "2027-01-10T12:00",
-        "2027-01-13T12:00"
+        "2027-01-13T12:00",
+        "2027-01-14T12:00"
       ],
-      "repeats": 10,
+      "repeats": 11,
       "added": "2026-07-25T09:59:46.269Z"
     },
     {
@@ -321,9 +199,10 @@
         "2027-01-08T13:00",
         "2027-01-09T13:00",
         "2027-01-10T13:00",
-        "2027-01-13T13:00"
+        "2027-01-13T13:00",
+        "2027-01-14T13:00"
       ],
-      "repeats": 10,
+      "repeats": 11,
       "added": "2026-10-20T13:32:46.873Z"
     },
     {
@@ -349,9 +228,10 @@
         "2027-01-08T14:00",
         "2027-01-09T14:00",
         "2027-01-10T14:00",
-        "2027-01-13T14:00"
+        "2027-01-13T14:00",
+        "2027-01-14T14:00"
       ],
-      "repeats": 10,
+      "repeats": 11,
       "added": "2026-10-20T13:32:46.873Z"
     },
     {
@@ -376,6 +256,38 @@
       ],
       "repeats": 5,
       "added": "2026-12-16T15:23:02.077Z"
+    },
+    {
+      "title": "Greater Thursdays & Saturdays at Greater Pacific Restaurant",
+      "url": "https://calendar.santaclarita.gov/event/great-pacific-oktoberfest",
+      "start": "2026-12-26T17:00",
+      "dates": [
+        "2026-12-26T17:00",
+        "2026-12-31T17:00",
+        "2027-01-02T17:00",
+        "2027-01-07T17:00",
+        "2027-01-09T17:00",
+        "2027-01-14T17:00",
+        "2027-01-16T17:00",
+        "2027-01-21T17:00",
+        "2027-01-23T17:00",
+        "2027-01-28T17:00",
+        "2027-01-30T17:00",
+        "2027-02-04T17:00",
+        "2027-02-06T17:00",
+        "2027-02-11T17:00",
+        "2027-02-13T17:00"
+      ],
+      "repeats": 14,
+      "venue": "Greater Pacific Restaurant",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
     },
     {
       "title": "Foodies & New Friends: Santa Clarita | 30's Edition",
@@ -577,6 +489,30 @@
       "added": "2026-12-13T09:31:44.426Z"
     },
     {
+      "title": "Hart Mansion Group Tour 11:00a.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-group-tour-1100am-36640",
+      "start": "2026-12-30T11:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-30T11:00",
+        "2026-12-31T11:00",
+        "2027-01-06T11:00",
+        "2027-01-07T11:00",
+        "2027-01-08T11:00",
+        "2027-01-13T11:00",
+        "2027-01-14T11:00"
+      ],
+      "repeats": 6,
+      "added": "2026-12-13T00:06:31.164Z"
+    },
+    {
       "title": "English Conversation Club",
       "url": "https://santaclarita.librarycalendar.com/event/placeholder-english-conversation-club-36290",
       "start": "2026-12-30T11:00",
@@ -652,6 +588,52 @@
       ],
       "source": "Neighbor tip",
       "added": "2026-12-19T17:44:48.077Z"
+    },
+    {
+      "title": "Bingo with Budds",
+      "url": "https://calendar.santaclarita.gov/event/bingo-with-budds",
+      "start": "2026-12-31T19:00",
+      "dates": [
+        "2026-12-31T19:00",
+        "2027-01-07T19:00",
+        "2027-01-14T19:00",
+        "2027-01-21T19:00",
+        "2027-01-28T19:00"
+      ],
+      "repeats": 4,
+      "venue": "Pocock Brewing",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
+      "title": "Borderline Country Line Dancing Night",
+      "url": "https://calendar.santaclarita.gov/event/borderline-country-line-dancing-night",
+      "start": "2026-12-31T20:00",
+      "dates": [
+        "2026-12-31T20:00",
+        "2027-01-07T20:00",
+        "2027-01-14T20:00",
+        "2027-01-21T20:00",
+        "2027-01-28T20:00",
+        "2027-02-04T20:00",
+        "2027-02-11T20:00"
+      ],
+      "repeats": 6,
+      "venue": "Santa Clarita Sports Center",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "everyone"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:39:02.513Z"
     },
     {
       "title": "New Year's Eve at Six Flags Magic Mountain: live bands, family countdowns and midnight fireworks",
