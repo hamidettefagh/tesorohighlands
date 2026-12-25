@@ -1,63 +1,63 @@
 {
-  "generatedAt": "2026-12-18T19:52:54.334Z",
-  "weekendOf": "2026-12-18",
+  "generatedAt": "2026-12-25T20:42:47.558Z",
+  "weekendOf": "2026-12-25",
   "model": "claude-haiku-4-5",
-  "intro": "Here are some fun things happening around Santa Clarita this weekend.",
+  "intro": "Here's what's happening around Santa Clarita this weekend.",
   "picks": [
     {
+      "emoji": "🏍️",
+      "day": "Sat",
+      "time": "9 AM",
+      "title": "Motorcycles and Coffee",
+      "price": "free",
+      "note": "Free morning hangout with coffee and bikes.",
+      "url": "https://calendar.santaclarita.gov/event/motorcycles-and-coffee"
+    },
+    {
       "emoji": "🏛️",
-      "day": "Fri",
+      "day": "Sat",
       "time": "10 AM",
       "title": "Hart Mansion Group Tour 10:00a.m.",
       "price": "free",
-      "note": "Free local history tour for all ages",
-      "url": "https://santaclarita.librarycalendar.com/event/copy-hart-mansion-group-tour-1000am-36558"
+      "note": "Historic mansion tours, free and kid-friendly.",
+      "url": "https://santaclarita.librarycalendar.com/event/copy-hart-mansion-group-tour-1000am-36561"
     },
     {
-      "emoji": "🚌",
+      "emoji": "🦙",
+      "day": "Sun",
+      "time": "",
+      "title": "Visit The Gentle Barn",
+      "price": "from $15",
+      "note": "Animal sanctuary visit; discounted kids admission.",
+      "url": "https://calendar.santaclarita.gov/event/visit_the_gentle_barn_5048"
+    },
+    {
+      "emoji": "🎵",
       "day": "Fri",
       "time": "6 PM",
-      "title": "Holiday Light Tour: a bus ride past the city's holiday lights, 6–9 PM",
-      "price": "from $3",
-      "note": "Budget-friendly holiday lights tour, $3 or free with donation",
-      "url": "https://santaclaritatransit.com/holiday-light-tour/"
+      "title": "Live Music at Lucky Luke Brewing",
+      "price": "",
+      "note": "Live music at a local brewery Friday night.",
+      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing"
     },
     {
-      "emoji": "🌽",
-      "day": "Sat",
-      "time": "8:30 AM",
-      "title": "Old Town Newhall Farmers Market",
-      "price": "free",
-      "note": "Free farmers market with kids, teens, adults",
-      "url": "https://oldtownnewhall.com/old-town-newhall-farmers-market/"
-    },
-    {
-      "emoji": "🎄",
-      "day": "Sat",
-      "time": "10 AM",
-      "title": "Christmas Cheer with Cindy Lou Who & the Grinch",
-      "price": "free",
-      "note": "Free holiday characters meet-and-greet for kids",
-      "url": "https://www.valenciatowncenter.com/event/47166-christmas-cheer-cindy-lou-and-the-grinch"
-    },
-    {
-      "emoji": "🎤",
+      "emoji": "🍽️",
       "day": "Sat",
       "time": "7 PM",
-      "title": "Comedy Night at Le Ranch",
-      "price": "$12.51–$23.18",
-      "note": "Local comedy night for adults",
-      "url": "https://www.eventbrite.com/e/comedy-night-at-le-ranch-tickets-2004994948865"
+      "title": "Foodies & New Friends: Santa Clarita | 30's Edition",
+      "price": "$23.18",
+      "note": "Social dinner for 30-somethings, Saturday evening.",
+      "url": "https://www.eventbrite.com/e/foodies-new-friends-santa-clarita-30s-edition-tickets-1986371017184"
     },
     {
-      "emoji": "🩰",
+      "emoji": "🎭",
       "day": "Sun",
-      "time": "1 PM",
-      "title": "Santa Clarita Ballet: The Nutcracker",
-      "price": "$69+",
-      "note": "The Nutcracker ballet performance",
-      "url": "https://santaclaritamagazine.com/2026/10/santa-clarita-ballet-presents-32nd-annual-the-nutcracker-2026/"
+      "time": "4 PM",
+      "title": "The Gift of the Magi @ Newhall Mansion",
+      "price": "from $20",
+      "note": "Festive performance at a historic venue, $20–$25.",
+      "url": "https://calendar.santaclarita.gov/event/the-gift-of-the-magi-newhall-mansion"
     }
   ],
-  "waText": "🌵 *This weekend near Tesoro Highlands*\nHere are some fun things happening around Santa Clarita this weekend.\n\n🏛️ *Fri 10 AM* — Hart Mansion Group Tour 10:00a.m. (free)\n   Free local history tour for all ages\n🚌 *Fri 6 PM* — Holiday Light Tour: a bus ride past the city's holiday lights, 6–9 PM (from $3)\n   Budget-friendly holiday lights tour, $3 or free with donation\n🌽 *Sat 8:30 AM* — Old Town Newhall Farmers Market (free)\n   Free farmers market with kids, teens, adults\n🎄 *Sat 10 AM* — Christmas Cheer with Cindy Lou Who & the Grinch (free)\n   Free holiday characters meet-and-greet for kids\n🎤 *Sat 7 PM* — Comedy Night at Le Ranch ($12.51–$23.18)\n   Local comedy night for adults\n🩰 *Sun 1 PM* — Santa Clarita Ballet: The Nutcracker ($69+)\n   The Nutcracker ballet performance\n\nFull list → https://tesorohighlands.com/events"
+  "waText": "🌵 *This weekend near Tesoro Highlands*\nHere's what's happening around Santa Clarita this weekend.\n\n🏍️ *Sat 9 AM* — Motorcycles and Coffee (free)\n   Free morning hangout with coffee and bikes.\n🏛️ *Sat 10 AM* — Hart Mansion Group Tour 10:00a.m. (free)\n   Historic mansion tours, free and kid-friendly.\n🦙 *Sun* — Visit The Gentle Barn (from $15)\n   Animal sanctuary visit; discounted kids admission.\n🎵 *Fri 6 PM* — Live Music at Lucky Luke Brewing\n   Live music at a local brewery Friday night.\n🍽️ *Sat 7 PM* — Foodies & New Friends: Santa Clarita | 30's Edition ($23.18)\n   Social dinner for 30-somethings, Saturday evening.\n🎭 *Sun 4 PM* — The Gift of the Magi @ Newhall Mansion (from $20)\n   Festive performance at a historic venue, $20–$25.\n\nFull list → https://tesorohighlands.com/events"
 }
