@@ -1,123 +1,43 @@
 {
-  "generatedAt": "2026-12-25T19:22:51.707Z",
+  "generatedAt": "2026-12-26T18:13:11.656Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2026-12-25",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2026-12-25T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Santa Clarita Certified Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/santa-clarita-farmers-market",
-      "start": "2026-12-27T08:00",
-      "venue": "College of the Canyons Parking Lot 5, Valencia Blvd & Rockwell Canyon Rd",
-      "city": "Santa Clarita",
+      "title": "Old Town Newhall Farmers Market",
+      "url": "https://santaclarita.gov/arts-and-culture/events/",
+      "start": "2026-12-26T08:30",
+      "venue": "Old Town Newhall Library",
+      "city": "Newhall",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
+      "via": "City of Santa Clarita",
+      "added": "2026-12-26T18:13:11.656Z"
     },
     {
       "title": "Valencia FivePoint Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
       "start": "2026-12-27T08:30",
-      "venue": "Valencia FivePoint Farmers Market, Magic Mountain Parkway at Navigation Avenue",
+      "venue": "FivePoint Farmers Market, 27426 Navigation Ave",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
+      "added": "2026-12-26T18:13:11.656Z"
     },
     {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2026-12-30T15:00",
-      "venue": "Canyon Country Community Center",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "New Year's Eve Celebration at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events/new-year-s-eve-at-six-flags-magic-mountain",
-      "start": "2026-12-31T20:00",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-01T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Free Claw Machine Bank Kids Workshop at Home Depot",
+      "title": "Free Home Depot Kids Workshop: Claw Machine Bank",
       "url": "https://www.homedepot.com/c/kids-workshop",
       "start": "2027-01-02T09:00",
-      "venue": "Home Depot, Golden Triangle Rd",
+      "venue": "The Home Depot, Golden Triangle Rd (select stores)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -126,82 +46,33 @@
       ],
       "source": "Web (AI)",
       "via": "The Home Depot",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Santa Clarita Certified Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/santa-clarita-farmers-market",
-      "start": "2027-01-03T08:00",
-      "venue": "College of the Canyons Parking Lot 5, Valencia Blvd & Rockwell Canyon Rd",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
+      "added": "2026-12-26T18:13:11.656Z"
     },
     {
       "title": "Valencia FivePoint Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
       "start": "2027-01-03T08:30",
-      "venue": "Valencia FivePoint Farmers Market, Magic Mountain Parkway at Navigation Avenue",
+      "venue": "FivePoint Farmers Market, 27426 Navigation Ave",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
+      "added": "2026-12-26T18:13:11.656Z"
     },
     {
       "title": "Canyon Country Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-06T15:00",
+      "start": "2027-01-06T16:00",
       "venue": "Canyon Country Community Center",
-      "city": "Santa Clarita",
+      "city": "Canyon Country",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-08T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Santa Clarita Certified Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/santa-clarita-farmers-market",
-      "start": "2027-01-10T08:00",
-      "venue": "College of the Canyons Parking Lot 5, Valencia Blvd & Rockwell Canyon Rd",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
@@ -211,54 +82,52 @@
       "title": "Valencia FivePoint Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
       "start": "2027-01-10T08:30",
-      "venue": "Valencia FivePoint Farmers Market, Magic Mountain Parkway at Navigation Avenue",
+      "venue": "FivePoint Farmers Market, 27426 Navigation Ave",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
+      "added": "2026-12-26T18:13:11.656Z"
     },
     {
       "title": "Canyon Country Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-13T15:00",
+      "start": "2027-01-13T16:00",
       "venue": "Canyon Country Community Center",
-      "city": "Santa Clarita",
+      "city": "Canyon Country",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
       "added": "2026-12-25T19:22:51.707Z"
     },
     {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-15T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
+      "title": "Barnes & Noble Weekly Thursday Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642?cat=KAT&subtype=detailList",
+      "start": "2027-01-14T15:00",
+      "venue": "Barnes & Noble, 23630 Valencia Blvd",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
       "audience": [
-        "adults"
+        "kids"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
+      "via": "Barnes & Noble",
+      "added": "2026-12-26T18:13:11.656Z"
     },
     {
-      "title": "Free Winter Play Lodge Kids Workshop at Lowe's",
-      "url": "https://www.lowes.com",
+      "title": "Free Lowe's Kids Workshop: Winter Play Lodge",
+      "url": "https://www.lowes.com/l/shop/lowes-events",
       "start": "2027-01-16T10:00",
-      "venue": "Lowe's, Bouquet Canyon Rd",
+      "venue": "Lowe's, Bouquet Canyon Rd (select stores)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -267,84 +136,97 @@
       ],
       "source": "Web (AI)",
       "via": "Lowe's",
-      "added": "2026-12-25T19:22:51.707Z"
+      "added": "2026-12-26T18:13:11.656Z"
     },
     {
-      "title": "Santa Clarita Certified Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/santa-clarita-farmers-market",
-      "start": "2027-01-17T08:00",
-      "venue": "College of the Canyons Parking Lot 5, Valencia Blvd & Rockwell Canyon Rd",
-      "city": "Santa Clarita",
+      "title": "Barnes & Noble Weekly Saturday Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642?cat=KAT&subtype=detailList",
+      "start": "2027-01-16T11:00",
+      "venue": "Barnes & Noble, 23630 Valencia Blvd",
+      "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "kids"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
+      "via": "Barnes & Noble",
+      "added": "2026-12-26T18:13:11.656Z"
     },
     {
       "title": "Valencia FivePoint Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
       "start": "2027-01-17T08:30",
-      "venue": "Valencia FivePoint Farmers Market, Magic Mountain Parkway at Navigation Avenue",
+      "venue": "FivePoint Farmers Market, 27426 Navigation Ave",
       "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-26T18:13:11.656Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-20T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
       "added": "2026-12-25T19:22:51.707Z"
     },
     {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-22T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-27T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
       "audience": [
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
       "added": "2026-12-25T19:22:51.707Z"
     },
     {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-29T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-02-03T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
       "audience": [
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
       "added": "2026-12-25T19:22:51.707Z"
     },
     {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-02-05T18:00",
-      "venue": "Lucky Luke Brewing",
+      "title": "Free Home Depot Kids Workshop: Candy Party Cart",
+      "url": "https://www.homedepot.com/c/kids-workshop",
+      "start": "2027-02-06T09:00",
+      "venue": "The Home Depot, Golden Triangle Rd (select stores)",
       "city": "Santa Clarita",
-      "free": false,
-      "price": null,
+      "free": true,
+      "price": "Free",
       "audience": [
-        "adults"
+        "kids"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
+      "via": "The Home Depot",
+      "added": "2026-12-26T18:13:11.656Z"
     }
   ]
 }
