@@ -170,6 +170,11 @@
 .cmore{grid-column:1 / -1;border-top:1px solid var(--line-2);}
 .cmore summary{cursor:pointer;font-size:14.5px;font-weight:640;color:var(--ink);padding:11px 0;line-height:1.4;}
 .cmore p:last-child{margin-bottom:4px;}
+/* A repeating event's later dates: the day in one column, its start time in the next,
+   so a time that differs from the rest is easy to spot. */
+.cdates p{display:flex;gap:12px;margin-bottom:5px;}
+.cdates p b{flex:0 0 7.2em;color:var(--ink);font-weight:640;}
+.cdates p:last-child{margin-bottom:10px;}
 .cfeat p.chost{grid-column:1 / -1;font-size:var(--fs-note,13.5px);color:var(--muted);margin:0;}
 @media (min-width:600px){.cfeat{grid-template-columns:180px 1fr;}}
 
@@ -404,17 +409,29 @@
     fetch("/community-events.json").then(function (r) { return r.json(); }).then(function (list) {
       var el = document.getElementById("commList");
       var today = new Date(); today.setHours(0, 0, 0, 0);
-      // A weekly event ("repeat": "weekly") is listed at its next date; its `date` is the
-      // first one. It counts as featured only up to that first date, as on the home page
-      // and in the link preview, so a standing weekly event doesn't hold the top spot.
-      function nextWeekly(e) {
-        if (!e || e.repeat !== "weekly" || !e.date) return e;
+      // A repeating event is listed at its next date. It counts as featured only up to its
+      // first date, as on the home page and in the link preview, so a standing event
+      // doesn't hold the top spot. Two ways to say it repeats:
+      //   "repeat": "weekly"  every seven days from `date`, the first one.
+      //   "dates": [...]      each date named, so one can keep its own start time (Wine
+      //                       Down Wednesday is monthly, and its July evening starts
+      //                       later). The dates after the next one fold out under it.
+      function nextDate(e) {
+        if (!e) return e;
+        var named = (Array.isArray(e.dates) ? e.dates : []).filter(function (s) { return /^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(s); }).sort();
+        if (named.length) {
+          var left = named.filter(function (s) { return parseStart(s).d.getTime() >= today.getTime(); });
+          // All of them over: hand back the last one, and the filter below drops the event.
+          if (!left.length) return Object.assign({}, e, { date: named[named.length - 1] });
+          return Object.assign({}, e, { date: left[0], later: left.slice(1), featured: e.featured === true && left[0] === named[0] });
+        }
+        if (e.repeat !== "weekly" || !e.date) return e;
         var first = parseStart(e.date).d, days = Math.round((today - first) / 86400000);
         if (days <= 0) return e;
         var d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + 7 * Math.ceil(days / 7)), at = e.date.split("T")[1];
         return Object.assign({}, e, { featured: false, date: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + (at ? "T" + at : "") });
       }
-      var up = (Array.isArray(list) ? list : []).map(nextWeekly).filter(function (e) { return e && e.date && parseStart(e.date).d.getTime() >= today.getTime(); });
+      var up = (Array.isArray(list) ? list : []).map(nextDate).filter(function (e) { return e && e.date && parseStart(e.date).d.getTime() >= today.getTime(); });
       up.sort(function (a, b) { return parseStart(a.date).d - parseStart(b.date).d; });
       // Usually empty. Rather than an empty card plus an explainer owning the top
       // of the page, collapse the whole section to one quiet line until it has
@@ -439,7 +456,8 @@
         var flyer = /^\/[\w\-.\/]+\.(webp|png|jpe?g)$/i.test(e.flyer || "") ? e.flyer : "";
         var zelle = /^[\d\-() +.]{7,20}$/.test(e.zelle || "") ? e.zelle : "";
         var details = Array.isArray(e.details) ? e.details.filter(function (d) { return Array.isArray(d) && d.length === 2; }) : [];
-        if (!flyer && !e.price && !e.rsvp && !zelle && !e.rsvpBy && !e.rsvpHead && !details.length) return "";
+        var later = Array.isArray(e.later) ? e.later : [];
+        if (!flyer && !e.price && !e.rsvp && !zelle && !e.rsvpBy && !e.rsvpHead && !details.length && !later.length) return "";
         var h = '<div class="cfeat' + (flyer ? "" : " noflyer") + '">';
         if (flyer) {
           h += '<a class="cflyer" href="' + esc(flyer) + '" target="_blank" rel="noopener"><img src="' + esc(flyer) + '" alt="' + esc(e.flyerAlt || ("Flyer for " + e.title)) + '" loading="lazy"' +
@@ -459,6 +477,15 @@
           h += '<div class="crsvp">' + (by ? "<b>" + esc(by) + "</b>" : "") +
             (zelle ? '<div class="zrow">Pay by Zelle to <span class="znum">' + esc(zelle) + '</span><button class="copybtn zcopy" type="button" data-num="' + esc(zelle) + '">Copy number</button></div>' : "") +
             (e.rsvp ? "<p>" + esc(e.rsvp) + "</p>" : "") + "</div>";
+        }
+        // The rest of a `dates` list, one to a line, each with its own start time. The
+        // year is said once, in the label, unless the list runs into another year.
+        if (later.length) {
+          var yr = later[0].slice(0, 4), oneYear = later.every(function (s) { return s.slice(0, 4) === yr; });
+          var dayFmt = { weekday: "short", month: "short", day: "numeric" };
+          if (!oneYear) dayFmt.year = "numeric";
+          h += '<details class="cmore cdates"><summary>' + later.length + (later.length === 1 ? " more date" : " more dates") + (oneYear ? " in " + esc(yr) : "") + "</summary>" +
+            later.map(function (s) { var w = parseStart(s); return "<p><b>" + esc(w.d.toLocaleDateString([], dayFmt)) + "</b>" + (w.time ? "<span>" + esc(w.time) + "</span>" : "") + "</p>"; }).join("") + "</details>";
         }
         if (details.length) {
           h += '<details class="cmore"><summary>' + esc(e.detailsLabel || "More details") + "</summary>" +

@@ -206,6 +206,11 @@ const foot = (url) => `<div class="foot">${MARK}<span>${esc(url)}</span></div>`;
 const ymd = (s) => { const p = String(s || "").split("T")[0].split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
 const chipDate = (s) => { const d = ymd(s); return d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase() + " · " + d.toLocaleDateString("en-US", { month: "short" }).toUpperCase() + " " + d.getDate(); };
 const shortName = (e) => e.short || e.title;
+// What goes beside the date chip. An event with a `dates` list uses `time` to say how
+// often it happens ("Third Wednesday of every month"), which is too long for the card,
+// so the card gives that date's own start time instead.
+const clockTime = (s) => { const t = String(s || "").split("T")[1]; if (!t) return ""; const [h, m] = t.split(":").map(Number); return ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + " " + (h >= 12 ? "PM" : "AM"); };
+const rowTime = (e) => (Array.isArray(e.dates) && e.dates.length && clockTime(e.date)) || e.time || "";
 
 // Posters fan out on the right; the soonest event sits on top.
 const POSTER_LAYOUT = {
@@ -228,7 +233,7 @@ function cardEventsFeatured(events) {
   if (events.length === 1) {
     const e = events[0];
     copy = `<div class="eyebrow">Tesoro Highlands · Events</div><h1>${esc(shortName(e))}</h1>
-      <div class="rows"><div class="row"><span class="chip">${esc(chipDate(e.date))}</span>${esc(e.time || "")}</div></div>
+      <div class="rows"><div class="row"><span class="chip">${esc(chipDate(e.date))}</span>${esc(rowTime(e))}</div></div>
       ${e.place ? `<div class="meta">📍 ${esc(e.place)}</div>` : ""}`;
   } else {
     copy = `<div class="eyebrow">Tesoro Highlands · Events</div>

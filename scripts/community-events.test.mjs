@@ -1,0 +1,219 @@
+// Tests for community-events.json, the hand-kept list of neighborhood events, and for
+// the code that turns a repeating event into "the next one".
+//
+// The file is edited by hand, so a mistyped date would go straight to the Events page.
+// These checks read the real file, run the real functions out of events.html and
+// index.html against fixed days, and make sure the pictures the entries point at are
+// there and are the size the entries say.
+//
+//   node scripts/community-events.test.mjs
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { readSchedule, pageHtml, W, H } from "./make-wine-down.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+
+let failed = 0;
+function check(name, cond, detail) {
+  if (cond) console.log("ok   " + name);
+  else { failed++; console.log("FAIL " + name + (detail !== undefined ? "  -> " + JSON.stringify(detail) : "")); }
+}
+
+const list = JSON.parse(read("community-events.json"));
+const DAY = /^\d{4}-\d\d-\d\d$/, TIMED = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
+// A real day and, when there is one, a real time: 2027-02-30 and 25:00 are not.
+function real(s) {
+  const [d, t] = String(s).split("T"), [y, m, day] = d.split("-").map(Number);
+  const dt = new Date(y, m - 1, day);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== day) return false;
+  if (t === undefined) return true;
+  const [hh, mm] = t.split(":").map(Number);
+  return hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59;
+}
+const ymd = (s) => { const [y, m, d] = String(s).slice(0, 10).split("-").map(Number); return new Date(y, m - 1, d); };
+
+// ---------------------------------------------------------------- 1. every entry
+console.log("\n1. every entry");
+check("the file is a list with something in it", Array.isArray(list) && list.length > 0);
+{
+  const bad = list.filter((e) => !e || typeof e.title !== "string" || !e.title.trim()).length;
+  check("every entry has a title", bad === 0, bad);
+  const badDate = list.filter((e) => !(DAY.test(e.date) || TIMED.test(e.date)) || !real(e.date)).map((e) => e.title + ": " + e.date);
+  check("every entry's date is a real day, written YYYY-MM-DD or YYYY-MM-DDTHH:MM", badDate.length === 0, badDate);
+  const titles = list.map((e) => e.title);
+  check("no title is listed twice", new Set(titles).size === titles.length, titles.filter((t, i) => titles.indexOf(t) !== i));
+  const badUrl = list.filter((e) => e.url && !/^https:\/\//.test(e.url) && !/^\/[a-z]/i.test(e.url)).map((e) => e.title);
+  check("a link is a full https address or a page on this site", badUrl.length === 0, badUrl);
+}
+
+// ---------------------------------------------------------------- 2. events that repeat
+console.log("\n2. events that repeat");
+{
+  const weekly = list.filter((e) => "repeat" in e), dated = list.filter((e) => "dates" in e);
+  check('"repeat" is only ever "weekly"', weekly.every((e) => e.repeat === "weekly"), weekly.map((e) => e.repeat));
+  check("no entry is both weekly and a list of dates", weekly.every((e) => !("dates" in e)));
+  for (const e of dated) {
+    const d = e.dates;
+    check(e.title + ": dates is a list with at least two in it", Array.isArray(d) && d.length >= 2, d);
+    if (!Array.isArray(d)) continue;
+    const bad = d.filter((s) => !TIMED.test(s) || !real(s));
+    check(e.title + ": each one is a real day with a start time", bad.length === 0, bad);
+    check(e.title + ": they are in order, none twice", d.every((s, i) => i === 0 || d[i - 1] < s), d);
+    check(e.title + ": no two on the same day", new Set(d.map((s) => s.slice(0, 10))).size === d.length);
+    check(e.title + ": date is the first of them", e.date === d[0], [e.date, d[0]]);
+    // When the entry says which day of the month it is, every date has to be that day.
+    const m = /^(first|second|third|fourth) (sunday|monday|tuesday|wednesday|thursday|friday|saturday) of every month$/i.exec(e.time || "");
+    if (m) {
+      const nth = ["first", "second", "third", "fourth"].indexOf(m[1].toLowerCase()) + 1;
+      const dow = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"].indexOf(m[2].toLowerCase());
+      const off = d.filter((s) => { const x = ymd(s); return x.getDay() !== dow || Math.ceil(x.getDate() / 7) !== nth; });
+      check(e.title + ": every date is the " + m[1].toLowerCase() + " " + m[2] + " of its month, as its time line says", off.length === 0, off);
+      const months = d.map((s) => s.slice(0, 7));
+      check(e.title + ": one date a month, no month skipped", months.every((mo, i) => {
+        if (i === 0) return true;
+        const [py, pm] = months[i - 1].split("-").map(Number), [y, mm] = mo.split("-").map(Number);
+        return (y - py) * 12 + (mm - pm) === 1;
+      }), months);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- 3. pictures
+console.log("\n3. pictures");
+// Width and height straight from the file's own header: PNG, JPEG, and the three kinds of WebP.
+function imageSize(buf) {
+  if (buf.length > 24 && buf.toString("latin1", 1, 4) === "PNG") return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  if (buf.length > 30 && buf.toString("latin1", 0, 4) === "RIFF" && buf.toString("latin1", 8, 12) === "WEBP") {
+    const kind = buf.toString("latin1", 12, 16);
+    if (kind === "VP8 ") return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+    if (kind === "VP8L") { const b = buf.readUInt32LE(21); return { w: (b & 0x3fff) + 1, h: ((b >> 14) & 0x3fff) + 1 }; }
+    if (kind === "VP8X") return { w: buf.readUIntLE(24, 3) + 1, h: buf.readUIntLE(27, 3) + 1 };
+  }
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    for (let i = 2; i + 9 < buf.length;) {
+      if (buf[i] !== 0xff) { i++; continue; }
+      const mk = buf[i + 1];
+      if (mk >= 0xc0 && mk <= 0xcf && mk !== 0xc4 && mk !== 0xc8 && mk !== 0xcc) return { w: buf.readUInt16BE(i + 7), h: buf.readUInt16BE(i + 5) };
+      i += 2 + buf.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
+{
+  // The same rule events.html applies before it will show a picture.
+  const FLYER = /^\/[\w\-.\/]+\.(webp|png|jpe?g)$/i;
+  for (const e of list.filter((x) => x.flyer)) {
+    const file = path.join(ROOT, e.flyer);
+    const there = FLYER.test(e.flyer) && fs.existsSync(file);
+    check(e.title + ": its picture is a file on this site", there, e.flyer);
+    if (!there) continue;
+    const size = imageSize(fs.readFileSync(file));
+    check(e.title + ": the picture is the size the entry says", !!size && size.w === e.flyerW && size.h === e.flyerH, { file: size, entry: [e.flyerW, e.flyerH] });
+    check(e.title + ": the picture has words for a screen reader", typeof e.flyerAlt === "string" && e.flyerAlt.length > 20);
+  }
+  const used = new Set(list.map((e) => e.flyer).filter(Boolean));
+  const stray = fs.readdirSync(path.join(ROOT, "img")).filter((f) => /^wine-down/i.test(f) && !used.has("/img/" + f));
+  check("no Wine Down picture is left in /img that no entry uses", stray.length === 0, stray);
+}
+
+// ---------------------------------------------------------------- 4. Wine Down Wednesday
+console.log("\n4. Wine Down Wednesday");
+{
+  const e = list.find((x) => /^wine down/i.test(x.title));
+  check("it is in the file, once, with a list of dates", !!e && Array.isArray(e.dates) && list.filter((x) => /^wine down/i.test(x.title)).length === 1);
+  const s = readSchedule(list);
+  check("the picture's schedule has every date in the entry", s.rows.length === e.dates.length && s.rows.every((r, i) => r.iso === e.dates[i].slice(0, 10)));
+  check("it is one year's schedule, and the picture's file name carries that year", e.flyer === "/img/wine-down-wednesday-" + s.year + ".webp", [e.flyer, s.year]);
+  check("the picture is the size the script draws", e.flyerW === W && e.flyerH === H, [e.flyerW, e.flyerH]);
+  const html = pageHtml(s);
+  const words = html.replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<title>[\s\S]*?<\/title>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  check("the picture names every date with its start time", s.rows.every((r) => html.includes("<b>" + r.month + " " + r.day + "</b><i></i><span>" + r.time + "</span>")));
+  check("the usual start time is the one most dates share", s.rows.filter((r) => !r.off).every((r) => r.time === s.usual) && s.rows.filter((r) => !r.off).length > s.rows.length / 2, s.usual);
+  const off = s.rows.filter((r) => r.off);
+  check("a date that starts at another time is marked and gets its own line", off.every((r) => html.includes(r.month + " starts at " + r.time)) && (html.match(/class="row off"/g) || []).length === off.length, off.map((r) => r.iso));
+  check("the picture says where it is", words.includes("at " + e.place), words.slice(0, 80));
+  check("the picture loads nothing from the web", !/https?:\/\//.test(html.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "")));
+  // The entry's own words have to carry what the picture says, for anyone who cannot see it.
+  check("the note gives the usual start time in words", e.note.includes(s.usual), e.note);
+  check("the note gives each other start time in words", off.every((r) => e.note.includes(r.month) && e.note.includes(r.time)), e.note);
+  check("a schedule with dates in two years is refused, not drawn wrong", (() => { try { readSchedule([{ title: "Wine Down", dates: ["2027-12-15T17:00", "2028-01-19T17:00"] }]); return false; } catch { return true; } })());
+  check("a date with no start time is refused", (() => { try { readSchedule([{ title: "Wine Down", dates: ["2027-01-20", "2027-02-17T17:00"] }]); return false; } catch { return true; } })());
+}
+
+// ---------------------------------------------------------------- 5. the pages' own code
+console.log("\n5. what the pages do with a list of dates");
+// events.html keeps this logic inline. Lift the two functions out by name and run them
+// with the day set, so the check is of the code visitors get.
+function lift(html, name, indent) {
+  const start = html.indexOf(" ".repeat(indent) + "function " + name + "(");
+  const end = html.indexOf("\n" + " ".repeat(indent) + "}", start);
+  if (start < 0 || end < 0) throw new Error("could not find function " + name);
+  return html.slice(start, end + indent + 2);
+}
+{
+  const ev = read("events.html").replace(/\r\n/g, "\n");
+  const make = new Function("today", lift(ev, "parseStart", 4) + "\n" + lift(ev, "nextDate", 6) + "\nreturn nextDate;");
+  const on = (day) => { const t = ymd(day); t.setHours(0, 0, 0, 0); return make(t); };
+  const wine = list.find((x) => /^wine down/i.test(x.title)), d = wine.dates, last = d[d.length - 1];
+  const dayAfter = (s) => { const x = ymd(s); x.setDate(x.getDate() + 1); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+
+  let r = on("2026-12-25")(wine);
+  check("before the first date: listed at the first, the rest folded under it, still featured", r.date === d[0] && r.later.length === d.length - 1 && r.featured === true, [r.date, r.later.length, r.featured]);
+  r = on(d[0].slice(0, 10))(wine);
+  check("on the first date: still that date, still featured", r.date === d[0] && r.featured === true, [r.date, r.featured]);
+  r = on(dayAfter(d[0]))(wine);
+  check("the day after: the second date, and no longer featured", r.date === d[1] && r.featured === false && r.later.length === d.length - 2, [r.date, r.featured, r.later.length]);
+  const july = d.find((s) => s.slice(5, 7) === "07");
+  r = on(july.slice(0, 10))(wine);
+  check("on a date with its own start time: that time is the one listed", r.date === july && july.endsWith("T18:30"), r.date);
+  r = on(last.slice(0, 10))(wine);
+  check("on the last date: listed, with nothing left to fold out", r.date === last && r.later.length === 0, [r.date, r.later]);
+  r = on(dayAfter(last))(wine);
+  check("after the last date: handed back in the past, so the page drops it", ymd(r.date) < ymd(dayAfter(last)), r.date);
+  check("the entry itself is never changed", wine.date === d[0] && !("later" in wine));
+  r = on("2027-03-01")({ title: "x", date: "2027-01-01T10:00", dates: ["nonsense", "2027-05-05T10:00", "2027-01-01T10:00", 7] });
+  check("dates out of order, or not dates at all, do not break it", r.date === "2027-05-05T10:00" && r.later.length === 0, r);
+  r = on("2027-03-01")({ title: "x", date: "2027-01-01T10:00", dates: [] });
+  check("an empty list is treated as no list", r.date === "2027-01-01T10:00" && !("later" in r), r);
+
+  // A weekly event keeps working as before.
+  const weekly = { title: "w", repeat: "weekly", featured: true, date: "2026-12-23T17:00" };
+  r = on("2026-12-23")(weekly);
+  check("weekly, on its first date: unchanged and featured", r.date === weekly.date && r.featured === true);
+  r = on("2026-12-25")(weekly);
+  check("weekly, two days on: next week's date, same time, not featured", r.date === "2026-12-30T17:00" && r.featured === false, r);
+  r = on("2026-12-25")({ title: "once", date: "2026-12-28T17:15", featured: true });
+  check("a one-time event passes through untouched", r.date === "2026-12-28T17:15" && r.featured === true && !("later" in r));
+
+  check("the fold-out counts the dates, and names the year once", /later\.length \+ \(later\.length === 1 \? " more date" : " more dates"\) \+ \(oneYear \? " in " \+ esc\(yr\) : ""\)/.test(ev));
+  check("the fold-out starts closed", ev.includes('<details class="cmore cdates"><summary>') && !/<details class="cmore cdates" open/.test(ev));
+
+  const home = read("index.html").replace(/\r\n/g, "\n");
+  const repeatDates = new Function(lift(home, "repeatDates", 6) + "\nreturn repeatDates;")();
+  check("Home offers a listed event's own dates", JSON.stringify(repeatDates(wine)) === JSON.stringify(d));
+  check("Home offers a one-time event nothing extra", repeatDates({ title: "once", date: "2026-12-28T17:15" }) === null);
+  check("Home still offers a weekly event two dates", (repeatDates(weekly) || []).length === 2);
+  check("Home rolls every event to the next of its dates", home.includes("dates: repeatDates(e)") && home.includes("(e.dates && e.dates.length ? e.dates : [e.start]).filter(upMs).sort()"));
+}
+
+// ---------------------------------------------------------------- 6. the Events share picture
+console.log("\n6. the Events share picture");
+// scripts/make-og.mjs has to be run again whenever a featured event with a picture is
+// added or changed. If it was not, og-events.json still names the old line-up.
+{
+  const og = JSON.parse(read("og-events.json"));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  const featured = list.filter((e) => e.featured === true && e.title && e.date && ymd(e.date) >= today && /^\/img\/[\w\-.]+\.(webp|png|jpe?g)$/i.test(e.flyer || "") && fs.existsSync(path.join(ROOT, e.flyer)))
+    .sort((a, b) => ymd(a.date) - ymd(b.date));
+  const live = (og.variants || []).filter((v) => v.until >= iso);
+  check("it has a card for each featured event with a picture that is still ahead", live.length === featured.length, { cards: live.map((v) => v.until), events: featured.map((e) => e.title) });
+  check("each card runs until its event's date and names it first", live.every((v, i) => featured[i] && v.until === featured[i].date.slice(0, 10) && v.events[0] === featured[i].title), live);
+  check("every card it names is a file here", (og.variants || []).every((v) => /^og-events-\d+\.jpg$/.test(v.file) && fs.existsSync(path.join(ROOT, v.file))) && fs.existsSync(path.join(ROOT, og.fallback)));
+}
+
+console.log(failed ? "\n" + failed + " FAILED" : "\nall community-events checks pass");
+process.exit(failed ? 1 : 0);

@@ -113,6 +113,8 @@ scripts/ux-probe.mjs  measured check of one page: contrast, text and control siz
                       focus rings, load jump (see CONTRIBUTING)
 scripts/trail-map-check.mjs  taps, points and resizes /trails in a headless Chrome and
                       checks the map answers (see Trail map)
+scripts/make-wine-down.mjs  draws the Wine Down Wednesday picture from that event's
+                      dates (see the community-events.json schema)
 community-events.json neighbor events, hand-maintained (schema below)
 event-tips.json       outside events a neighbor passed along (store freebies), hand-maintained
 events.json ai-events.json alert.json roundup.json purpleair-history.json
@@ -301,11 +303,27 @@ the event atop the home page's "Coming up" card until its date passes), `emoji`,
 `price`, `priceNote`, `rsvpBy` (YYYY-MM-DD) or, with no deadline, `rsvpHead` (a short
 urgency line such as "Space is limited — RSVP soon"), `zelle`, `rsvp`, `detailsLabel`,
 `details` (`[["Label", "Text"], …]`) and `host`. `date` may carry a start time
-(`2026-10-30T18:00`). For something that happens every week, add `"repeat": "weekly"`
-and make `date` the first one: the site lists it at its next date, and `featured` holds
-only until that first date (Wine Down Wednesdays is the example). A flyer is text-as-image, so everything on it must also be in
+(`2026-10-30T18:00`). A flyer is text-as-image, so everything on it must also be in
 the text fields. Only publish a phone number or payment handle with the organizer's OK,
 and take it out once the event is over, along with any flyer that shows it.
+
+**Something that repeats** is one entry, said in one of two ways. Either way the site
+lists it at its next date, and `featured` holds only until the first one, so a standing
+event doesn't keep the top spot.
+
+- `"repeat": "weekly"`, with `date` the first one: every seven days from then on.
+- `"dates": ["2027-01-20T17:00", "2027-02-17T17:00", …]`, with `date` the first of them:
+  each date is named, so one can start at another time. Wine Down Wednesday is the
+  example (the third Wednesday of each month, and July starts later). Give `time` as how
+  often it happens ("Third Wednesday of every month"), since each date shows its own
+  start time. The dates after the next one fold out under the event.
+
+The Wine Down Wednesday picture is not an organizer's flyer: `scripts/make-wine-down.mjs`
+draws it, and reads the dates and start times from that entry, so the picture and the
+listing cannot disagree. After changing a date, run `node scripts/make-wine-down.mjs`
+(add `--png <file>` for a copy to share in a chat), then `node scripts/make-og.mjs`, and
+commit the images. `scripts/community-events.test.mjs` checks the file's dates and that
+the picture is the size the entry says.
 
 ### Share cards (link previews)
 

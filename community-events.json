@@ -103,21 +103,25 @@
     "host": "From the association’s Dec 17 and Dec 18 notices to residents. This site only shares them."
   },
   {
-    "title": "Wine Down Wednesdays",
-    "short": "Wine Down",
+    "title": "Wine Down Wednesday",
+    "short": "Wine Down Wednesday",
     "emoji": "🍷",
     "featured": true,
-    "repeat": "weekly",
-    "date": "2026-12-23T17:00",
-    "time": "Wednesdays from 5:00 PM",
+    "date": "2027-01-20T17:00",
+    "dates": [
+      "2027-01-20T17:00", "2027-02-17T17:00", "2027-03-17T17:00", "2027-04-21T17:00",
+      "2027-05-19T17:00", "2027-06-16T17:00", "2027-07-21T18:30", "2027-08-18T17:00",
+      "2027-09-15T17:00", "2027-10-20T17:00", "2027-11-17T17:00", "2027-12-15T17:00"
+    ],
+    "time": "Third Wednesday of every month",
     "place": "The Retreat",
-    "note": "Every Wednesday at The Retreat, starting Dec 23. Bring your own wine to share.",
+    "note": "Bring your favorite bottle of wine, and something to snack on if you wish. All Tesoro Highlands residents are welcome. It starts at 5:00 PM. In July it starts at 6:30 PM, after the HOA Board meeting.",
     "url": "",
-    "flyer": "/img/wine-down-wednesdays-2026.webp",
-    "flyerW": 1000,
-    "flyerH": 1250,
-    "flyerAlt": "Flyer: The Retreat. Wine Down Wednesdays at The Retreat. Starts at 5:00 PM. First date: 12/23. Bring your own wine to share! The details are written out in the text beside it.",
-    "host": "Details from The Retreat’s flyer. This site only shares them."
+    "flyer": "/img/wine-down-wednesday-2027.webp",
+    "flyerW": 1080,
+    "flyerH": 1350,
+    "flyerAlt": "Picture: a glass of red wine on a ledge as the sun sets over the hills. Wine Down Wednesday at The Retreat, 2027 schedule, third Wednesday of every month. The dates and times are written out in the text beside it.",
+    "host": "Dates from the organizers’ announcement. The picture was drawn for this site."
   },
   {
     "title": "Monday Night Football: Giants vs. Lions",

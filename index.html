@@ -378,9 +378,12 @@
           : new Date(p[0], p[1] - 1, p[2], 23, 59).getTime();
         return t >= Date.now() - 45 * 60000 ? t : null;
       }
-      // A weekly neighborhood event ("repeat": "weekly", `date` its first) offers this
-      // week's and next week's dates, and the rolling below keeps the one still ahead.
-      function weeklyDates(e) {
+      // A repeating neighborhood event offers its dates, and the rolling below keeps the
+      // next one still ahead. One with a `dates` list (Wine Down Wednesday, monthly)
+      // names them itself. A weekly one ("repeat": "weekly", `date` its first) offers
+      // this week's and next week's.
+      function repeatDates(e) {
+        if (Array.isArray(e.dates) && e.dates.length) return e.dates.filter(function (s) { return /^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(s); });
         if (e.repeat !== "weekly" || !e.date) return null;
         var dp = String(e.date).split("T"), p = dp[0].split("-").map(Number), at = dp[1] ? "T" + dp[1] : "";
         var day0 = new Date(); day0.setHours(0, 0, 0, 0);
@@ -391,7 +394,7 @@
         });
       }
       // Every event rolled to its next still-upcoming occurrence.
-      var evs = ((feed && feed.events) || []).concat(Array.isArray(comm) ? comm.map(function (e) { return { title: e.title, start: e.date, dates: weeklyDates(e) }; }) : [])
+      var evs = ((feed && feed.events) || []).concat(Array.isArray(comm) ? comm.map(function (e) { return { title: e.title, start: e.date, dates: repeatDates(e) }; }) : [])
         .map(function (e) {
           if (!e.title) return null;
           var ds = (e.dates && e.dates.length ? e.dates : [e.start]).filter(upMs).sort();
