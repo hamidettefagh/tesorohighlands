@@ -1,45 +1,7 @@
 {
-  "generatedAt": "2026-12-25T21:19:08.638Z",
+  "generatedAt": "2026-12-26T14:53:46.478Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Santa Clarita Shuffle Scavenger Hunt",
-      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864400121",
-      "start": "2026-12-25T13:00",
-      "venue": "Coffee Kiosk",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$25",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-12-24T00:20:39.630Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2026-12-25T18:00",
-      "dates": [
-        "2026-12-25T18:00",
-        "2027-01-01T18:00",
-        "2027-01-08T18:00",
-        "2027-01-15T18:00",
-        "2027-01-22T18:00",
-        "2027-01-29T18:00",
-        "2027-02-05T18:00"
-      ],
-      "repeats": 6,
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:39:02.513Z"
-    },
     {
       "title": "Motorcycles and Coffee",
       "url": "https://calendar.santaclarita.gov/event/motorcycles-and-coffee",
@@ -83,9 +45,10 @@
         "2027-01-02T10:00",
         "2027-01-07T10:00",
         "2027-01-08T10:00",
-        "2027-01-14T10:00"
+        "2027-01-14T10:00",
+        "2027-01-15T10:00"
       ],
-      "repeats": 5,
+      "repeats": 6,
       "added": "2026-12-15T05:03:59.884Z"
     },
     {
@@ -171,9 +134,10 @@
         "2027-01-09T12:00",
         "2027-01-10T12:00",
         "2027-01-13T12:00",
-        "2027-01-14T12:00"
+        "2027-01-14T12:00",
+        "2027-01-15T12:00"
       ],
-      "repeats": 11,
+      "repeats": 12,
       "added": "2026-07-25T09:59:46.269Z"
     },
     {
@@ -200,9 +164,10 @@
         "2027-01-09T13:00",
         "2027-01-10T13:00",
         "2027-01-13T13:00",
-        "2027-01-14T13:00"
+        "2027-01-14T13:00",
+        "2027-01-15T13:00"
       ],
-      "repeats": 11,
+      "repeats": 12,
       "added": "2026-10-20T13:32:46.873Z"
     },
     {
@@ -229,9 +194,10 @@
         "2027-01-09T14:00",
         "2027-01-10T14:00",
         "2027-01-13T14:00",
-        "2027-01-14T14:00"
+        "2027-01-14T14:00",
+        "2027-01-15T14:00"
       ],
-      "repeats": 11,
+      "repeats": 12,
       "added": "2026-10-20T13:32:46.873Z"
     },
     {
@@ -507,9 +473,10 @@
         "2027-01-07T11:00",
         "2027-01-08T11:00",
         "2027-01-13T11:00",
-        "2027-01-14T11:00"
+        "2027-01-14T11:00",
+        "2027-01-15T11:00"
       ],
-      "repeats": 6,
+      "repeats": 7,
       "added": "2026-12-13T00:06:31.164Z"
     },
     {
@@ -664,6 +631,29 @@
       ],
       "source": "Eventbrite",
       "added": "2026-12-05T17:13:17.001Z"
+    },
+    {
+      "title": "Live Music at Lucky Luke Brewing",
+      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
+      "start": "2027-01-01T18:00",
+      "dates": [
+        "2027-01-01T18:00",
+        "2027-01-08T18:00",
+        "2027-01-15T18:00",
+        "2027-01-22T18:00",
+        "2027-01-29T18:00",
+        "2027-02-05T18:00"
+      ],
+      "repeats": 5,
+      "venue": "Lucky Luke Brewing",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:39:02.513Z"
     },
     {
       "title": "Santa Clarita Social Club Monthly | Foodies + New Friends",
