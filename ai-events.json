@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-26T18:13:11.656Z",
+  "generatedAt": "2026-12-27T18:31:13.271Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Old Town Newhall Farmers Market",
-      "url": "https://santaclarita.gov/arts-and-culture/events/",
-      "start": "2026-12-26T08:30",
-      "venue": "Old Town Newhall Library",
-      "city": "Newhall",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2026-12-27T08:00",
+      "venue": "College of the Canyons Parking Lot 5",
+      "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "City of Santa Clarita",
-      "added": "2026-12-26T18:13:11.656Z"
+      "via": "VCCFM",
+      "added": "2026-12-27T18:31:13.271Z"
     },
     {
-      "title": "Valencia FivePoint Farmers Market",
+      "title": "Valencia FivePoint Farmers' Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
       "start": "2026-12-27T08:30",
-      "venue": "FivePoint Farmers Market, 27426 Navigation Ave",
+      "venue": "Valencia FivePoint Farmers' Market",
       "city": "Valencia",
       "free": true,
       "price": "Free",
@@ -31,13 +31,28 @@
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-26T18:13:11.656Z"
+      "added": "2026-12-27T18:31:13.271Z"
     },
     {
-      "title": "Free Home Depot Kids Workshop: Claw Machine Bank",
-      "url": "https://www.homedepot.com/c/kids-workshop",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2026-12-30T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Free Claw Machine Bank at Home Depot Kids Workshop",
+      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
       "start": "2027-01-02T09:00",
-      "venue": "The Home Depot, Golden Triangle Rd (select stores)",
+      "venue": "The Home Depot, Newhall Ranch Rd",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -46,88 +61,119 @@
       ],
       "source": "Web (AI)",
       "via": "The Home Depot",
-      "added": "2026-12-26T18:13:11.656Z"
+      "added": "2026-12-27T18:31:13.271Z"
     },
     {
-      "title": "Valencia FivePoint Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2027-01-03T08:30",
-      "venue": "FivePoint Farmers Market, 27426 Navigation Ave",
-      "city": "Valencia",
+      "title": "Barnes & Noble Children's Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
+      "start": "2027-01-02T11:00",
+      "venue": "Barnes & Noble, Creekside Place",
+      "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
-        "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-26T18:13:11.656Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-06T16:00",
-      "venue": "Canyon Country Community Center",
-      "city": "Canyon Country",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Valencia FivePoint Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2027-01-10T08:30",
-      "venue": "FivePoint Farmers Market, 27426 Navigation Ave",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-26T18:13:11.656Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-13T16:00",
-      "venue": "Canyon Country Community Center",
-      "city": "Canyon Country",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Barnes & Noble Weekly Thursday Storytime",
-      "url": "https://stores.barnesandnoble.com/store/2642?cat=KAT&subtype=detailList",
-      "start": "2027-01-14T15:00",
-      "venue": "Barnes & Noble, 23630 Valencia Blvd",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
+        "kids",
+        "toddlers"
       ],
       "source": "Web (AI)",
       "via": "Barnes & Noble",
-      "added": "2026-12-26T18:13:11.656Z"
+      "added": "2026-12-27T18:31:13.271Z"
     },
     {
-      "title": "Free Lowe's Kids Workshop: Winter Play Lodge",
-      "url": "https://www.lowes.com/l/shop/lowes-events",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-03T08:00",
+      "venue": "College of the Canyons Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-03T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-06T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-10T08:00",
+      "venue": "College of the Canyons Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-10T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-13T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Free Winter Play Lodge at Lowe's Kids Workshop",
+      "url": "https://www.lowes.com",
       "start": "2027-01-16T10:00",
-      "venue": "Lowe's, Bouquet Canyon Rd (select stores)",
+      "venue": "Lowe's, Bouquet Canyon Rd",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -136,97 +182,191 @@
       ],
       "source": "Web (AI)",
       "via": "Lowe's",
-      "added": "2026-12-26T18:13:11.656Z"
+      "added": "2026-12-27T18:31:13.271Z"
     },
     {
-      "title": "Barnes & Noble Weekly Saturday Storytime",
-      "url": "https://stores.barnesandnoble.com/store/2642?cat=KAT&subtype=detailList",
+      "title": "Barnes & Noble Children's Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
       "start": "2027-01-16T11:00",
-      "venue": "Barnes & Noble, 23630 Valencia Blvd",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble",
-      "added": "2026-12-26T18:13:11.656Z"
-    },
-    {
-      "title": "Valencia FivePoint Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2027-01-17T08:30",
-      "venue": "FivePoint Farmers Market, 27426 Navigation Ave",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-26T18:13:11.656Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-20T16:00",
-      "venue": "Canyon Country Community Center",
-      "city": "Canyon Country",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-27T16:00",
-      "venue": "Canyon Country Community Center",
-      "city": "Canyon Country",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-02-03T16:00",
-      "venue": "Canyon Country Community Center",
-      "city": "Canyon Country",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-25T19:22:51.707Z"
-    },
-    {
-      "title": "Free Home Depot Kids Workshop: Candy Party Cart",
-      "url": "https://www.homedepot.com/c/kids-workshop",
-      "start": "2027-02-06T09:00",
-      "venue": "The Home Depot, Golden Triangle Rd (select stores)",
+      "venue": "Barnes & Noble, Creekside Place",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids"
+        "kids",
+        "toddlers"
       ],
       "source": "Web (AI)",
-      "via": "The Home Depot",
-      "added": "2026-12-26T18:13:11.656Z"
+      "via": "Barnes & Noble",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-17T08:00",
+      "venue": "College of the Canyons Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-17T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-20T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Barnes & Noble Children's Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
+      "start": "2027-01-23T11:00",
+      "venue": "Barnes & Noble, Creekside Place",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "toddlers"
+      ],
+      "source": "Web (AI)",
+      "via": "Barnes & Noble",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-24T08:00",
+      "venue": "College of the Canyons Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-24T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-27T15:00",
+      "venue": "Canyon Country Farmers Market",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Barnes & Noble Children's Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
+      "start": "2027-01-30T11:00",
+      "venue": "Barnes & Noble, Creekside Place",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "toddlers"
+      ],
+      "source": "Web (AI)",
+      "via": "Barnes & Noble",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Lunar New Year Celebration with cherry blossom crafts and Chinese dance performance",
+      "url": "https://scvnews.com/jan-30-celebrate-lunar-new-year-at-placerita-canyon-nature-center/",
+      "start": "2027-01-30T14:00",
+      "venue": "Placerita Canyon Nature Center, Acorn Amphitheater",
+      "city": "Newhall",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "SCVNews/Placerita Canyon Nature Center",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.vccfm.org/santa-clarita",
+      "start": "2027-01-31T08:00",
+      "venue": "College of the Canyons Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "VCCFM",
+      "added": "2026-12-27T18:31:13.271Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-31T08:30",
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-27T18:31:13.271Z"
     }
   ]
 }
