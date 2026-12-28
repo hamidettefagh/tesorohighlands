@@ -35,10 +35,10 @@ if (CUTOFF == null) throw new Error("fire.html no longer defines WELL_CONTAINED"
 const mod = { exports: {} };
 new Function("module", "exports",
   "const WELL_CONTAINED = " + CUTOFF + ";\n" +
-  ["aqiInfo", "fireWx", "alertable", "fireRisk", "untilText", "whenText", "overall"].map(grab).join("\n") +
+  ["aqiInfo", "fireWx", "isWet", "riskAhead", "alertable", "fireRisk", "untilText", "whenText", "overall"].map(grab).join("\n") +
   "\nfunction todayHigh(){ return null; }\n" +        // DOM-free stub
-  "\nmodule.exports = { overall };")(mod, mod.exports);
-const { overall } = mod.exports;
+  "\nmodule.exports = { overall, fireWx, isWet, riskAhead };")(mod, mod.exports);
+const { overall, fireWx, isWet, riskAhead } = mod.exports;
 
 const base = { aqi: 40, temp: 78, rh: 45, wind: 8, gust: 12, wdir: 200, alerts: [], fires: [], evac: { lvl: 0, unknown: false }, raining: false };
 const V = (o) => ({ ...base, ...o });
@@ -192,6 +192,68 @@ for (const [where, html] of Object.entries(others)) {
   else if (repeated.length) { failed++; console.log("FAIL " + where + " repeats Who to call numbers -- link instead: " + repeated.join(", ")); }
   else console.log("ok   " + where + " links to Who to call instead of repeating its numbers");
 }
+
+// --- A wet day is never fire weather (2026-12-28). For a week of storms the page called a
+// day with 91% humidity and three inches of rain "elevated", because wind alone raised
+// the level. Wind alone no longer counts on a wet day. Dry air still does, rain or not.
+const same = (label, got, want) => { if (got !== want) { failed++; console.log("FAIL " + label + ": got " + got + ", want " + want); } else console.log("ok   " + label); };
+same("gusts of 38 on a dry day are elevated", fireWx(60, 45, 15, 38, false).lvl, 1);
+same("the same gusts on a wet day are not", fireWx(57, 91, 15, 38, true).lvl, 0);
+same("steady 33 mph wind on a wet day is not either", fireWx(57, 86, 33, 53, true).lvl, 0);
+same("very dry air counts whatever the rain flag says", fireWx(70, 12, 5, 8, true).lvl, 1);
+same("very dry air with wind is extreme whatever the rain flag says", fireWx(70, 12, 28, 40, true).lvl, 2);
+same("rain and damp air: wet", isWet(true, 91), true);
+same("rain, no humidity reading: wet", isWet(true, null), true);
+same("rain, but the air is under 30%: not wet", isWet(true, 22), false);
+same("no rain: not wet, however damp", isWet(false, 95), false);
+same("the headline's fire weather on a wet, windy day", overall(V({ wind: 33, gust: 53, rh: 86, wet: true, raining: true })).fw.lvl, 0);
+same("and on the same wind with no rain", overall(V({ wind: 33, gust: 53, rh: 86 })).fw.lvl, 1);
+
+// --- The look ahead: the one line that replaced the seven-day table. The storm week of
+// Dec 28, 2026, as the Weather Service had it (rest of today first).
+const stormWeek = [
+  { date: "2026-12-28", wind: 9, gust: 13, rh: 22, rain: 0.05 },
+  { date: "2026-12-29", wind: 12, gust: 18, rh: 59, rain: 0.15 },
+  { date: "2026-12-30", wind: 18, gust: 30, rh: 83, rain: 1.69 },
+  { date: "2026-12-31", wind: 20, gust: 33, rh: 80, rain: 2.95 },
+  { date: "2027-01-01", wind: 17, gust: 39, rh: 83, rain: 4.35 },
+  { date: "2027-01-02", wind: 8, gust: 22, rh: 52, rain: 0.29 },
+  { date: "2027-01-03", wind: 6, gust: 17, rh: 51, rain: 0.11 }
+];
+same("a week of storms warns of nothing", riskAhead(stormWeek, "2026-12-28", 0, 0), null);
+// The same week as the model behind the old table had it: 53 mph gusts in 4 inches of rain.
+const stormModel = stormWeek.map((d) => d.date === "2026-12-31" ? { ...d, wind: 15, gust: 38, rh: 91, rain: 0.23 } : d.date === "2027-01-01" ? { ...d, wind: 33, gust: 53, rh: 86, rain: 4.02 } : d);
+same("nor with the old table's numbers", riskAhead(stormModel, "2026-12-28", 0, 0), null);
+// A dry, windy day three days out, and a worse one after it.
+const dryWeek = [
+  { date: "2026-10-05", wind: 7, gust: 12, rh: 24, rain: 0 },
+  { date: "2026-10-06", wind: 8, gust: 14, rh: 21, rain: 0 },
+  { date: "2026-10-07", wind: 11, gust: 19, rh: 18, rain: 0 },
+  { date: "2026-10-08", wind: 27, gust: 42, rh: 9, rain: 0 },
+  { date: "2026-10-09", wind: 16, gust: 28, rh: 12, rain: 0 }
+];
+const ahead = riskAhead(dryWeek, "2026-10-05", 0, 0);
+same("a dry, windy day ahead is found", ahead && ahead.day.date, "2026-10-08");
+same("and graded extreme", ahead && ahead.lvl, 2);
+same("it is not today", ahead && ahead.isToday, false);
+// Two elevated days: the first one is named.
+const two = riskAhead([{ date: "2026-10-05", wind: 5, gust: 9, rh: 30, rain: 0 }, { date: "2026-10-06", wind: 26, gust: 36, rh: 30, rain: 0 }, { date: "2026-10-07", wind: 27, gust: 38, rh: 28, rain: 0 }], "2026-10-05", 0, 0);
+same("of two equal days the first is named", two && two.day.date, "2026-10-06");
+// Today: only when the rest of it is worse than right now.
+const windyToday = [{ date: "2026-10-05", wind: 26, gust: 40, rh: 35, rain: 0 }, { date: "2026-10-06", wind: 6, gust: 10, rh: 40, rain: 0 }];
+same("calm now, windy later today: today is named", (riskAhead(windyToday, "2026-10-05", 0, 0) || {}).isToday, true);
+same("already elevated now: the line stays out", riskAhead(windyToday, "2026-10-05", 1, 0), null);
+// Rain already in the gauge makes today a wet day even when little more is forecast.
+const afterRain = [{ date: "2026-12-01", wind: 26, gust: 41, rh: 62, rain: 0.02 }];
+same("windy after a morning's rain: no warning", riskAhead(afterRain, "2026-12-01", 0, 0.8), null);
+same("the same wind with a dry gauge: a warning", (riskAhead(afterRain, "2026-12-01", 0, 0) || {}).lvl, 1);
+// A dry, windy morning ahead of an evening shower is still a fire-weather day.
+same("dry and windy before evening rain still warns", (riskAhead([{ date: "2026-11-10", wind: 28, gust: 44, rh: 11, rain: 0.3 }], "2026-11-09", 0, 0) || {}).lvl, 2);
+same("no days, no warning", riskAhead([], "2026-12-28", 0, 0), null);
+
+// The seven-day table is gone from the page, and each day's gust is on Weather instead.
+same("the Fire page no longer draws the table", /owCard|owGrid|renderOutlook/.test(src), false);
+same("the Weather page shows a gust for each day", /class="gst/.test(weatherSrc), true);
 
 console.log(failed ? "\n" + failed + " FAILED" : "\nall fire-status scenarios pass");
 process.exit(failed ? 1 : 0);

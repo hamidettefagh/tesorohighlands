@@ -3,7 +3,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const { demoPurpleair, demoHistory, demoForecast, demoRain, demoStation } = require("./scripts/weather-demo-payloads.js");
+const { demoPurpleair, demoHistory, demoForecast, demoRain, demoStation, demoNws } = require("./scripts/weather-demo-payloads.js");
 
 // Halloween treat map and holiday lights map APIs, with an in-memory store so
 // /treats and /lights work locally. Local-only codes: TREAT_CODE (default
@@ -29,6 +29,15 @@ const bizApi = bizMod.makeHandler({
 // Live SCE power status for our circuit: the real handler, reading SCE's live data,
 // with neighbor check-ins kept in memory (they vanish on restart).
 const powerApi = require("./api/power.js").makeHandler({ store: require("./api/_kv.js").memoryStore() });
+
+// The Weather Service forecast by day. It needs no key, so with WEATHER_LIVE=1 the real
+// function answers here too (it is written for Vercel, hence the two-method stand-in).
+const nwsApi = require("./api/nws-forecast.js");
+function vercelStyle(res) {
+  res.status = function (code) { res.statusCode = code; return res; };
+  res.json = function (obj) { res.setHeader("Content-Type", "application/json; charset=utf-8"); res.end(JSON.stringify(obj)); };
+  return res;
+}
 
 const dir = __dirname;
 const port = process.env.PORT || 3100;
@@ -65,11 +74,13 @@ http
       if (p === "/api/purpleair") return sendJson(res, demoPurpleair());
       if (p === "/api/tempest-forecast") return sendJson(res, demoForecast(demo));
       if (p === "/api/tempest-rain") return sendJson(res, demoRain(demo));
+      if (p === "/api/nws-forecast") return sendJson(res, demoNws(demo));
       // The station snapshot stays a 404 here unless a scenario is named, so Home and Fire
       // keep showing their model fallback the way they always have locally.
       if (p === "/api/tempest" && demo) return sendJson(res, demoStation(demo));
       if (p === "/purpleair-history.json") return sendJson(res, demoHistory());
     }
+    if (p === "/api/nws-forecast") return nwsApi(req, vercelStyle(res));
     if (p === "/" || p === "") p = "/index.html";
     let fp = path.join(dir, p);
     if (!fp.startsWith(dir)) {

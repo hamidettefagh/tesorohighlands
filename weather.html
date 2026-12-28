@@ -120,7 +120,7 @@
   .dcell .i{font-size:22px;line-height:1;margin-bottom:4px;}
   .dcell .hi{font-size:15px;font-weight:680;color:var(--ink);letter-spacing:-0.02em;}
   .dcell .lo{font-size:12.5px;color:var(--muted);margin-top:2px;}
-  .dcell .pop{font-size:10.5px;color:var(--muted);margin-top:4px;min-height:1.25em;}
+  .dcell .pop{font-size:10.5px;color:var(--muted);margin-top:4px;min-height:1.25em;line-height:1.25;}
   @media(max-width:640px){
     .dstrip{display:flex;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px;-webkit-overflow-scrolling:touch;}
     .dstrip::-webkit-scrollbar{display:none;}
@@ -146,8 +146,10 @@
   @media(max-width:374px){#wxNow:has(> .band-unavail){min-height:306px;}}
   @media(min-width:561px) and (max-width:720px){#wxNow:has(> .band-unavail), #aqiNow:has(> .band-unavail){min-height:306px;}}
   #hourlyBand:has(> .band-unavail){min-height:146px;}
-  #dailyBand:has(> .band-unavail){min-height:169px;}
-  @media(min-width:641px){#dailyBand:has(> .band-unavail){min-height:328px;}}
+  /* Measured again 2026-12-28, with the gust line added to every day: 184px as a strip on a
+     phone, 357px as two rows. The row is that height in any weather. */
+  #dailyBand:has(> .band-unavail){min-height:184px;}
+  @media(min-width:641px){#dailyBand:has(> .band-unavail){min-height:357px;}}
   .demo-banner{display:none;margin:0 0 16px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);background:var(--neu-bg);border:1px dashed var(--muted);}
   .demo-banner.on{display:block;}
   .hub-head .demo-banner{font-size:14px;}
@@ -203,6 +205,11 @@
 /* Inches of rain under each hour and each day of the forecast. The line is always there,
    empty on a dry hour, so a wet forecast is the same height as a dry one. */
 .hcell .amt,.dcell .amt{font-size:12.5px;font-weight:640;color:var(--rain);margin-top:2px;min-height:1.3em;line-height:1.3;white-space:nowrap;}
+/* Each day's peak gust (2026-12-28). Quiet on an ordinary day, plain to see from 35 mph,
+   the gust that also counts on the Fire page. The line is drawn for every day, so every
+   cell is one height and the row does not change shape with the weather. */
+.dcell .gst{font-size:12.5px;color:var(--muted);margin-top:2px;min-height:1.3em;line-height:1.3;white-space:nowrap;}
+.dcell .gst.hi{color:var(--ink);font-weight:660;}
 /* Weather Service alerts take the place of the line under the title when there are any. */
 /* The line under the title and the alert row that replaces it share one held height, so
    the page does not move when an alert arrives a moment after the first paint. */
@@ -313,7 +320,7 @@
 
   <section id="daily">
     <div class="sechead"><h2>Next 10 days</h2><div class="line"></div></div>
-    <p class="fcsub">Same forecast model, looking further ahead.</p>
+    <p class="fcsub" id="dailySub">Rain and gusts (mph) for the first 7 days are the Weather Service’s forecast.</p>
     <div id="dailyBand"><div class="band-unavail">Loading…</div></div>
   </section>
 
@@ -365,7 +372,8 @@
     <p>Right-now weather is a backyard WeatherFlow Tempest in Tesoro Highlands, in Valencia, CA 91354 (Santa Clarita).
     Air quality is a backyard PurpleAir, shown as EPA-corrected US AQI; when it's down or fails its quality check, the nearest EPA monitor stands in.
     Rain totals are measured by that same station. WeatherFlow checks each day&rsquo;s total against radar and nearby gauges and may adjust it, so a recent day can change a little; <a href="https://pw.lacounty.gov/core-service-areas/water-resources/precipitation/" target="_blank" rel="noopener">LA County&rsquo;s official rain gauges ↗</a> are there to compare.
-    The 24-hour chart and bands, the 10-day band, and every forecast amount are WeatherFlow&rsquo;s Better Forecast for that same station — a model, not something the sensors measured.
+    The 24-hour chart and bands and the 10-day band are WeatherFlow&rsquo;s Better Forecast for that same station — a model, not something the sensors measured.
+    Rain amounts by day and each day&rsquo;s peak gust are the National Weather Service&rsquo;s forecast for the days it covers, about a week. Later days use the station&rsquo;s model, and so does every day when the Weather Service isn&rsquo;t answering. The two forecasts can disagree, so a day&rsquo;s hours may not add up to its total.
     Alerts under the title are from the National Weather Service.
     For fires, evacuation, and official alerts, see <a href="/fire">Fire &amp; Emergency</a>.</p>
   </details>
@@ -439,13 +447,14 @@ function wxIcon(key){ return ICON[String(key||"")] || "☁️"; }
 const LA = {
   hour: t => new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",hour12:true}).format(t*1000),
   weekday: t => new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short"}).format(t*1000),
-  dayKey: t => new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(t*1000)
+  dayKey: t => new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(t*1000),
+  ymd: t => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(t*1000)
 };
 
-async function loadJson(url){
+async function loadJson(url, ms){
   try{
     // 12 s, then null ("unavailable") — a hung feed must not hang the page.
-    const r = await Promise.race([fetch(url), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000))]);
+    const r = await Promise.race([fetch(url), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms||12000))]);
     return await r.json();
   }catch(e){
     return null;
@@ -566,7 +575,44 @@ function fcToday(fc){
   const key=LA.dayKey(Math.floor(Date.now()/1000));
   return fc.daily.find(d=>LA.dayKey(d.dayStart)===key)||null;
 }
-// The next day after today with rain in the forecast: an amount if the model gives one,
+// ---- The Weather Service's days (2026-12-28) ----
+// How much rain a day brings and how hard the wind gusts come from the Weather Service's
+// own forecast (/api/nws-forecast) for the days it covers, about a week. Later days, and
+// every day when it is not answering, use the station's model, as every number here used
+// to. Why: ahead of a storm that model showed 6.4 and 11.5 inches for two days the
+// Weather Service put at 3.0 and 4.4, and five other models sided with the Weather
+// Service. The hour-by-hour chart and cells are still the station's model, so a day's
+// hours may not add up to its total.
+let nwsDays={};
+function setNws(j){
+  const m={};
+  if(j&&j.ok&&Array.isArray(j.days)) j.days.forEach(d=>{ if(d&&d.date) m[d.date]=d; });
+  nwsDays=m;
+}
+const nwsDay=d=>nwsDays[LA.ymd(d.dayStart)]||null;
+// The rain forecast for one row of the station's daily list. Today's is the rest of today.
+function dayRain(d){
+  const n=nwsDay(d);
+  return n&&n.rainIn!=null?n.rainIn:d.precipIn;
+}
+// Each day's strongest gust. Where the Weather Service has none, it is the highest hour
+// in the station's model, if that covers the day: the rest of today, or 20 hours or more
+// of a later day. Otherwise the day shows no gust at all.
+function dayGusts(fc){
+  const by={}, todayKey=LA.ymd(Math.floor(Date.now()/1000));
+  (fc&&fc.ok&&fc.hourly||[]).forEach(h=>{
+    if(h.gustMph==null) return;
+    const k=LA.ymd(h.time), o=by[k]||(by[k]={n:0,g:0});
+    o.n++; if(h.gustMph>o.g) o.g=h.gustMph;
+  });
+  return d=>{
+    const n=nwsDay(d);
+    if(n&&n.gustMph!=null) return n.gustMph;
+    const k=LA.ymd(d.dayStart), o=by[k];
+    return o&&(o.n>=20||k===todayKey)?Math.round(o.g):null;
+  };
+}
+// The next day after today with rain in the forecast: an amount if there is one,
 // otherwise a 40% chance or better.
 function nextRain(fc){
   if(!fc||!fc.ok||!fc.daily) return null;
@@ -574,7 +620,7 @@ function nextRain(fc){
   const i=fc.daily.findIndex(d=>LA.dayKey(d.dayStart)===key);
   const later=fc.daily.slice(i+1);
   const name=(d,n)=>n===0&&i>=0?"Tomorrow":LA.weekday(d.dayStart);
-  for(let n=0;n<later.length;n++){ if(later[n].precipIn>=0.01) return name(later[n],n)+", "+(later[n].precipIn<0.1?"under 0.1 in":fmtFc(later[n].precipIn)); }
+  for(let n=0;n<later.length;n++){ const r=dayRain(later[n]); if(r>=0.01) return name(later[n],n)+", "+(r<0.1?"under 0.1 in":fmtFc(r)); }
   for(let n=0;n<later.length;n++){ if(later[n].precipProbability>=40) return name(later[n],n)+", "+Math.round(later[n].precipProbability)+"% chance"; }
   return "none for "+later.length+" days";
 }
@@ -591,7 +637,8 @@ function renderRain(rain, fc){
   }
   // The two forecast rows, which need only the forecast.
   const today=fcToday(fc), fcOk=!!(fc&&fc.ok&&fc.daily&&fc.daily.length);
-  const toCome=!fcOk||!today||today.precipIn==null?"–":today.precipIn<0.01?"none":today.precipIn<0.1?"under 0.1 in":"about "+fmtFc(today.precipIn);
+  const due=today?dayRain(today):null;
+  const toCome=!fcOk||!today||due==null?"–":due<0.01?"none":due<0.1?"under 0.1 in":"about "+fmtFc(due);
   const fcRows='<div><dt>Forecast, rest of today</dt><dd>'+esc(toCome)+'</dd></div>'+
     '<div><dt>Forecast, next rain</dt><dd>'+esc(fcOk?nextRain(fc):"–")+'</dd></div>';
   const help=$("#storms")&&!$("#storms").hidden?'<a class="rlink" href="#during">Radar, road closures and who to call ↓</a>':"";
@@ -902,18 +949,24 @@ function renderDaily(fc, rain){
   // forecast still expects (the forecast's own number for today only counts the hours left).
   const todayKey=LA.dayKey(Math.floor(Date.now()/1000));
   const soFar=rain&&rain.ok&&rain.today&&rain.today.in>0?rain.today.in:0;
+  const gustOf=dayGusts(fc);
   const was=el.querySelector(".dstrip"), left=was?was.scrollLeft:0;
   el.innerHTML='<div class="dstrip">'+days.map(d=>{
     const popN=d.precipProbability;
     const pop=(popN!=null && popN>0)?Math.round(popN)+"%":"";
     const lo=d.tempLowF, hi=d.tempHighF;
-    const amt=LA.dayKey(d.dayStart)===todayKey?(d.precipIn||0)+soFar:d.precipIn;
+    const due=dayRain(d), g=gustOf(d);
+    const amt=LA.dayKey(d.dayStart)===todayKey?(due||0)+soFar:due;
     return '<div class="dcell"><div class="wd">'+esc(LA.weekday(d.dayStart))+'</div><div class="i">'+esc(wxIcon(d.icon))+'</div>'+
       '<div class="hi">'+(hi!=null?Math.round(hi)+"°":"—")+'</div>'+
       '<div class="lo">'+(lo!=null?Math.round(lo)+"°":"—")+'</div>'+
-      '<div class="pop">'+esc(pop)+'</div><div class="amt">'+esc(fmtFc(amt))+'</div></div>';
+      '<div class="pop">'+esc(pop)+'</div><div class="amt">'+esc(fmtFc(amt))+'</div>'+
+      '<div class="gst'+(g>=35?" hi":"")+'">'+(g!=null?"gusts "+g:"")+'</div></div>';
   }).join("")+'</div>';
   if(left) el.querySelector(".dstrip").scrollLeft=left;
+  // The line under the heading says whose rain and gusts these are.
+  const sub=$("#dailySub"), covered=days.filter(d=>{ const n=nwsDay(d); return n&&n.rainIn!=null; }).length;
+  if(sub) sub.textContent=covered?"Rain and gusts (mph) for the first "+covered+" days are the Weather Service’s forecast.":"Rain and gusts (mph) by day are from the neighborhood forecast above.";
 }
 
 // Everything that comes from the station: the weather card, the rain card and both
@@ -930,7 +983,7 @@ function renderStation(fc, rain){
   try { renderDaily(fc, rain); } catch (e) { $("#dailyBand").innerHTML='<div class="band-unavail">10-day forecast unavailable</div>'; }
 }
 (async function(){
-  const [paR, histR, fcR, anR, rainR, alR] = await Promise.allSettled([
+  const [paR, histR, fcR, anR, rainR, alR, nwsR] = await Promise.allSettled([
     loadJson("/api/purpleair"),
     // Live 24h history from the edge-cached endpoint; the hourly-committed file
     // is the fallback for the times that endpoint cannot answer.
@@ -938,7 +991,9 @@ function renderStation(fc, rain){
     loadJson("/api/tempest-forecast"),
     loadAirNow(),
     loadJson("/api/tempest-rain"),
-    loadJson("https://api.weather.gov/alerts/active?point=34.478,-118.531")
+    loadJson("https://api.weather.gov/alerts/active?point=34.478,-118.531"),
+    // 5 s and not 12: if it is slow, the row is drawn from the station's model instead.
+    loadJson("/api/nws-forecast", 5000)
   ]);
   const pa = paR.status==="fulfilled"?paR.value:null;
   const hist = histR.status==="fulfilled"?histR.value:null;
@@ -949,6 +1004,7 @@ function renderStation(fc, rain){
     const b = $("#demoBanner");
     if (b) b.classList.add("on");
   }
+  setNws(nwsR.status==="fulfilled"?nwsR.value:null);
   renderStation(fc, rain);
   try { renderAqi(pa, hist, an); } catch (e) { $("#aqiNow").innerHTML='<p class="ey">Air quality</p><div class="band-unavail">Air quality unavailable</div>'; }
   try { renderAlerts(mapAlerts(alR.status==="fulfilled"?alR.value:null)); } catch (e) {}
@@ -956,14 +1012,23 @@ function renderStation(fc, rain){
   // In a storm people leave this page open to watch the total climb, so the station's
   // numbers are read again every two minutes while the page is on screen, and when it
   // comes back to the front. A read that fails keeps the last good numbers up.
-  let last=Date.now(), lastFc=fc, lastRain=rain, busy=false;
+  // The Weather Service's days are read again every 15 minutes: its "rest of today" shrinks
+  // as the day goes on, and added to a gauge that keeps climbing, an old copy would count
+  // the same rain twice. A copy three hours old is dropped for the station's model.
+  let last=Date.now(), lastFc=fc, lastRain=rain, nwsAt=Date.now(), nwsGood=Date.now(), busy=false;
   async function again(){
     if(busy||document.visibilityState!=="visible"||Date.now()-last<110000) return;
     busy=true;
-    const [f, r]=await Promise.all([loadJson("/api/tempest-forecast"), loadJson("/api/tempest-rain")]);
+    const due=Date.now()-nwsAt>=15*60000;
+    const [f, r, w]=await Promise.all([loadJson("/api/tempest-forecast"), loadJson("/api/tempest-rain"), due?loadJson("/api/nws-forecast", 5000):null]);
     busy=false; last=Date.now();
     if(f&&f.ok) lastFc=f;
     if(r&&r.ok) lastRain=r;
+    if(due){
+      nwsAt=Date.now();
+      if(w&&w.ok){ setNws(w); nwsGood=Date.now(); }
+      else if(Date.now()-nwsGood>3*3600000) setNws(null);
+    }
     renderStation(lastFc, lastRain);
   }
   setInterval(again, 120000);

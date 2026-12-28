@@ -37,7 +37,7 @@ is this site.
 *(Live copy: [tesorohighlands.com/stack.svg](https://tesorohighlands.com/stack.svg))*
 
 Plain HTML/CSS/JS. No framework, no build step, no bundler. **Four** Vercel serverless
-route handlers under `api/` (`calfire`, `purpleair`, `tempest`, `tempest-forecast`, `tempest-rain`), plus
+route handlers under `api/` (`calfire`, `nws-forecast`, `purpleair`, `tempest`, `tempest-forecast`, `tempest-rain`), plus
 shared `api/_epa.js` (not a route). Data refreshes come from scheduled GitHub Actions
 that commit JSON back to the repo, which redeploys the site. Everything a visitor's
 browser fetches is either a static file, a proxied government API, or one of those
@@ -49,8 +49,8 @@ functions (some need repo secrets on Vercel).
 /            hub — live "right now" status, alert chips, what's coming up,
              live one-liners per section, "new on this site" changelog
 /fire        the dashboard — nearby fires (CAL FIRE acreage/containment + NASA VIIRS
-             satellite heat), measured air quality, fire weather, NWS alerts, 7-day
-             outlook, Leaflet fire/evac map, evacuation status + routes + go-bag
+             satellite heat), measured air quality, fire weather with a warning when a
+             dry, windy day is ahead, NWS alerts, Leaflet fire/evac map, evacuation status + routes + go-bag
              checklist, road closures, power outages, earthquakes
 /weather     backyard weather — Tempest + PurpleAir now readings, EPA-corrected AQI
              with 24h sparkline, hourly and 10-day Better Forecast (labeled model,
@@ -88,6 +88,8 @@ nav.js                injected nav, theme toggle, site-wide live status strip
 trash.js              our Tuesday pickup + Burrtec's holiday rule; feeds the
                       /living trash section and the Living card on / (/trash.js?v=N)
 api/calfire.js        proxies incidents.fire.ca.gov (no CORS), CDN-cached ~2 min
+api/nws-forecast.js   the Weather Service's grid forecast boiled down to days: rain, peak gust,
+                      peak wind, driest humidity (/weather's 10-day row, /fire's look ahead). No key
 api/og-events.js      the Events page's share card for today's date (see "Share cards")
 api/purpleair-history.js  24h hourly AQI for the /weather graph, edge-cached 1h (fallback: the committed purpleair-history.json)
 api/purpleair.js      neighbor PurpleAir — EPA-corrected 10-min AQI (Fire/nav)
@@ -181,7 +183,8 @@ cleanly and commit nothing. The PurpleAir history job needs `PURPLEAIR_API_KEY` 
 | Rain measured (`/weather`, Home) | The same **Tempest**: its live reading plus its daily history (`/api/tempest-rain`) | **Live** (same two secrets) |
 | Weather alerts on `/weather` | National Weather Service, `api.weather.gov` | **Live**, no key |
 | Hourly + 10-day forecast (`/weather`) | WeatherFlow **Better Forecast** model for that station — labeled forecast, not measured | **Live** (same Tempest keys) |
-| Fire weather (wind, gusts, humidity, temp) | **Neighbor Tempest** near Tesoro Highlands, Open-Meteo as fallback + 7-day outlook | **Live** (`/api/tempest`) |
+| Fire weather (wind, gusts, humidity, temp) | **Neighbor Tempest** near Tesoro Highlands, Open-Meteo as fallback. Wind alone never counts on a wet day | **Live** (`/api/tempest`) |
+| Rain and peak gust by day (`/weather`), the dry-and-windy look ahead (`/fire`) | National Weather Service grid forecast, about 7 days (`/api/nws-forecast`); the station model and Open-Meteo fill in when it is down | **Live**, no key |
 | Active alerts (Red Flag, heat, wind, smoke) | NWS `api.weather.gov` | **Live**, no key |
 | Nearby fires — list, map points, perimeters | NIFC/WFIGS ArcGIS | **Live**, no key |
 | Fire acreage + containment | CAL FIRE via `api/calfire` proxy | **Live**, no key |

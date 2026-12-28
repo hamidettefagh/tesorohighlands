@@ -157,18 +157,6 @@
     border-radius:10px; padding:10px 12px; margin-top:12px; }
   .note.santa { background:var(--cau-bg); border-color:var(--cau-line); color:var(--cau-fg); }
 
-  /* 7-day outlook tiles */
-  .owgrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:4px; }
-  .owd { border:1px solid var(--line-2); border-radius:10px; padding:8px 4px; text-align:center; background:var(--bg); min-width:0; }
-  .owd.cau { background:var(--cau-bg); border-color:var(--cau-line); }
-  .owd.dan { background:var(--dan-bg); border-color:var(--dan-line); }
-  .owd .dw { font-size:11px; font-weight:660; color:var(--muted); }
-  .owd.cau .dw { color:var(--cau-fg); } .owd.dan .dw { color:var(--dan-fg); }
-  .owd .w { font-size:14.5px; font-weight:680; margin-top:3px; letter-spacing:-0.01em; }
-  .owd .w small { font-size:9px; font-weight:540; color:var(--muted); }
-  .owd .g { font-size:10.5px; color:var(--muted); margin-top:1px; }
-  .owd .rh { font-size:10.5px; color:var(--ink-2); margin-top:2px; }
-  .owd .sa { font-size:9.5px; margin-top:3px; font-weight:640; }
 
   /* alerts */
   .alert { border-radius:12px; padding:12px 14px; margin-top:10px; border:1px solid; }
@@ -221,13 +209,6 @@
   /* How many are done, beside the title while the list is folded. */
   .pbcount { margin-left:6px; font-size:var(--fs-note,13.5px); font-weight:500; color:var(--muted); white-space:nowrap; }
   .playbook > .q { margin-top:8px; }
-  /* The week ahead, folded 2026-12-21: its verdict stays in view under the title, and the
-     day-by-day table opens on a tap, or by itself when a risky day is in the forecast. */
-  .owfold summary { flex-wrap:wrap; }
-  .owfold .owsay { flex:1 0 100%; }
-  .owfold .owsay .note { display:block; margin-top:6px; }
-  .owcalm { display:block; font-size:var(--fs-note,13.5px); color:var(--ink-2); line-height:1.45; }
-  .owcalm b { color:var(--ink); font-weight:620; }
   .prog i { display:block; height:100%; background:var(--ok-fg); transition:width .3s; }
 
   .routes { display:flex; flex-direction:column; gap:8px; }
@@ -352,20 +333,6 @@
 /* ---- Phone readability floor — see th.css ---- */
 .strip{font-size:var(--fs-note,13.5px);}
 .stat .lab{font-size:12.5px;}
-/* The week ahead at a size that can be read (2026-11-20). Seven tiles across left each
-   one about 73px of room (67px at four across on a phone), and "58° · 40% RH" only fits
-   that at 11px. So the tiles now go four across, and on a phone every day is a row
-   instead: day, wind, gusts, heat and humidity side by side. Same words and numbers
-   either way. */
-.owd .dw,.owd .w small,.owd .g,.owd .rh,.owd .sa{font-size:12.5px;}
-.owd .rh span{white-space:nowrap;}
-@media (max-width:560px){
-  .owgrid{grid-template-columns:1fr;gap:4px;}
-  .owd{display:grid;grid-template-columns:42px minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1.2fr);column-gap:6px;align-items:baseline;padding:6px 8px;text-align:left;}
-  .owd .w,.owd .g,.owd .rh{margin-top:0;}
-  .owd .rh{text-align:right;}
-  .owd .sa{grid-column:2 / -1;margin-top:1px;}
-}
 .alert .tag,.pill{font-size:11px;}
 .fire .fdist .dir{font-size:12.5px;}
 .smokeline{font-size:var(--fs-note,13.5px);}
@@ -447,7 +414,6 @@ footer{font-size:12.5px;}
    the skeleton leaves out the advice box and the power card rather than drawing
    two boxes that are about to vanish. They are back the moment render() runs. */
 .wrap:has(#fireList > .skel) :is(#airAdvice,#airAdviceNote,#powerCard){display:none;}
-.wrap:has(#fireList > .skel) #owNote{min-height:39px;}
 .wrap:has(#fireList > .skel) #evacCard .verdict{min-height:70px;}
 .wrap:has(#fireList > .skel) #evacDetail:empty{display:block;min-height:139px;}
 /* The legend is written by the map's own script, on its own schedule: held until it has its coloured key. */
@@ -464,7 +430,6 @@ footer{font-size:12.5px;}
 @media (min-width:521px){
   .wrap:has(#fireList > .skel) #fireList{min-height:64px;}
   .wrap:has(#fireList > .skel) #fwNote{min-height:132px;}
-  .wrap:has(#fireList > .skel) #owNote{min-height:20px;}
   .wrap:has(#fireList > .skel) #evacCard .verdict{min-height:46px;}
   .wrap:has(#fireList > .skel) #evacDetail:empty{min-height:76px;}
   #mapLegend:not(:has(*)){min-height:82px;}
@@ -652,14 +617,6 @@ footer{font-size:12.5px;}
       <div class="q">Earthquakes M2.5+ within ~40 miles, last 3 days</div>
       <div id="quakeList"></div>
     </div>
-
-    <!-- 7-DAY OUTLOOK -->
-    <details class="card playbook owfold" id="owCard">
-      <summary><span class="pbtitle"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-calendar-days"/></svg> Next 7 days — fire weather</span><span class="pbhint">tap to open</span>
-        <span class="owsay" id="owNote"><span class="skel">Checking the week ahead…</span></span></summary>
-      <div class="q">Spot Santa Ana setups before they arrive — peak wind, gusts, and how dry the air gets each day</div>
-      <div class="owgrid" id="owGrid"><div class="skel">Loading forecast…</div></div>
-    </details>
   </div>
 
   <!-- FIRE MAP -->
@@ -755,7 +712,7 @@ footer{font-size:12.5px;}
     <p id="foot">
       All live: air quality from a neighbor PurpleAir near Tesoro Highlands when available (US AQI, 10-min), then EPA AirNow
       monitors, with modeled backup &amp; hourly outlook via Open-Meteo; fire weather from a neighbor Tempest near Tesoro Highlands
-      when available, otherwise Open-Meteo (7-day outlook stays Open-Meteo); weather alerts via NWS (weather.gov), nearby fires via the
+      when available, otherwise Open-Meteo; the look ahead in that card from the National Weather Service forecast, with Open-Meteo as backup; weather alerts via NWS (weather.gov), nearby fires via the
       NIFC / IRWIN national wildfire feed with acreage &amp; containment from CAL FIRE and heat detections from NASA (VIIRS)
       satellites, evacuation status via the Cal OES statewide zone feed (verify your zone at
       Genasys Protect), power outages via the Cal OES statewide utility feed, and earthquakes via USGS. Community notes (water tanks, brush, history) come from neighbors, not an official source.
@@ -816,10 +773,14 @@ function aqiInfo(aqi){
   if(aqi<=300) return {lvl:4, name:"Very Unhealthy", klass:"vun"};
   return {lvl:5, name:"Hazardous", klass:"haz"};
 }
-function fireWx(temp, rh, wind, gust){
+// wet (2026-12-28): a wet day is never fire weather for its wind alone. For a week of
+// storms this page called a day with 91% humidity and three inches of rain "elevated",
+// because wind by itself raised the level. The dry-air rules are untouched, so a dry,
+// windy morning ahead of an evening shower is still what it is.
+function fireWx(temp, rh, wind, gust, wet){
   let lvl=0, why=[];
   if(rh!=null){ if(rh<15){lvl=Math.max(lvl,1); why.push("very dry air ("+Math.round(rh)+"% humidity)");} else if(rh<25){ why.push(Math.round(rh)+"% humidity");} }
-  if(wind!=null && wind>=25 || gust>=35){ lvl=Math.max(lvl,1); }
+  if(!wet && (wind!=null && wind>=25 || gust>=35)){ lvl=Math.max(lvl,1); }
   if(rh!=null && rh<15 && (wind>=25 || gust>=35)){ lvl=2; }
   // NWS Los Angeles' second Red Flag criteria set: humidity ≤10% is critically
   // dry on its own — with even moderate wind it's extreme fire weather.
@@ -827,6 +788,24 @@ function fireWx(temp, rh, wind, gust){
   if(rh!=null && rh<20 && (wind>=20 || gust>=30)){ lvl=Math.max(lvl,1); }
   const names=["Normal","Elevated","Extreme"];
   return { lvl, name:names[lvl], why };
+}
+// Wet: there is rain (falling, measured today, or a tenth of an inch or more in the day's
+// forecast) and the air is not dry. Under 30% humidity the rain is over or was never
+// much, and fire weather is back in charge. Home's weather tile uses the same rule.
+function isWet(rainy, rh){ return !!rainy && !(rh!=null && rh<30); }
+// The first of the worst days ahead, or null in a calm week. days is a list of
+// { date, wind, gust, rh, rain }, and today's row holds the rest of today. Today counts
+// only when the rest of it is worse than right now, which the note above already covers.
+function riskAhead(days, today, nowLvl, rainedToday){
+  let worst=null;
+  for(const x of days){
+    const isToday = x.date===today;
+    const rain = (x.rain||0) + (isToday ? (rainedToday||0) : 0);
+    const fw = fireWx(null, x.rh, x.wind, x.gust, isWet(rain>=0.1, x.rh));
+    if(isToday && fw.lvl<=nowLvl) continue;
+    if(fw.lvl > (worst ? worst.lvl : 0)) worst = { lvl:fw.lvl, day:x, isToday };
+  }
+  return worst;
 }
 
 /* ---------- scenario overlays ---------- */
@@ -885,7 +864,39 @@ function view(){
     power: (live.power && live.power.ok) ? live.power : null,
     evac: live.evac || { lvl:0, unknown:true, label:"The live evacuation feed is unavailable right now — check "+GENASYS_LINK+" directly and keep Watch Duty alerts on.", zone:"Feed unavailable — check Genasys" }
   };
+  v.wet = isWet(v.raining || rainedToday() >= 0.01 || rainDueToday() >= 0.1, v.rh);
   return v;
+}
+// Rain the neighbor station has measured today, in inches. 0 when it is not answering.
+function rainedToday(){ const tx = live.tempest; return tx && tx.rainTodayIn != null ? Number(tx.rainTodayIn) || 0 : 0; }
+// Today's date in Los Angeles, "YYYY-MM-DD", the way both forecasts name their days.
+function laYmd(){ return new Intl.DateTimeFormat("en-CA", { timeZone:"America/Los_Angeles", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date()); }
+// Rain in today's forecast, in inches: the Weather Service's rest of today or the model's
+// total for the day, whichever is more. Either one makes today a rain day.
+function rainDueToday(){
+  const today = laYmd();
+  const n = live.nws && Array.isArray(live.nws.days) ? live.nws.days.find(x => x && x.date === today) : null;
+  const d = live.weather && live.weather.daily;
+  const m = d && d.time && d.precipitation_sum && d.time[0] === today ? d.precipitation_sum[0] : null;
+  return Math.max(n && n.rainIn != null ? n.rainIn : 0, m != null ? m : 0);
+}
+// The days ahead, one row a day: peak wind and gust, the driest hour, rain. From the
+// Weather Service (/api/nws-forecast, the numbers the Weather page shows) for each day it
+// covers in full, and from the Open-Meteo model for any day it does not.
+function daysAhead(){
+  const d = live.weather && live.weather.daily, h = live.weather && live.weather.hourly;
+  const model = {}, nws = {};
+  if(d && d.time && d.wind_speed_10m_max) d.time.forEach((t, i) => {
+    const hrs = h && h.relative_humidity_2m ? h.relative_humidity_2m.slice(i*24, (i+1)*24).filter(x => x != null) : [];
+    model[t] = { date:t, wind:d.wind_speed_10m_max[i], gust:d.wind_gusts_10m_max ? d.wind_gusts_10m_max[i] : null,
+      rh: hrs.length ? Math.min(...hrs) : null, rain: d.precipitation_sum ? d.precipitation_sum[i] : null };
+  });
+  if(live.nws && Array.isArray(live.nws.days)) live.nws.days.forEach(x => {
+    if(x && x.date && x.windMph != null && x.gustMph != null && x.rhMin != null && x.rainIn != null)
+      nws[x.date] = { date:x.date, wind:x.windMph, gust:x.gustMph, rh:x.rhMin, rain:x.rainIn };
+  });
+  const today = laYmd();
+  return [...new Set(Object.keys(nws).concat(Object.keys(model)))].sort().filter(t => t >= today).slice(0, 7).map(t => nws[t] || model[t]);
 }
 
 function relevantAlerts(){
@@ -915,7 +926,7 @@ function relevantAlerts(){
 const SENSITIVE = "kids, older neighbors, pregnant people, and anyone with asthma or heart or lung conditions";
 function airAdvice(v){
   const air = aqiInfo(v.aqi);
-  const fw = fireWx(v.temp, v.rh, v.wind, v.gust);
+  const fw = fireWx(v.temp, v.rh, v.wind, v.gust, v.wet);
   const hi = todayHigh();
   let s, icon, txt;
   if(air.lvl>=3){
@@ -988,7 +999,7 @@ function untilText(iso){
 function whenText(ms){ return untilText(ms).replace(/^ until /, ""); }
 function overall(v){
   const air = aqiInfo(v.aqi);
-  const fw = fireWx(v.temp, v.rh, v.wind, v.gust);
+  const fw = fireWx(v.temp, v.rh, v.wind, v.gust, v.wet);
   const frisk = fireRisk(v.fires);
   const evts = v.alerts.map(a => a.event || "");
   const endsOf = name => untilText((v.alerts.find(a => a.event === name) || {}).ends);
@@ -1282,6 +1293,14 @@ async function fetchTempest(){
   if (!j || !j.ok || !j.station) throw new Error("tempest unavailable");
   return j.station;
 }
+// The Weather Service's forecast by day (api/nws-forecast.js): the look ahead in the fire
+// weather card, and one way of knowing a rain day. A failure is not fatal, because the
+// Open-Meteo model covers the same days.
+async function fetchNws(){
+  const j = await fetch("/api/nws-forecast").then(r => r.json());
+  if (!j || !j.ok || !Array.isArray(j.days)) throw new Error("nws forecast unavailable");
+  return j;
+}
 
 // Nearest EPA AirNow monitor with a fresh reading — measured air when PurpleAir
 // is down. The Santa Clarita station sits ~6.5 mi from home; the model routinely
@@ -1412,10 +1431,10 @@ async function fetchEvac(lat, lon){
 async function fetchAll(){
   const {lat, lon} = LOC;
   const airU = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10&hourly=us_aqi&forecast_days=2&timezone=America%2FLos_Angeles`;
-  const wxU  = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,temperature_2m_max&hourly=relative_humidity_2m&forecast_days=7&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles`;
+  const wxU  = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=wind_speed_10m_max,wind_gusts_10m_max,temperature_2m_max,precipitation_sum&hourly=relative_humidity_2m&forecast_days=7&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FLos_Angeles`;
   const alU  = `https://api.weather.gov/alerts/active?point=${lat},${lon}`;
 
-  const [air, wx, al, fires, evac, airnow, quakes, outages, purpleair, tempest, power] = await Promise.allSettled([
+  const [air, wx, al, fires, evac, airnow, quakes, outages, purpleair, tempest, power, nws] = await Promise.allSettled([
     fetch(airU).then(r=>r.json()),
     fetch(wxU).then(r=>r.json()),
     // No .catch here on purpose: a failed alerts fetch must register as FAILED,
@@ -1428,7 +1447,9 @@ async function fetchAll(){
     fetchOutages(lat, lon),
     fetchPurpleAir(),
     fetchTempest(),
-    fetchPower()
+    fetchPower(),
+    // A nicety, so it gets 5 s and not 12: the headline must never wait on a forecast.
+    withTimeout(fetchNws(), 5000)
   // Each check gets 12 s, then counts as FAILED ("unknown") — never as all-clear,
   // and never as a reason to keep the other nine off the screen.
   ].map(p => withTimeout(p, 12000)));
@@ -1443,10 +1464,11 @@ async function fetchAll(){
   live.purpleair = purpleair.status==="fulfilled" ? purpleair.value : null;
   live.tempest = tempest.status==="fulfilled" ? tempest.value : null;
   live.power = power.status==="fulfilled" ? power.value : null;
+  live.nws = nws.status==="fulfilled" ? nws.value : null;           // null = the look ahead falls back to the model
   // Which checks actually loaded — render() refuses to claim "all clear" without them.
   live.ok = { air: air.status==="fulfilled", wx: wx.status==="fulfilled", alerts: al.status==="fulfilled", fires: fires.status==="fulfilled", evac: evac.status==="fulfilled",
     airnow: airnow.status==="fulfilled", quakes: quakes.status==="fulfilled", outages: outages.status==="fulfilled",
-    purpleair: purpleair.status==="fulfilled", tempest: tempest.status==="fulfilled", power: power.status==="fulfilled" };
+    purpleair: purpleair.status==="fulfilled", tempest: tempest.status==="fulfilled", power: power.status==="fulfilled", nws: nws.status==="fulfilled" };
   // "error" only when no air path AND no weather path landed at all.
   const airAny = live.purpleair || live.airnow || live.air;
   const wxAny = live.tempest || live.weather;
@@ -1610,7 +1632,7 @@ function render(){
   $("#fwGust").innerHTML = v.gust==null?"–":`${Math.round(v.gust)} <small>mph</small>`;
   $("#fwRh").innerHTML   = v.rh==null?"–":`${Math.round(v.rh)}<small>%</small>`;
   $("#fwTemp").innerHTML = v.temp==null?"–":`${Math.round(v.temp)}<small>°F</small>`;
-  const fw = fireWx(v.temp, v.rh, v.wind, v.gust);
+  const fw = fireWx(v.temp, v.rh, v.wind, v.gust, v.wet);
   const santaAna = v.wdir!=null && (v.wdir<=95 || v.wdir>=340) && fw.lvl>=1;
   let fwNote="";
   if(v.wind==null && v.rh==null && v.temp==null){
@@ -1619,8 +1641,22 @@ function render(){
   else if(fw.lvl===1) fwNote = `<div class="note santa"><b>Elevated fire weather.</b> ${cap(fw.why.join(", ")||"dry and breezy")}. Stay aware.</div>`;
   else fwNote = v.raining
     ? `<div class="note"><b>Raining.</b> Wet fuels and high humidity — about as low as fire-spread risk gets.</div>`
+    // Wind that would count on a dry day (2026-12-28). "Calm" would be untrue, so it says why the wind does not count.
+    : (v.wet && (v.wind>=25 || v.gust>=35))
+    ? `<div class="note"><b>Windy, but not fire weather.</b> ${rainedToday()>=0.01 ? "It has rained today" : "Rain is on the way today"}${v.rh!=null ? ", and the air is not dry" : ""}.</div>`
     : `<div class="note"><b>Calm.</b> Humidity and wind are in a normal range — low fire-spread risk right now.</div>`;
   if(santaAna) fwNote += `<div class="note santa" style="margin-top:8px">🌵 Winds from the <b>${compass(v.wdir)}</b> — the offshore Santa Ana direction for the SCV. These downslope winds drive the fastest, most dangerous fires here.</div>`;
+  // The days ahead (2026-12-28): one line, and only when a dry, windy day is coming. It
+  // took the place of the seven-day table that followed this card. Each day's gust is on
+  // the Weather page now, with the rest of the forecast.
+  const days = daysAhead(), ahead = riskAhead(days, laYmd(), fw.lvl, rainedToday());
+  if(ahead){
+    const x = ahead.day, p = x.date.split("-"), dt = new Date(+p[0], +p[1]-1, +p[2]);
+    const nm = ahead.isToday ? "today" : "on " + dt.toLocaleDateString([], { weekday:"long" });
+    fwNote += `<div class="note santa" style="margin-top:8px"><b>${ahead.lvl>=2?"Extreme":"Elevated"} fire weather ${nm}</b> — winds to ${x.wind!=null?Math.round(x.wind):"?"} mph (gusts ${x.gust!=null?Math.round(x.gust):"?"}), humidity down to ${x.rh!=null?Math.round(x.rh):"?"}%. Good day to have the go-bag topped off and the cars fueled.</div>`;
+  } else if(!days.length && !(v.wind==null && v.rh==null && v.temp==null)){
+    fwNote += `<div class="src" style="margin-top:8px">The forecast for the days ahead isn’t loading right now.</div>`;
+  }
   if(v.wxSource==="tempest"){
     const tx = live.tempest || {};
     const age = tx.obsTime ? " · " + fmtAgo(tx.obsTime * 1000) : "";
@@ -1783,58 +1819,8 @@ function render(){
   // must not read as "failed".
   const sh = $("#smokeHelp");
   if(sh && live.ok && !live.ok.fires) sh.open = true;
-
-  renderOutlook();
 }
 function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
-
-/* ---------- 7-day fire-weather outlook (always live, not scenario-driven) ---------- */
-function renderOutlook(){
-  const grid = $("#owGrid"), note = $("#owNote");
-  if(!grid) return;
-  const d = live.weather && live.weather.daily;
-  const h = live.weather && live.weather.hourly;
-  if(!d || !d.time || !d.wind_speed_10m_max){
-    grid.innerHTML = '<div class="skel">Forecast unavailable right now.</div>';
-    if(note) note.innerHTML = '<span class="owcalm">The forecast isn’t loading right now.</span>';
-    return;
-  }
-  // daily minimum humidity from the hourly series (24 values per day)
-  const rhMin = d.time.map((_, i) => {
-    if(!h || !h.relative_humidity_2m) return null;
-    const day = h.relative_humidity_2m.slice(i*24, (i+1)*24).filter(x => x != null);
-    return day.length ? Math.min(...day) : null;
-  });
-  let worst = { lvl: 0, i: 0 };
-  grid.innerHTML = d.time.map((t, i) => {
-    const wind = d.wind_speed_10m_max[i], gust = d.wind_gusts_10m_max[i], dir = d.wind_direction_10m_dominant[i], rh = rhMin[i];
-    const fw = fireWx(null, rh, wind, gust);
-    if(fw.lvl > worst.lvl) worst = { lvl: fw.lvl, i };
-    const sa = dir != null && (dir <= 95 || dir >= 340) && fw.lvl >= 1;
-    const cls = fw.lvl >= 2 ? "dan" : fw.lvl === 1 ? "cau" : "";
-    const p = t.split("-"); const dt = new Date(+p[0], +p[1]-1, +p[2]);
-    const dw = i === 0 ? "Today" : dt.toLocaleDateString([], { weekday: "short" });
-    return `<div class="owd ${cls}" title="${fw.name} fire weather">
-      <div class="dw">${dw}</div>
-      <div class="w">${wind!=null?Math.round(wind):"–"}<small> mph ${dir!=null?compass(dir):""}</small></div>
-      <div class="g">gusts ${gust!=null?Math.round(gust):"–"}</div>
-      <div class="rh">${d.temperature_2m_max&&d.temperature_2m_max[i]!=null?"<span>"+Math.round(d.temperature_2m_max[i])+"° ·</span> ":""}<span>${rh!=null?Math.round(rh)+"% RH":"–"}</span></div>
-      ${sa ? '<div class="sa">🌵 Santa Ana</div>' : ""}
-    </div>`;
-  }).join("");
-  if(note){
-    if(worst.lvl > 0){
-      const p = d.time[worst.i].split("-"); const dt = new Date(+p[0], +p[1]-1, +p[2]);
-      const nm = worst.i === 0 ? "today" : "on " + dt.toLocaleDateString([], { weekday: "long" });
-      note.innerHTML = `<span class="note santa"><b>${worst.lvl>=2?"Extreme":"Elevated"} fire weather ${nm}</b> — winds to ${Math.round(d.wind_speed_10m_max[worst.i])} mph (gusts ${Math.round(d.wind_gusts_10m_max[worst.i])}), humidity down to ${rhMin[worst.i]!=null?Math.round(rhMin[worst.i]):"?"}%. Good day to have the go-bag topped off and the cars fueled.</span>`;
-      // A risky day ahead: the day-by-day table is open without a tap. Once only, so closing it sticks.
-      const card = $("#owCard");
-      if(card && !card.dataset.auto){ card.dataset.auto = "1"; card.open = true; }
-    } else {
-      note.innerHTML = `<span class="owcalm"><b>Calm week ahead.</b> No elevated fire-weather days in the 7-day forecast.</span>`;
-    }
-  }
-}
 
 /* ---------- checklist ---------- */
 const CHECK_ITEMS = [

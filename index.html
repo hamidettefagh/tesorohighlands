@@ -294,7 +294,7 @@
 
     withTimeout(Promise.all([
       fetch("/api/tempest").then(function (r) { return r.json(); }).catch(function () { return null; }),
-      fetch("https://api.open-meteo.com/v1/forecast?latitude=" + L.lat + "&longitude=" + L.lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles").then(function (r) { return r.json(); }).catch(function () { return null; })
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=" + L.lat + "&longitude=" + L.lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&daily=precipitation_sum&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FLos_Angeles").then(function (r) { return r.json(); }).catch(function () { return null; })
     ]), 12000).then(function (res) {
       var tx = res[0] && res[0].ok && res[0].station ? res[0].station : null;
       var c = res[1] && res[1].current ? res[1].current : null;
@@ -305,11 +305,19 @@
       var gust = (tx && tx.gustMph != null) ? tx.gustMph : (c ? c.wind_gusts_10m : null);
       var temp = (tx && tx.tempF != null) ? tx.tempF : (c ? c.temperature_2m : null);
       if (rh == null && wind == null) { $("#tdFw").textContent = "unavailable right now"; asofDone(false); return; }
+      // A wet day is never fire weather for its wind alone (2026-12-28): rain falling,
+      // measured today or in today's forecast, and air that is not dry. Before this, a
+      // stormy morning read "Elevated" here until the first drops reached the gauge. The
+      // same rule as isWet() on the Fire page. The dry-air rules are untouched.
+      var rainIn = tx && tx.rainTodayIn != null ? Number(tx.rainTodayIn) : 0;
+      var rainDue = res[1] && res[1].daily && res[1].daily.precipitation_sum ? Number(res[1].daily.precipitation_sum[0]) || 0 : 0;
+      var wet = ((tx && tx.rainingNow) || rainIn >= 0.01 || rainDue >= 0.1) && !(rh != null && rh < 30);
+      var windy = !wet && wind != null && (wind >= 25 || (gust != null && gust >= 35));
       var lvl = "Normal";
       if (rh != null && wind != null) {
         if ((rh < 15 && (wind >= 25 || (gust != null && gust >= 35))) || (rh <= 10 && (wind >= 15 || (gust != null && gust >= 25)))) lvl = "Extreme";
-        else if (rh < 15 || wind >= 25 || (gust != null && gust >= 35) || (rh < 20 && wind >= 20)) lvl = "Elevated";
-      } else if (wind != null && (wind >= 25 || (gust != null && gust >= 35))) {
+        else if (rh < 15 || windy || (rh < 20 && wind >= 20)) lvl = "Elevated";
+      } else if (windy) {
         lvl = "Elevated";
       } else if (rh != null && rh < 15) {
         lvl = "Elevated";
@@ -329,7 +337,6 @@
       // Weather. Fire weather has nothing to say on such a day, and a gusty storm used
       // to read "Elevated" here with 3.8 inches in the gauge. If the air has dried out
       // again (under 30% humidity) the fire-weather reading comes back.
-      var rainIn = tx && tx.rainTodayIn != null ? Number(tx.rainTodayIn) : 0;
       if (rainIn >= 0.01 && !(rh != null && rh < 30)) {
         var hour = tx.rainLastHourIn != null && tx.rainLastHourIn >= 0.01 ? tx.rainLastHourIn.toFixed(2) + " in over the last hour" : "None in the last hour";
         var gusty = gust != null && gust >= 25 ? " · gusts " + Math.round(gust) + " mph" : "";
