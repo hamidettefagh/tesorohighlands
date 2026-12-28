@@ -1,241 +1,7 @@
 {
-  "generatedAt": "2026-12-27T15:19:53.595Z",
+  "generatedAt": "2026-12-28T18:59:38.708Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Visit The Gentle Barn",
-      "url": "https://calendar.santaclarita.gov/event/visit_the_gentle_barn_5048",
-      "start": "2026-12-27T00:00",
-      "dates": [
-        "2026-12-27T00:00"
-      ],
-      "repeats": 0,
-      "venue": "The Gentle Barn",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "Adults $25, Kids (2-12y) $15, Under 2y No Cost",
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Santa Clarita Certified Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/santa-clarita-certified-farmers-market-5195",
-      "start": "2026-12-27T08:00",
-      "dates": [
-        "2026-12-27T08:00",
-        "2027-01-03T08:00",
-        "2027-01-10T08:00",
-        "2027-01-17T08:00",
-        "2027-01-24T08:00",
-        "2027-01-31T08:00",
-        "2027-02-07T08:00"
-      ],
-      "repeats": 6,
-      "venue": "Santa Clarita Certified Farmers Market",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Valencia FivePoint Farmers' Market",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2026-12-27T08:30",
-      "dates": [
-        "2026-12-27T08:30",
-        "2027-01-03T08:30",
-        "2027-01-10T08:30",
-        "2027-01-17T08:30",
-        "2027-01-24T08:30",
-        "2027-01-31T08:30",
-        "2027-02-07T08:30"
-      ],
-      "repeats": 6,
-      "venue": "Valencia FivePoint Farmers' Market",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Santa Clarita Shuffle Scavenger Hunt",
-      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864403130",
-      "start": "2026-12-27T11:00",
-      "venue": "Coffee Kiosk",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$25",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-12-27T05:43:09.072Z"
-    },
-    {
-      "title": "Hart Mansion Tour 11:00a.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1100am-36673",
-      "start": "2026-12-27T11:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-27T11:00",
-        "2027-01-02T11:00",
-        "2027-01-03T11:00",
-        "2027-01-09T11:00",
-        "2027-01-10T11:00",
-        "2027-01-16T11:00"
-      ],
-      "repeats": 5,
-      "added": "2026-12-16T15:23:02.077Z"
-    },
-    {
-      "title": "Hart Mansion Tour 12:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1200pm-36749",
-      "start": "2026-12-27T12:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-27T12:00",
-        "2026-12-30T12:00",
-        "2027-01-02T12:00",
-        "2027-01-03T12:00",
-        "2027-01-06T12:00",
-        "2027-01-07T12:00",
-        "2027-01-08T12:00",
-        "2027-01-09T12:00",
-        "2027-01-10T12:00",
-        "2027-01-13T12:00",
-        "2027-01-14T12:00",
-        "2027-01-15T12:00",
-        "2027-01-16T12:00"
-      ],
-      "repeats": 12,
-      "added": "2026-07-25T09:59:46.269Z"
-    },
-    {
-      "title": "Hart Mansion Tour 1:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-100pm-36826",
-      "start": "2026-12-27T13:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-27T13:00",
-        "2026-12-30T13:00",
-        "2027-01-02T13:00",
-        "2027-01-03T13:00",
-        "2027-01-06T13:00",
-        "2027-01-07T13:00",
-        "2027-01-08T13:00",
-        "2027-01-09T13:00",
-        "2027-01-10T13:00",
-        "2027-01-13T13:00",
-        "2027-01-14T13:00",
-        "2027-01-15T13:00",
-        "2027-01-16T13:00"
-      ],
-      "repeats": 12,
-      "added": "2026-10-20T13:32:46.873Z"
-    },
-    {
-      "title": "Hart Mansion Tour 2:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-200pm-36902",
-      "start": "2026-12-27T14:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-27T14:00",
-        "2026-12-30T14:00",
-        "2027-01-02T14:00",
-        "2027-01-03T14:00",
-        "2027-01-06T14:00",
-        "2027-01-07T14:00",
-        "2027-01-08T14:00",
-        "2027-01-09T14:00",
-        "2027-01-10T14:00",
-        "2027-01-13T14:00",
-        "2027-01-14T14:00",
-        "2027-01-15T14:00",
-        "2027-01-16T14:00"
-      ],
-      "repeats": 12,
-      "added": "2026-10-20T13:32:46.873Z"
-    },
-    {
-      "title": "Hart Mansion Tour 3:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-300pm-36935",
-      "start": "2026-12-27T15:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-27T15:00",
-        "2027-01-02T15:00",
-        "2027-01-03T15:00",
-        "2027-01-09T15:00",
-        "2027-01-10T15:00",
-        "2027-01-16T15:00"
-      ],
-      "repeats": 5,
-      "added": "2026-12-16T15:23:02.077Z"
-    },
-    {
-      "title": "The Gift of the Magi @ Newhall Mansion",
-      "url": "https://calendar.santaclarita.gov/event/the-gift-of-the-magi-newhall-mansion",
-      "start": "2026-12-27T16:00",
-      "dates": [
-        "2026-12-27T16:00"
-      ],
-      "repeats": 0,
-      "venue": null,
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$25 General / $20 Students Seniors",
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:39:02.513Z"
-    },
     {
       "title": "Wolfcreek Brewery Trivia Night",
       "url": "https://calendar.santaclarita.gov/event/wolfcreek-brewery-trivia-night",
@@ -381,6 +147,96 @@
       ],
       "repeats": 2,
       "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
+      "title": "Hart Mansion Tour 12:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1200pm-36750",
+      "start": "2026-12-30T12:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-30T12:00",
+        "2027-01-02T12:00",
+        "2027-01-03T12:00",
+        "2027-01-06T12:00",
+        "2027-01-07T12:00",
+        "2027-01-08T12:00",
+        "2027-01-09T12:00",
+        "2027-01-10T12:00",
+        "2027-01-13T12:00",
+        "2027-01-14T12:00",
+        "2027-01-15T12:00",
+        "2027-01-16T12:00",
+        "2027-01-17T12:00"
+      ],
+      "repeats": 12,
+      "added": "2026-07-25T09:59:46.269Z"
+    },
+    {
+      "title": "Hart Mansion Tour 1:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-100pm-36827",
+      "start": "2026-12-30T13:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-30T13:00",
+        "2027-01-02T13:00",
+        "2027-01-03T13:00",
+        "2027-01-06T13:00",
+        "2027-01-07T13:00",
+        "2027-01-08T13:00",
+        "2027-01-09T13:00",
+        "2027-01-10T13:00",
+        "2027-01-13T13:00",
+        "2027-01-14T13:00",
+        "2027-01-15T13:00",
+        "2027-01-16T13:00",
+        "2027-01-17T13:00"
+      ],
+      "repeats": 12,
+      "added": "2026-10-20T13:32:46.873Z"
+    },
+    {
+      "title": "Hart Mansion Tour 2:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-200pm-36903",
+      "start": "2026-12-30T14:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-30T14:00",
+        "2027-01-02T14:00",
+        "2027-01-03T14:00",
+        "2027-01-06T14:00",
+        "2027-01-07T14:00",
+        "2027-01-08T14:00",
+        "2027-01-09T14:00",
+        "2027-01-10T14:00",
+        "2027-01-13T14:00",
+        "2027-01-14T14:00",
+        "2027-01-15T14:00",
+        "2027-01-16T14:00",
+        "2027-01-17T14:00"
+      ],
+      "repeats": 12,
+      "added": "2026-10-20T13:32:46.873Z"
     },
     {
       "title": "Karaoke Wednesdays at Oggi's",
@@ -671,6 +527,29 @@
       "added": "2026-12-19T17:44:48.077Z"
     },
     {
+      "title": "Hart Mansion Tour 11:00a.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1100am-40614",
+      "start": "2027-01-02T11:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2027-01-02T11:00",
+        "2027-01-03T11:00",
+        "2027-01-09T11:00",
+        "2027-01-10T11:00",
+        "2027-01-16T11:00",
+        "2027-01-17T11:00"
+      ],
+      "repeats": 5,
+      "added": "2026-12-16T15:23:02.077Z"
+    },
+    {
       "title": "Family Nature Walk: an easy one-hour guided walk",
       "url": "https://www.placerita.org/news/",
       "start": "2027-01-02T11:00",
@@ -697,6 +576,29 @@
       "added": "2026-12-19T17:44:48.077Z"
     },
     {
+      "title": "Hart Mansion Tour 3:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-300pm-40825",
+      "start": "2027-01-02T15:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2027-01-02T15:00",
+        "2027-01-03T15:00",
+        "2027-01-09T15:00",
+        "2027-01-10T15:00",
+        "2027-01-16T15:00",
+        "2027-01-17T15:00"
+      ],
+      "repeats": 5,
+      "added": "2026-12-16T15:23:02.077Z"
+    },
+    {
       "title": "Gift of the Magi @ Santa Clarita UMC",
       "url": "https://calendar.santaclarita.gov/event/gift-of-the-magi-santa-clarita-umc",
       "start": "2027-01-02T16:00",
@@ -713,6 +615,52 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/santa-clarita-certified-farmers-market-5195",
+      "start": "2027-01-03T08:00",
+      "dates": [
+        "2027-01-03T08:00",
+        "2027-01-10T08:00",
+        "2027-01-17T08:00",
+        "2027-01-24T08:00",
+        "2027-01-31T08:00",
+        "2027-02-07T08:00"
+      ],
+      "repeats": 5,
+      "venue": "Santa Clarita Certified Farmers Market",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "everyone"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-03T08:30",
+      "dates": [
+        "2027-01-03T08:30",
+        "2027-01-10T08:30",
+        "2027-01-17T08:30",
+        "2027-01-24T08:30",
+        "2027-01-31T08:30",
+        "2027-02-07T08:30"
+      ],
+      "repeats": 5,
+      "venue": "Valencia FivePoint Farmers' Market",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "everyone"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
     },
     {
       "title": "Gift of the Magi @ MCCUCCV",
@@ -1619,6 +1567,23 @@
         "2027-01-25T16:30"
       ],
       "added": "2026-12-27T15:19:53.594Z"
+    },
+    {
+      "title": "Bestsellers Book Club: The Last Mandarin by Louise Penny",
+      "url": "https://visit.lacountylibrary.org/event/18194560",
+      "start": "2027-01-26T12:00",
+      "venue": "Stevenson Ranch Library",
+      "city": "Stevenson Ranch",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "LA County Library",
+      "dates": [
+        "2027-01-26T12:00"
+      ],
+      "added": "2026-12-28T18:59:38.707Z"
     },
     {
       "title": "14th Annual \"Bowling for Kids\"",
