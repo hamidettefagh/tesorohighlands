@@ -1,31 +1,12 @@
 {
-  "generatedAt": "2026-12-29T02:56:59.912Z",
+  "generatedAt": "2026-12-29T12:30:34.547Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
-      "title": "Wolfcreek Brewery Trivia Night",
-      "url": "https://calendar.santaclarita.gov/event/wolfcreek-brewery-trivia-night",
-      "start": "2026-12-28T00:00",
-      "dates": [
-        "2026-12-28T00:00"
-      ],
-      "repeats": 0,
-      "venue": null,
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
       "title": "Winter Camp Youth Adventures 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-youth-adventures-2026",
-      "start": "2026-12-28T08:00",
+      "start": "2026-12-29T08:00",
       "dates": [
-        "2026-12-28T08:00",
         "2026-12-29T08:00",
         "2026-12-30T08:00",
         "2027-01-04T08:00",
@@ -34,7 +15,7 @@
         "2027-01-07T08:00",
         "2027-01-08T08:00"
       ],
-      "repeats": 7,
+      "repeats": 6,
       "venue": "Newhall Community Center",
       "city": "Santa Clarita",
       "free": false,
@@ -48,9 +29,8 @@
     {
       "title": "Winter Camp Teen Experience 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-teen-experience-20262027-at-newhall-community-center",
-      "start": "2026-12-28T09:00",
+      "start": "2026-12-29T09:00",
       "dates": [
-        "2026-12-28T09:00",
         "2026-12-29T09:00",
         "2026-12-30T09:00",
         "2027-01-04T09:00",
@@ -59,7 +39,7 @@
         "2027-01-07T09:00",
         "2027-01-08T09:00"
       ],
-      "repeats": 7,
+      "repeats": 6,
       "venue": "Newhall Community Center",
       "city": "Santa Clarita",
       "free": false,
@@ -1173,9 +1153,10 @@
       "source": "LA County Library",
       "dates": [
         "2027-01-13T10:15",
-        "2027-01-20T10:15"
+        "2027-01-20T10:15",
+        "2027-01-27T10:15"
       ],
-      "repeats": 1,
+      "repeats": 2,
       "added": "2026-12-19T10:14:40.620Z"
     },
     {
@@ -1584,6 +1565,23 @@
       ],
       "source": "Eventbrite",
       "added": "2026-12-05T17:13:17.001Z"
+    },
+    {
+      "title": "Roll into Lunar New Year",
+      "url": "https://visit.lacountylibrary.org/event/18161252",
+      "start": "2027-01-27T15:30",
+      "venue": "Castaic Library",
+      "city": "Castaic",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "teens"
+      ],
+      "source": "LA County Library",
+      "dates": [
+        "2027-01-27T15:30"
+      ],
+      "added": "2026-12-29T12:30:34.546Z"
     },
     {
       "title": "Ballet Folklórico",
