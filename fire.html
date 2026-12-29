@@ -330,18 +330,6 @@
   .how[open] summary::before { content:"▾ "; }
   .how .q { margin:6px 0 0; }
 
-  /* live fire department calls: PulsePoint's own page in a frame. It runs to the
-     card's edges because PulsePoint's phone layout needs every pixel of width, and
-     it is never taller than the screen, so a thumb can always reach the page around it. */
-  .callframe { margin-top:10px; }
-  .callframe.on { position:relative; margin:10px -16px 0; height:560px; height:min(600px,74vh); height:min(640px,82svh); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .callframe.on::before { content:"Loading the live list…"; position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:var(--fs-note,13.5px); }
-  .callframe iframe { position:relative; display:block; width:100%; height:100%; border:0; }
-  .calltip { margin:10px 0 0; font-size:var(--fs-note,13.5px); line-height:1.5; color:var(--ink-2); }
-  .calltip b { color:var(--ink); font-weight:620; }
-  .calltip a { display:inline-flex; align-items:center; min-height:40px; font-weight:640; white-space:nowrap; }
-  @media print { #calls { display:none; } }
-
 /* ---- Phone readability floor — see th.css ---- */
 .strip{font-size:var(--fs-note,13.5px);}
 .stat .lab{font-size:12.5px;}
@@ -520,17 +508,6 @@ footer{font-size:12.5px;}
       <li><b>If your gut says get ready:</b> dress, load the go-bag, back the car in. Being early costs nothing; being late costs everything.</li>
       <li><b>Re-check here in ~10 minutes</b> — this page refreshes itself, and new incidents appear as the feeds catch up. Distant smoke also drifts in from fires far away; the smoke chips above show wind direction when a fire is listed.</li>
     </ul>
-  </details>
-
-  <!-- LIVE CALLS — what the fire department is rolling on right now. PulsePoint has
-       no feed and nothing narrower than the department's own division, so this is
-       its page in a frame (the way it offers a website: pulsepoint.org/respond-embed-example),
-       not a list of ours. Nothing of PulsePoint's loads until a neighbor asks for it. -->
-  <details class="card playbook" id="calls" style="margin-top:12px">
-    <summary><span class="pbtitle"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-siren"/></svg> Live fire department calls</span><span class="pbhint">tap to open</span></summary>
-    <div class="src">LA County Fire’s own list, shown by PulsePoint. It covers the Santa Clarita Valley and a few towns beyond. Medical calls are hidden.</div>
-    <div class="callframe" id="callFrame"><button class="copybtn" id="callLoad" type="button">Show the live list</button></div>
-    <p class="calltip">To narrow it, type a street name in the list’s filter box. <b>E156</b> shows the Copper Hill station’s calls. <a href="https://web.pulsepoint.org/?agencies=19110&amp;nomed=1" target="_blank" rel="noopener">Open it full screen ↗</a></p>
   </details>
 
   <div class="cards" id="air">
@@ -738,7 +715,7 @@ footer{font-size:12.5px;}
       when available, otherwise Open-Meteo; the look ahead in that card from the National Weather Service forecast, with Open-Meteo as backup; weather alerts via NWS (weather.gov), nearby fires via the
       NIFC / IRWIN national wildfire feed with acreage &amp; containment from CAL FIRE and heat detections from NASA (VIIRS)
       satellites, evacuation status via the Cal OES statewide zone feed (verify your zone at
-      Genasys Protect), power outages via the Cal OES statewide utility feed, and earthquakes via USGS. The live fire department calls are LA County Fire’s own list, shown by PulsePoint inside this page once you ask for it. Community notes (water tanks, brush, history) come from neighbors, not an official source.
+      Genasys Protect), power outages via the Cal OES statewide utility feed, and earthquakes via USGS. Community notes (water tanks, brush, history) come from neighbors, not an official source.
     </p>
     </details>
     <p id="footAbout"><b>Run by neighbors, not the HOA.</b> <a href="/about">About and terms</a></p>
@@ -1916,35 +1893,6 @@ $("#copyAlert").addEventListener("click", async function(){
 });
 loadShareCard();
 setInterval(loadShareCard, 5*60*1000);
-
-/* ---------- live fire department calls ----------
-   PulsePoint's own page in a frame. It loads on a neighbor's own tap (the fold's
-   title, the button, or a link to #calls), never because a script opened the fold:
-   printing opens every fold, and so does the page checker. Closing the fold takes
-   the frame away, so its refresh timer stops with it. The sandbox lets the frame
-   run and open its own links in a new tab, and nothing else: it cannot move this
-   page, and with no `allow` list it gets no location and cannot hold the screen awake. */
-(function(){
-  const box = $("#calls"), slot = $("#callFrame"), btn = $("#callLoad");
-  if(!box || !slot || !btn) return;
-  function show(){
-    if(slot.querySelector("iframe")) return;
-    const f = document.createElement("iframe");
-    f.title = "Live fire department calls, from PulsePoint";
-    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");
-    f.src = "https://web.pulsepoint.org/?agencies=19110&nomed=1";
-    slot.textContent = ""; slot.classList.add("on"); slot.appendChild(f);
-  }
-  function hide(){
-    if(!slot.querySelector("iframe")) return;
-    slot.textContent = ""; slot.classList.remove("on"); slot.appendChild(btn);
-  }
-  box.querySelector("summary").addEventListener("click", ()=>{ if(!box.open) show(); });
-  box.addEventListener("toggle", ()=>{ if(!box.open) hide(); });
-  btn.addEventListener("click", show);
-  const linked = ()=>{ if(location.hash === "#calls") show(); };
-  linked(); window.addEventListener("hashchange", linked);
-})();
 
 /* ---------- boot ---------- */
 async function boot(){

@@ -264,11 +264,6 @@ invalid text that crashes URL encoding. Use `[...str]` to work in code points.
   sends every resident (an amenity opening, a new management company), the HOA page
   covers public California law only. A summary says it is ours, and leaves out the
   manager's name and anything about locks, doors, key fobs or alarms.
-- **Someone else's page in a frame loads only on a visitor's tap.** The site sets no
-  cookies and shows no ads, and a framed page brings its own. So a frame is created by
-  the tap that asks for it (never by a script opening a fold), is removed when its fold
-  closes, and is named under "Your privacy" on `/about`. The live call list on the Fire
-  page is the one example.
 - **No raw WhatsApp group invite links.** Groups are listed with "ask an admin to add
   you" so bots and non-residents can't wander in.
 - **No personal information about neighbors**, including the site's maintainer. The
