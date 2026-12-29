@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:30:34.547Z",
+  "generatedAt": "2026-12-29T22:13:28.631Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -50,6 +50,20 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "Santa Clarita Shuffle Scavenger Hunt",
+      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864408145",
+      "start": "2026-12-29T13:00",
+      "venue": "Coffee Kiosk",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": "$25",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Eventbrite",
+      "added": "2026-12-29T22:13:28.631Z"
     },
     {
       "title": "Open Mic Night @ Route 66",
@@ -769,6 +783,23 @@
       "added": "2026-12-19T10:14:40.620Z"
     },
     {
+      "title": "Thrilled to Read Book Club",
+      "url": "https://santaclarita.librarycalendar.com/event/thrilled-read-book-club-43070",
+      "start": "2027-01-06T18:00",
+      "venue": "Canyon Country Jo Anne Darcy Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2027-01-06T18:00"
+      ],
+      "added": "2026-12-29T22:13:28.631Z"
+    },
+    {
       "title": "Community Passport Fair at the Old Town Newhall Library",
       "url": "https://santaclarita.librarycalendar.com/event/community-passport-fair-valencia-library-branch-42345",
       "start": "2027-01-07T14:00",
@@ -974,40 +1005,6 @@
       "added": "2026-12-21T07:14:21.389Z"
     },
     {
-      "title": "Puzzlepalooza",
-      "url": "https://santaclarita.librarycalendar.com/event/puzzlepalooza-36013",
-      "start": "2027-01-09T14:00",
-      "venue": "Canyon Country Jo Anne Darcy Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2027-01-09T14:00"
-      ],
-      "added": "2026-12-24T11:27:47.721Z"
-    },
-    {
-      "title": "Awesome Auroras",
-      "url": "https://visit.lacountylibrary.org/event/18120572",
-      "start": "2027-01-09T14:30",
-      "venue": "Castaic Library",
-      "city": "Castaic",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "LA County Library",
-      "dates": [
-        "2027-01-09T14:30"
-      ],
-      "added": "2026-12-19T10:14:40.620Z"
-    },
-    {
       "title": "Candlelight: Coldplay vs. Imagine Dragons",
       "url": "https://calendar.santaclarita.gov/event/candlelight-coldplay-vs-imagine-dragons",
       "start": "2027-01-10T20:15",
@@ -1079,6 +1076,26 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
+      "title": "Smarty Pants Storytime",
+      "url": "https://visit.lacountylibrary.org/event/18311364",
+      "start": "2027-01-12T10:30",
+      "venue": "Castaic Library",
+      "city": "Castaic",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers"
+      ],
+      "source": "LA County Library",
+      "dates": [
+        "2027-01-12T10:30",
+        "2027-01-19T10:30",
+        "2027-01-26T10:30"
+      ],
+      "repeats": 2,
+      "added": "2026-12-29T22:13:28.631Z"
     },
     {
       "title": "Kids Art Studio",
@@ -1215,6 +1232,23 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "Money Makers: A Savings Adventure",
+      "url": "https://visit.lacountylibrary.org/event/18311380",
+      "start": "2027-01-14T15:00",
+      "venue": "Castaic Library",
+      "city": "Castaic",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids"
+      ],
+      "source": "LA County Library",
+      "dates": [
+        "2027-01-14T15:00"
+      ],
+      "added": "2026-12-29T22:13:28.631Z"
     },
     {
       "title": "Teen Advisory Board",
@@ -1567,6 +1601,23 @@
       "added": "2026-12-05T17:13:17.001Z"
     },
     {
+      "title": "Circle Time",
+      "url": "https://visit.lacountylibrary.org/event/18311400",
+      "start": "2027-01-27T10:30",
+      "venue": "Castaic Library",
+      "city": "Castaic",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "toddlers"
+      ],
+      "source": "LA County Library",
+      "dates": [
+        "2027-01-27T10:30"
+      ],
+      "added": "2026-12-29T22:13:28.631Z"
+    },
+    {
       "title": "Roll into Lunar New Year",
       "url": "https://visit.lacountylibrary.org/event/18161252",
       "start": "2027-01-27T15:30",
@@ -1673,7 +1724,7 @@
       "venue": "Embassy Suites by Hilton Valencia",
       "city": "Santa Clarita",
       "free": false,
-      "price": "$28.52–$60.54",
+      "price": "$28.52–$363.58",
       "audience": [
         "adults"
       ],
@@ -1699,6 +1750,20 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-19T10:03:12.460Z"
+    },
+    {
+      "title": "SoCal Etsy Guild Market Valencia",
+      "url": "https://www.eventbrite.com/e/socal-etsy-guild-market-valencia-tickets-2007904093194",
+      "start": "2027-02-20T10:00",
+      "venue": "Valencia Town Center",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": "$27.72–$157.34",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Eventbrite",
+      "added": "2026-12-29T22:13:28.631Z"
     },
     {
       "title": "The Golden Midnight Club",
