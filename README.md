@@ -189,6 +189,7 @@ cleanly and commit nothing. The PurpleAir history job needs `PURPLEAIR_API_KEY` 
 | Nearby fires — list, map points, perimeters | NIFC/WFIGS ArcGIS | **Live**, no key |
 | Fire acreage + containment | CAL FIRE via `api/calfire` proxy | **Live**, no key |
 | Satellite heat detection | NASA VIIRS (Esri Living Atlas mirror) | **Live**, no key |
+| Live fire department calls (`/fire#calls`) | PulsePoint Respond for Web, LA County FD Div 3, medical calls hidden. PulsePoint has no feed, so this is its own page in a frame; nothing is copied or filtered, and it loads only on a visitor's tap | **Live**, no key |
 | Evacuation status (Order / Warning / Shelter) | Cal OES statewide evacuation zones | **Live**, no key |
 | Power outages incl. PSPS | Cal OES statewide utility feed | **Live**, no key |
 | Our own power: shutoff status of our circuit + repair outages near our streets | The layers behind SCE's outage map (not a published API), via `api/power.js` (edge-cached 60 s) and the alert bot | **Live**, no key |
