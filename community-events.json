@@ -120,8 +120,7 @@
     "flyer": "/img/wine-down-wednesday-2027.webp",
     "flyerW": 1080,
     "flyerH": 1350,
-    "flyerAlt": "Picture: a glass of red wine on a ledge as the sun sets over the hills. Wine Down Wednesday at The Retreat, 2027 schedule, third Wednesday of every month. The dates and times are written out in the text beside it.",
-    "host": "Dates from the organizers’ announcement. The picture was drawn for this site."
+    "flyerAlt": "Picture: a glass of red wine on a ledge as the sun sets over the hills. Wine Down Wednesday at The Retreat, 2027 schedule, third Wednesday of every month. The dates and times are written out in the text beside it."
   },
   {
     "title": "Monday Night Football: Giants vs. Lions",
@@ -157,7 +156,6 @@
         "Music, dancing and socializing"
       ],
       "foot": "Ring in 2027 with friends and neighbors."
-    },
-    "host": "Details from the organizers’ flyer. The picture was drawn for this site."
+    }
   }
 ]
