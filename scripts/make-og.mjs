@@ -181,8 +181,8 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:#1a1240;color:#f
 h1{font-size:76px;line-height:1.03;font-weight:800;letter-spacing:-.028em;margin-top:18px;text-shadow:0 2px 24px rgba(10,5,25,.35)}
 h1.big{font-size:92px}
 .sub{font-size:30px;line-height:1.32;font-weight:500;margin-top:20px;color:rgba(255,255,255,.95);max-width:640px;text-shadow:0 1px 14px rgba(10,5,25,.45)}
-.rows{margin-top:30px;display:grid;gap:15px}
-.row{display:flex;align-items:center;gap:16px;font-size:35px;font-weight:700;letter-spacing:-.012em;white-space:nowrap}
+.rows{margin-top:30px;display:grid;gap:15px;font-size:35px}
+.row{display:flex;align-items:center;gap:16px;font-size:inherit;font-weight:700;letter-spacing:-.012em;white-space:nowrap}
 .chip{flex:none;min-width:142px;text-align:center;font-size:19px;font-weight:800;letter-spacing:.09em;color:#2a1430;background:#ffc15e;border-radius:9px;padding:7px 12px}
 .meta{font-size:27px;font-weight:600;margin-top:22px;color:rgba(255,255,255,.93)}
 .pills{display:flex;flex-wrap:nowrap;gap:11px;margin-top:28px}
@@ -227,6 +227,9 @@ function posters(events) {
   }).join("") + `</div>`;
 }
 
+// With several events the names share the left side with the posters, which start about
+// 385px after the date chip. A long name is set a little smaller so it stops short of them.
+const rowSize = (events) => Math.max(27, Math.min(35, Math.floor(370 / (0.6 * Math.max(...events.slice(0, 3).map((e) => shortName(e).length))))));
 function cardEventsFeatured(events) {
   const samePlace = events.every((e) => e.place && e.place === events[0].place);
   let copy;
@@ -238,7 +241,7 @@ function cardEventsFeatured(events) {
   } else {
     copy = `<div class="eyebrow">Tesoro Highlands · Events</div>
       <h1>${samePlace ? "Coming up at<br>" + esc(events[0].place) : "Coming up in the neighborhood"}</h1>
-      <div class="rows">${events.slice(0, 3).map((e) => `<div class="row"><span class="chip">${esc(chipDate(e.date))}</span>${esc(shortName(e))}</div>`).join("")}</div>`;
+      <div class="rows"${rowSize(events) < 35 ? ` style="font-size:${rowSize(events)}px"` : ""}>${events.slice(0, 3).map((e) => `<div class="row"><span class="chip">${esc(chipDate(e.date))}</span>${esc(shortName(e))}</div>`).join("")}</div>`;
   }
   return page(`${scene({ sunX: 900, withHouses: false })}<div class="scrim"></div>${posters(events)}<div class="copy">${copy}</div>${foot("tesorohighlands.com/events")}`);
 }

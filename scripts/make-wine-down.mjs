@@ -11,26 +11,20 @@
 //   node scripts/make-wine-down.mjs --png <file>    also a PNG copy, for sharing in a chat
 //   node scripts/make-wine-down.mjs --html <file>   also the page it photographs, to open in a browser
 //
-// Headless Chrome, no dependencies (it speaks the DevTools protocol over Node 22's
-// built-in WebSocket, as scripts/make-og.mjs does). Chrome is found automatically; set
-// CHROME_PATH to override. The title is set in Gloock (scripts/fonts/, SIL Open Font
-// License) and the rest in the site's own Plus Jakarta Sans.
+// The size, the hills, the typefaces and the camera are the house look every event
+// picture shares: they live in scripts/flyer-kit.mjs. A one-time event's picture is
+// drawn by scripts/make-flyer.mjs.
 
-import { spawn } from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const W = 1080, H = 1350;   // 4:5, the tallest shape a chat or a feed shows whole
+import { fileURLToPath } from "node:url";
+import { ROOT, W, H, esc, fontFaces, landscape, photograph, stampOf, recordDrawn } from "./flyer-kit.mjs";
 
 // Why a date starts at another time than the rest, said after "<Month> starts at <time>".
 const REASONS = { "2027-07-21": "after the HOA Board meeting" };
 
 // ---------------------------------------------------------------- the dates
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 export function readSchedule(list) {
   const ev = (Array.isArray(list) ? list : []).find((e) => e && /^wine down/i.test(e.title || "") && Array.isArray(e.dates) && e.dates.length);
@@ -50,33 +44,15 @@ export function readSchedule(list) {
   for (const r of rows) r.off = r.time !== usual;
   return { title: ev.title, place: ev.place || "", year: years[0], usual, rows };
 }
+// The fingerprint of everything the picture reads from the entry (see img/drawn.json).
+export const stamp = (s) => stampOf([s.title, s.place, s.year, s.rows.map((r) => [r.iso, r.time])]);
 
 // ---------------------------------------------------------------- the scene
 const LEDGE = 656;                                   // top of the ledge the glass stands on
 const G = { x: 846, rim: 166, rimR: 96, wide: 132, level: 362, bottom: 506, foot: LEDGE - 12, footR: 84 };
 const SUN = { x: G.x, y: G.level - 4, r: 72 };       // the sun sits on the wine, half in it
 
-// The hills, as on the share cards: sums of sines, sampled into paths.
-const ridge = {
-  far: (x) => LEDGE - 116 + 24 * Math.sin(x / 190 + 0.6) + 11 * Math.sin(x / 76 + 2.1),
-  mid: (x) => LEDGE - 80 + 21 * Math.sin(x / 158 + 2.4) + 9 * Math.sin(x / 62 + 0.4),
-  near: (x) => LEDGE - 42 + 16 * Math.sin(x / 176 + 4.0) + 7 * Math.sin(x / 55 + 1.2),
-};
-function ridgePath(f) {
-  let d = "M0 " + f(0).toFixed(1);
-  for (let x = 8; x <= W; x += 8) d += " L" + x + " " + f(x).toFixed(1);
-  return d + ` L${W} ${LEDGE} L0 ${LEDGE} Z`;
-}
-// Little houses on the near ridge, a window or two lit: [x, width, height, windows].
-function houses(list) {
-  let body = "", lit = "";
-  for (const [x, w, h, win] of list) {
-    const base = ridge.near(x + w / 2) + 6, top = base - h, roof = Math.round(w * 0.42);
-    body += `<path d="M${x} ${base.toFixed(1)} V${top.toFixed(1)} L${x + w / 2} ${(top - roof).toFixed(1)} L${x + w} ${top.toFixed(1)} V${base.toFixed(1)} Z"/>`;
-    for (const [dx, dy] of win) lit += `<rect x="${x + dx}" y="${(top + dy).toFixed(1)}" width="6" height="7" rx="1"/>`;
-  }
-  return `<g fill="#21112f">${body}</g><g fill="#ffd27a">${lit}</g>`;
-}
+const { ridge, ridgePath, houses } = landscape(LEDGE);   // the hills and their houses
 
 function scene() {
   const stars = [[96, 58, 1.5], [214, 36, 1.1], [342, 66, 1.3], [468, 30, 1], [556, 72, 1.4], [668, 44, 1.1], [742, 96, 1.2], [986, 52, 1.5],
@@ -163,14 +139,12 @@ function scene() {
 }
 
 // ---------------------------------------------------------------- the page
-const fontUrl = (p) => pathToFileURL(path.join(ROOT, p)).href;
 function pageHtml(s) {
   const half = Math.ceil(s.rows.length / 2);
   const row = (r) => `<div class="row${r.off ? " off" : ""}"><b>${esc(r.month)} ${r.day}</b><i></i><span>${esc(r.time)}</span></div>`;
   const notes = s.rows.filter((r) => r.off).map((r) => `<p class="note"><u></u>${esc(r.month)} starts at ${esc(r.time)}${REASONS[r.iso] ? ", " + esc(REASONS[r.iso]) : ""}.</p>`).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(s.title)}, ${s.year}</title><style>
-@font-face{font-family:"Gloock";src:url("${fontUrl("scripts/fonts/Gloock-Regular.ttf")}")}
-@font-face{font-family:"Plus Jakarta Sans";src:url("${fontUrl("fonts/plus-jakarta-sans-latin.woff2")}");font-weight:500 800}
+${fontFaces()}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${W}px;height:${H}px;overflow:hidden;background:#130d36;color:#fff3e2;-webkit-font-smoothing:antialiased;
   font-family:"Plus Jakarta Sans",sans-serif;font-weight:500}
@@ -205,71 +179,6 @@ ${s.place ? `<p class="at">at ${esc(s.place)}</p>` : ""}
 </body></html>`;
 }
 
-// ---------------------------------------------------------------- headless Chrome over CDP
-function findChrome() {
-  const c = [process.env.CHROME_PATH,
-    "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
-  const hit = c.find((p) => p && fs.existsSync(p));
-  if (!hit) throw new Error("Chrome not found. Set CHROME_PATH");
-  return hit;
-}
-async function photograph(html, outputs) {
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "wine-chrome-"));
-  const tmp = path.join(profile, "picture.html");
-  fs.writeFileSync(tmp, html);
-  const proc = spawn(findChrome(), ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profile, "--hide-scrollbars",
-    "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  try {
-    const wsUrl = await new Promise((resolve, reject) => {
-      let buf = ""; const t = setTimeout(() => reject(new Error("Chrome did not start")), 20000);
-      proc.stderr.on("data", (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); resolve(m[1]); } });
-      proc.on("exit", () => reject(new Error("Chrome exited early")));
-    });
-    const ws = new WebSocket(wsUrl);
-    await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = () => reject(new Error("DevTools socket failed")); });
-    let id = 0; const pending = new Map(), waiters = [];
-    ws.onmessage = (m) => {
-      const d = JSON.parse(m.data);
-      if (d.id && pending.has(d.id)) { const p = pending.get(d.id); pending.delete(d.id); d.error ? p.reject(new Error(d.error.message)) : p.resolve(d.result); return; }
-      for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].method === d.method && waiters[i].sessionId === d.sessionId) waiters.splice(i, 1)[0].resolve(d.params);
-    };
-    const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => { const i = ++id; pending.set(i, { resolve, reject }); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
-    const { targetId } = await send("Target.createTarget", { url: "about:blank" });
-    const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
-    await send("Page.enable", {}, sessionId);
-    await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false }, sessionId);
-    const loaded = new Promise((resolve) => waiters.push({ method: "Page.loadEventFired", sessionId, resolve }));
-    await send("Page.navigate", { url: pathToFileURL(tmp).href }, sessionId);
-    await loaded;
-    // Both typefaces must be in before the shutter clicks, and nothing may run off the picture.
-    const r = await send("Runtime.evaluate", { awaitPromise: true, returnByValue: true, expression:
-      `Promise.all([document.fonts.load('116px "Gloock"'), document.fonts.load('700 35px "Plus Jakarta Sans"'), document.fonts.ready]).then(() => {
-        const out = [];
-        for (const el of document.querySelectorAll("h1,h2,p,.row b,.row span")) {
-          const b = el.getBoundingClientRect();
-          if (b.left < 40 || b.right > ${W} - 40 || b.top < 40 || b.bottom > ${H} - 40) out.push((el.textContent || "").slice(0, 40));
-        }
-        return { gloock: document.fonts.check('116px "Gloock"'), sans: document.fonts.check('700 35px "Plus Jakarta Sans"'), out };
-      })` }, sessionId);
-    const info = (r.result && r.result.value) || {};
-    if (!info.gloock || !info.sans) throw new Error("A typeface did not load (Gloock: " + info.gloock + ", Plus Jakarta Sans: " + info.sans + ")");
-    if (info.out && info.out.length) throw new Error("Text runs into the margin: " + info.out.join(" | "));
-    for (const o of outputs) {
-      const shot = await send("Page.captureScreenshot", { format: o.format, ...(o.format === "png" ? {} : { quality: 92 }), clip: { x: 0, y: 0, width: W, height: H, scale: 1 } }, sessionId);
-      fs.mkdirSync(path.dirname(o.file), { recursive: true });
-      fs.writeFileSync(o.file, Buffer.from(shot.data, "base64"));
-      console.log("  wrote", path.relative(ROOT, o.file), Math.round(fs.statSync(o.file).size / 1024) + " KB");
-    }
-    try { ws.close(); } catch {}
-  } finally {
-    try { proc.kill(); } catch {}
-    await new Promise((r) => setTimeout(r, 400));
-    try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
-  }
-}
-
 // ---------------------------------------------------------------- main
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
@@ -280,6 +189,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const outputs = [{ format: "webp", file: opt("--out") ? path.resolve(opt("--out")) : path.join(ROOT, "img", "wine-down-wednesday-" + s.year + ".webp") }];
   if (opt("--png")) outputs.push({ format: "png", file: path.resolve(opt("--png")) });
   await photograph(html, outputs);
+  if (!opt("--out")) recordDrawn("/img/wine-down-wednesday-" + s.year + ".webp", stamp(s));
   console.log("  " + s.rows.length + " dates, " + s.usual + " unless marked: " + (s.rows.filter((r) => r.off).map((r) => r.month + " " + r.day + " at " + r.time).join(", ") || "none marked"));
 }
 

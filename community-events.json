@@ -133,5 +133,31 @@
     "place": "The Retreat",
     "note": "Game night with friends and neighbors. Wear your jersey, bring refreshments, cheer on your team and be a good sport.",
     "url": ""
+  },
+  {
+    "title": "New Year’s Eve Celebration",
+    "short": "New Year’s Eve",
+    "emoji": "🥂",
+    "featured": true,
+    "date": "2026-12-31T18:00",
+    "time": "6:00 – 9:30 PM",
+    "place": "The Retreat",
+    "note": "Ring in 2027 with friends and neighbors. New York ball drop and champagne toast at 9 PM. Bring a beverage, such as champagne, and a dessert or favorite dish to share. Music, dancing and socializing.",
+    "url": "",
+    "flyer": "/img/new-years-eve-2026.webp",
+    "flyerW": 1080,
+    "flyerH": 1350,
+    "flyerAlt": "Picture: two glasses of champagne on a ledge, with fireworks over the hills. New Year’s Eve Celebration at The Retreat, Thursday, December 31, 6:00 to 9:30 PM. The details are written out in the text beside it.",
+    "picture": {
+      "art": "new-year",
+      "title": ["New Year’s Eve", "Celebration"],
+      "lines": [
+        "New York ball drop and champagne toast at 9 PM",
+        "Bring a beverage, such as champagne, and a dessert or favorite dish to share",
+        "Music, dancing and socializing"
+      ],
+      "foot": "Ring in 2027 with friends and neighbors."
+    },
+    "host": "Details from the organizers’ flyer. The picture was drawn for this site."
   }
 ]

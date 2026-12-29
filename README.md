@@ -115,8 +115,11 @@ scripts/ux-probe.mjs  measured check of one page: contrast, text and control siz
                       focus rings, load jump (see CONTRIBUTING)
 scripts/trail-map-check.mjs  taps, points and resizes /trails in a headless Chrome and
                       checks the map answers (see Trail map)
+scripts/make-flyer.mjs  draws a one-time neighborhood event's picture from its entry,
+                      in the house look (see the community-events.json schema)
 scripts/make-wine-down.mjs  draws the Wine Down Wednesday picture from that event's
-                      dates (see the community-events.json schema)
+                      dates, in the same look
+scripts/flyer-kit.mjs  what the two share: the size, the hills, the typefaces, the camera
 community-events.json neighbor events, hand-maintained (schema below)
 event-tips.json       outside events a neighbor passed along (store freebies), hand-maintained
 events.json ai-events.json alert.json roundup.json purpleair-history.json
@@ -321,12 +324,41 @@ event doesn't keep the top spot.
   often it happens ("Third Wednesday of every month"), since each date shows its own
   start time. The dates after the next one fold out under the event.
 
-The Wine Down Wednesday picture is not an organizer's flyer: `scripts/make-wine-down.mjs`
-draws it, and reads the dates and start times from that entry, so the picture and the
-listing cannot disagree. After changing a date, run `node scripts/make-wine-down.mjs`
-(add `--png <file>` for a copy to share in a chat), then `node scripts/make-og.mjs`, and
-commit the images. `scripts/community-events.test.mjs` checks the file's dates and that
-the picture is the size the entry says.
+**Event pictures are drawn here, in one look,** not taken from an organizer's flyer: a
+sky over our hills, one drawn thing standing on a ledge, the name at the top left, and
+the details on the dark panel under the ledge (1080 by 1350, the two typefaces in
+`scripts/flyer-kit.mjs`). The words come from the event's own entry, so the picture and
+the listing cannot disagree.
+
+- **A one-time event** asks for its picture with a `picture` in its entry, and
+  `scripts/make-flyer.mjs` draws it into the entry's `flyer` file (a `.webp` in `/img/`):
+
+  ```json
+  "picture": { "art": "new-year",
+               "title": ["New Year’s Eve", "Celebration"],
+               "lines": ["…", "…", "…"],
+               "foot": "…" }
+  ```
+
+  `art` names the drawing (the sky, what happens in it and what stands on the ledge);
+  a new kind of event needs a new one, added to `ART` in the script. `title` is the
+  entry's title split into one or two lines, `lines` is one to four things to know, and
+  `foot` is an optional closing line. The day, the time and the place come from `date`,
+  `time` and `place`. Whatever `lines` and `foot` say must also be in `note`. The name
+  and the lines are set as large as they fit, and the script stops if words would leave
+  the margin or sit on the drawing. Set `flyerW` to 1080 and `flyerH` to 1350.
+  The New Year's Eve entry is the worked example.
+- **Wine Down Wednesday**, a year's schedule, has its own script,
+  `scripts/make-wine-down.mjs`, which reads the dates and start times from that entry.
+
+After changing an entry, run `node scripts/make-flyer.mjs` (or
+`node scripts/make-wine-down.mjs`), then `node scripts/make-og.mjs`, and commit the
+images. Add `--png <file>` for a copy to share in a chat; with `make-flyer.mjs`, name
+the event first: `node scripts/make-flyer.mjs "new year" --png <file>`.
+`scripts/community-events.test.mjs` checks the file's dates, that each picture is the
+size its entry says, and that a drawn picture says nothing its entry does not. Each
+script also notes in `img/drawn.json` which words it drew from, so the test fails when
+an entry changes and its picture has not been drawn again. Commit that file too.
 
 ### Share cards (link previews)
 
@@ -340,10 +372,11 @@ the next phase the day after each one happens, then falls back to the evergreen
 (`/api/og-events?date=YYYY-MM-DD` previews what a given day will serve.)
 
 The images are rendered from HTML/CSS by `scripts/make-og.mjs` — headless Chrome, no
-dependencies. **Adding a featured event:** put the flyer in `/img/`, add the entry, run
-`node scripts/make-og.mjs`, and commit the `og-events*.jpg` files and `og-events.json`
-along with it. Facebook caches previews per URL; refresh one with "Scrape Again" at
-developers.facebook.com/tools/debug.
+dependencies. **Adding a featured event:** add the entry, draw its picture into `/img/`
+(above), run `node scripts/make-og.mjs`, and commit the `og-events*.jpg` files and
+`og-events.json` along with it. With several events on the card, a long name is set a
+little smaller so it stops short of the pictures. Facebook caches previews per URL;
+refresh one with "Scrape Again" at developers.facebook.com/tools/debug.
 
 ## Neighbor-owned businesses
 

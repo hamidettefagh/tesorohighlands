@@ -11,7 +11,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readSchedule, pageHtml, W, H } from "./make-wine-down.mjs";
+import { readSchedule, pageHtml, W, H, stamp as scheduleStamp } from "./make-wine-down.mjs";
+import { readFlyer, pageHtml as flyerHtml, ART, stamp as flyerStamp } from "./make-flyer.mjs";
+import { readDrawn } from "./flyer-kit.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -128,6 +130,7 @@ console.log("\n4. Wine Down Wednesday");
   check("the picture's schedule has every date in the entry", s.rows.length === e.dates.length && s.rows.every((r, i) => r.iso === e.dates[i].slice(0, 10)));
   check("it is one year's schedule, and the picture's file name carries that year", e.flyer === "/img/wine-down-wednesday-" + s.year + ".webp", [e.flyer, s.year]);
   check("the picture is the size the script draws", e.flyerW === W && e.flyerH === H, [e.flyerW, e.flyerH]);
+  check("the picture was drawn from the dates as they are now (if not: node scripts/make-wine-down.mjs)", readDrawn()[e.flyer] === scheduleStamp(s), [readDrawn()[e.flyer], scheduleStamp(s)]);
   const html = pageHtml(s);
   const words = html.replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<title>[\s\S]*?<\/title>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   check("the picture names every date with its start time", s.rows.every((r) => html.includes("<b>" + r.month + " " + r.day + "</b><i></i><span>" + r.time + "</span>")));
@@ -143,8 +146,46 @@ console.log("\n4. Wine Down Wednesday");
   check("a date with no start time is refused", (() => { try { readSchedule([{ title: "Wine Down", dates: ["2027-01-20", "2027-02-17T17:00"] }]); return false; } catch { return true; } })());
 }
 
-// ---------------------------------------------------------------- 5. the pages' own code
-console.log("\n5. what the pages do with a list of dates");
+// ---------------------------------------------------------------- 5. a one-time event's picture
+console.log("\n5. pictures drawn for a one-time event");
+// scripts/make-flyer.mjs draws these from the entry. The checks read the page it
+// photographs, so they cover the words without needing Chrome.
+{
+  const said = (html) => html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<title>[\s\S]*?<\/title>/g, " ").replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+  for (const e of list.filter((x) => x.picture)) {
+    let f = null, why = "";
+    try { f = readFlyer(e); } catch (err) { why = err.message; }
+    check(e.title + ": its picture can be drawn from the entry", !!f, why);
+    if (!f) continue;
+    check(e.title + ": the picture is the size the script draws", e.flyerW === W && e.flyerH === H, [e.flyerW, e.flyerH]);
+    check(e.title + ": the picture was drawn from the entry as it is now (if not: node scripts/make-flyer.mjs)", readDrawn()[e.flyer] === flyerStamp(f), [readDrawn()[e.flyer], flyerStamp(f)]);
+    const html = flyerHtml(f), words = said(html);
+    const d = ymd(e.date), day = d.toLocaleDateString("en-US", { weekday: "long" }) + ", " + d.toLocaleDateString("en-US", { month: "long" }) + " " + d.getDate();
+    check(e.title + ": the picture gives the day of the week its date falls on", f.day === day && words.includes(day), [f.day, day]);
+    check(e.title + ": the picture gives the entry's time and place", words.includes(e.time) && (!e.place || words.includes("at " + e.place)), words.slice(0, 140));
+    check(e.title + ": the picture's name is the entry's title", f.title.join(" ") === e.title && f.title.every((s) => words.includes(s)), f.title);
+    // Everything the picture says has to be in the entry's own words too, for anyone who cannot see it.
+    const lost = f.lines.concat(f.foot ? [f.foot] : []).filter((s) => !words.includes(s) || !String(e.note || "").includes(s.replace(/[.!]$/, "")));
+    check(e.title + ": every line is on the picture, and in the note for anyone who cannot see it", lost.length === 0, lost);
+    check(e.title + ": the picture loads nothing from the web", !/https?:\/\//.test(html.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "")));
+  }
+  // What the script refuses, rather than draw something wrong.
+  const base = { title: "Block Party", date: "2027-05-01T16:00", time: "4:00 PM", place: "Gardens Park", flyer: "/img/block-party-2027.webp", picture: { art: Object.keys(ART)[0], lines: ["Bring a chair"] } };
+  const refused = (change) => { try { readFlyer({ ...base, ...change }); return false; } catch { return true; } };
+  check("a plain entry that asks for a picture is accepted", !refused({}));
+  check("a drawing that does not exist is refused", refused({ picture: { ...base.picture, art: "no-such-drawing" } }));
+  check("a name that is not the entry's title is refused", refused({ picture: { ...base.picture, title: ["Block", "Bash"] } }));
+  check("a name on three lines is refused", refused({ title: "A B C", picture: { ...base.picture, title: ["A", "B", "C"] } }));
+  check("more lines than the panel holds is refused", refused({ picture: { ...base.picture, lines: ["1", "2", "3", "4", "5"] } }));
+  check("no lines at all is refused", refused({ picture: { ...base.picture, lines: [] } }));
+  check("a date that is not a real day is refused", refused({ date: "2027-02-30T16:00" }));
+  check("an entry with no time is refused", refused({ time: "" }));
+  check("a picture file that is not a .webp in /img is refused", refused({ flyer: "/img/block-party.png" }));
+}
+
+// ---------------------------------------------------------------- 6. the pages' own code
+console.log("\n6. what the pages do with a list of dates");
 // events.html keeps this logic inline. Lift the two functions out by name and run them
 // with the day set, so the check is of the code visitors get.
 function lift(html, name, indent) {
@@ -199,8 +240,8 @@ function lift(html, name, indent) {
   check("Home rolls every event to the next of its dates", home.includes("dates: repeatDates(e)") && home.includes("(e.dates && e.dates.length ? e.dates : [e.start]).filter(upMs).sort()"));
 }
 
-// ---------------------------------------------------------------- 6. the Events share picture
-console.log("\n6. the Events share picture");
+// ---------------------------------------------------------------- 7. the Events share picture
+console.log("\n7. the Events share picture");
 // scripts/make-og.mjs has to be run again whenever a featured event with a picture is
 // added or changed. If it was not, og-events.json still names the old line-up.
 {
