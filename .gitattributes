@@ -1,0 +1,2 @@
+# Calendar files must keep their CRLF line endings exactly as written (RFC 5545).
+/cal/*.ics -text

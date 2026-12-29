@@ -120,6 +120,9 @@ scripts/make-flyer.mjs  draws a one-time neighborhood event's picture from its e
 scripts/make-wine-down.mjs  draws the Wine Down Wednesday picture from that event's
                       dates, in the same look
 scripts/flyer-kit.mjs  what the two share: the size, the hills, the typefaces, the camera
+scripts/make-calendar.mjs  writes the files behind "Add to calendar" on Events, one for
+                      each date of each neighborhood event (see the schema below)
+cal/                  those files (.ics): written by the script, never by hand
 community-events.json neighbor events, hand-maintained (schema below)
 event-tips.json       outside events a neighbor passed along (store freebies), hand-maintained
 events.json ai-events.json alert.json roundup.json purpleair-history.json
@@ -323,6 +326,27 @@ event doesn't keep the top spot.
   example (the third Wednesday of each month, and July starts later). Give `time` as how
   often it happens ("Third Wednesday of every month"), since each date shows its own
   start time. The dates after the next one fold out under the event.
+
+**"Add to calendar"** is on every neighborhood event, under its time and place. The
+button opens into two choices: Google Calendar, a link the page builds, and "Apple or
+Outlook", the event's own file in `/cal` (an `.ics`, the kind those calendars open).
+Both put down the date on the row, which for an event with a `dates` list is its next
+one. Three things in the entry decide what goes on the calendar:
+
+- `date` is the start, in our own time whatever zone the reader's phone is in. A date
+  with no time is an all-day event.
+- `end` (optional) is the closing time that day, on the 24-hour clock: `"end": "21:30"`.
+  At or before the start, it means the next day. With no `end` the event is put down
+  as two hours. Keep it in step with `time`, which says the same thing in words.
+- `"repeat": "weekly"` gets no button.
+
+The files are written by `node scripts/make-calendar.mjs`. Run it after adding or
+changing an entry and commit `/cal`. It leaves a file alone when nothing in it changed,
+removes the files of dates that have passed, and gives a changed event the next
+`SEQUENCE` number under the same `UID`, so a calendar that already has the event
+corrects it instead of adding a second one. `.gitattributes` keeps the files' line
+endings as written, which the format requires. The test holds the page's link and the
+files to the entry and to each other, and fails if the script was not run.
 
 **Event pictures are drawn here, in one look,** not taken from an organizer's flyer: a
 sky over our hills, one drawn thing standing on a ledge, the name at the top left, and

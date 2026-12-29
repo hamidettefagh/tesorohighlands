@@ -44,6 +44,14 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, stale-while-revalidate=300" }]
     },
     {
+      "source": "/cal/(.*)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/calendar; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
       "source": "/(treats|lights)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//tesorohighlands.com//Neighborhood events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wine-down-wednesday-20270616@tesorohighlands.com
+DTSTAMP:20261229T232753Z
+SEQUENCE:0
+DTSTART:20270617T000000Z
+DTEND:20270617T020000Z
+SUMMARY:Wine Down Wednesday
+LOCATION:The Retreat
+DESCRIPTION:Bring your favorite bottle of wine\, and something to snack on 
+ if you wish. All Tesoro Highlands residents are welcome. It starts at 5:00
+  PM. In July it starts at 6:30 PM\, after the HOA Board meeting.\n\nhttps:
+ //tesorohighlands.com/events#community
+END:VEVENT
+END:VCALENDAR

@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { readSchedule, pageHtml, W, H, stamp as scheduleStamp } from "./make-wine-down.mjs";
 import { readFlyer, pageHtml as flyerHtml, ART, stamp as flyerStamp } from "./make-flyer.mjs";
 import { readDrawn } from "./flyer-kit.mjs";
+import { occurrence, occurrences, wanted, ics, core, fold, wallToUtc, LENGTH_MIN, PAGE } from "./make-calendar.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -254,6 +255,90 @@ console.log("\n7. the Events share picture");
   check("it has a card for each featured event with a picture that is still ahead", live.length === featured.length, { cards: live.map((v) => v.until), events: featured.map((e) => e.title) });
   check("each card runs until its event's date and names it first", live.every((v, i) => featured[i] && v.until === featured[i].date.slice(0, 10) && v.events[0] === featured[i].title), live);
   check("every card it names is a file here", (og.variants || []).every((v) => /^og-events-\d+\.jpg$/.test(v.file) && fs.existsSync(path.join(ROOT, v.file))) && fs.existsSync(path.join(ROOT, og.fallback)));
+}
+
+// ---------------------------------------------------------------- 8. Add to calendar
+console.log("\n8. Add to calendar");
+// The button has two halves that must agree: the Google Calendar link the page builds
+// (calLinks in events.html) and the files scripts/make-calendar.mjs writes to /cal. Both
+// are held to the entry here, and to each other. If a file check fails after an entry
+// was changed, run `node scripts/make-calendar.mjs` and commit /cal.
+{
+  const ev = read("events.html").replace(/\r\n/g, "\n");
+  const calLinks = new Function(lift(ev, "calLinks", 6) + "\nreturn calLinks;")();
+  const q = (url) => new URL(url).searchParams;
+  // "20261231T180000", a time on our own clocks, as the moment it is: "20270101T020000Z".
+  const moment = (s) => { const m = /^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)$/.exec(s); return wallToUtc(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6])).toISOString().replace(/[-:]|\.000/g, ""); };
+  const same = (e, d) => {
+    const c = calLinks({ ...e, date: d }), o = occurrence(e, d);
+    if (!c || !o) return !c && !o;
+    const [from, to] = q(c.google).get("dates").split("/");
+    return c.file === o.file && (o.allDay ? from === o.from && to === o.to && !q(c.google).has("ctz") : moment(from) === o.from && moment(to) === o.to && q(c.google).get("ctz") === "America/Los_Angeles");
+  };
+
+  const party = { title: "New Year’s Eve Celebration", date: "2026-12-31T18:00", end: "21:30", place: "The Retreat", note: "Ring in 2027." };
+  let c = calLinks(party), o = occurrence(party, party.date);
+  check("a winter evening is eight hours behind UTC", o.from === "20270101T020000Z" && o.to === "20270101T053000Z", o);
+  check("the page's link gives the same evening on our own clocks", q(c.google).get("dates") === "20261231T180000/20261231T213000" && q(c.google).get("ctz") === "America/Los_Angeles", c.google);
+  check("the page and the script name the same file", c.file === "/cal/new-years-eve-celebration-2026-12-31.ics" && o.file === c.file, [c.file, o.file]);
+  check("the link carries the name, the place, the note and the way back", q(c.google).get("text") === party.title && q(c.google).get("location") === "The Retreat" && q(c.google).get("details") === "Ring in 2027.\n\n" + PAGE, c.google);
+
+  const july = { title: "Wine Down Wednesday", date: "2027-07-21T18:30" };
+  o = occurrence(july, july.date);
+  check("a summer evening is seven hours behind, and with no end it runs two hours", LENGTH_MIN === 120 && o.from === "20270722T013000Z" && o.to === "20270722T033000Z" && q(calLinks(july).google).get("dates") === "20270721T183000/20270721T203000", o);
+  check("the clocks change on the right days", occurrence(july, "2027-03-13T10:00").from === "20270313T180000Z" && occurrence(july, "2027-03-14T10:00").from === "20270314T170000Z" &&
+    occurrence(july, "2027-11-06T10:00").from === "20271106T170000Z" && occurrence(july, "2027-11-07T10:00").from === "20271107T180000Z");
+  const late = { title: "Late Show", date: "2027-06-12T21:00", end: "00:30" };
+  check("an end at or before the start is the next day", occurrence(late, late.date).to === "20270613T073000Z" && q(calLinks(late).google).get("dates") === "20270612T210000/20270613T003000");
+  const allDay = { title: "Trick-or-Treat Night", date: "2026-10-31", place: "Behind the gate" };
+  o = occurrence(allDay, allDay.date);
+  check("a date with no time is an all-day event, ending the next morning", o.allDay && o.from === "20261031" && o.to === "20261101" && q(calLinks(allDay).google).get("dates") === "20261031/20261101" && !q(calLinks(allDay).google).has("ctz"), o);
+  check("so is a T00:00 start, as on the page", occurrence(allDay, "2026-12-31T00:00").allDay && occurrence(allDay, "2026-12-31T00:00").to === "20270101" && same(allDay, "2026-12-31T00:00"));
+  check("a weekly repeat gets no button and no file", calLinks({ title: "Pickleball", date: "2027-01-05T09:00", repeat: "weekly" }) === null && occurrences({ title: "Pickleball", date: "2027-01-05T09:00", repeat: "weekly" }).length === 0);
+  check("nor does an entry with no title or a date that is not one", calLinks({ date: "2027-01-05" }) === null && calLinks({ title: "x", date: "soon" }) === null && occurrence({ title: "x" }, "soon") === null);
+  check("a title with no letters still gets a file name", calLinks({ title: "🎉", date: "2027-01-05" }).file === "/cal/event-2027-01-05.ics" && same({ title: "🎉" }, "2027-01-05"));
+
+  // Every date of every entry in the real file, past ones too.
+  const pairs = list.flatMap((e) => (Array.isArray(e.dates) && e.dates.length ? e.dates : [e.date]).map((d) => [e, d]));
+  const apart = pairs.filter(([e, d]) => !same(e, d)).map(([e, d]) => e.title + " " + d);
+  check("for all " + pairs.length + " dates in the file the page and the script agree", pairs.length > 0 && apart.length === 0, apart);
+
+  // `end` is typed by hand next to `time`, which says the same thing in words.
+  const ended = list.filter((e) => "end" in e);
+  const said = (e) => { const [h, m] = e.end.split(":").map(Number); return new RegExp("\\b" + ((h % 12) || 12) + (m ? ":" + String(m).padStart(2, "0") : "(:00)?") + "\\s?" + (h >= 12 ? "PM" : "AM") + "\\b", "i").test(e.time || ""); };
+  check("every end is a real time on an entry that has a start time", ended.every((e) => /^\d\d:\d\d$/.test(e.end) && real("2027-01-01T" + e.end) && TIMED.test(e.date)), ended.map((e) => [e.title, e.end]));
+  check("and its time line names the same end", ended.every(said), ended.filter((e) => !said(e)).map((e) => [e.title, e.end, e.time]));
+
+  // The file itself: what a calendar is sent.
+  const tricky = { title: "Chili; Cook-off, Round 2 \\ Finals", date: "2027-02-06T12:00", end: "15:00", place: "Gardens Park, by the tables", note: "Bring a pot — “mild” counts. ".repeat(6) + "\nSecond line." };
+  const file = ics(tricky, occurrence(tricky, tricky.date), { stamp: "20270101T000000Z", sequence: 0 });
+  const rows = file.split("\r\n");
+  check("a file ends every line the way calendars expect, and none runs past 75 bytes", !/[^\r]\n/.test(file) && file.endsWith("END:VCALENDAR\r\n") && rows.every((l) => Buffer.byteLength(l) <= 75), rows.filter((l) => Buffer.byteLength(l) > 75));
+  const whole = file.replace(/\r\n /g, "").split("\r\n"), field = (k) => (whole.find((l) => l.startsWith(k + ":")) || "").slice(k.length + 1);
+  const plain = (s) => s.replace(/\\([\\;,n])/g, (_, x) => (x === "n" ? "\n" : x));
+  check("commas, semicolons, backslashes and line breaks come back out as typed", plain(field("SUMMARY")) === tricky.title && plain(field("LOCATION")) === tricky.place && plain(field("DESCRIPTION")) === tricky.note + "\n\n" + PAGE, [field("SUMMARY"), field("LOCATION")]);
+  check("a long line is carried over without cutting a letter in two", fold("é".repeat(60)).split("\r\n").every((l) => Buffer.byteLength(l) <= 75 && !l.includes("\uFFFD")) && fold("é".repeat(60)).replace(/\r\n /g, "") === "é".repeat(60));
+  check("it holds one event, with its own id and both ends", whole.filter((l) => l === "BEGIN:VEVENT").length === 1 && field("UID") === "chili-cook-off-round-2-finals-20270206@tesorohighlands.com" && field("DTSTART") === "20270206T200000Z" && field("DTEND") === "20270206T230000Z" && field("DTSTAMP") === "20270101T000000Z" && field("SEQUENCE") === "0");
+  check("only its two bookkeeping lines are left out when files are compared", core(file) === core(ics(tricky, occurrence(tricky, tricky.date), { stamp: "20280101T000000Z", sequence: 7 })) && core(file) !== core(ics({ ...tricky, end: "15:30" }, occurrence({ ...tricky, end: "15:30" }, tricky.date), { stamp: "20270101T000000Z", sequence: 0 })));
+  let clash = "";
+  try { wanted([tricky, { ...tricky, note: "again" }], new Date(2027, 0, 1)); } catch (err) { clash = err.message; }
+  check("two events that would share a file are refused", /share \/cal\/chili-cook-off-round-2-finals-2027-02-06\.ics/.test(clash), clash);
+  check("a date that has passed needs no file", wanted([tricky], new Date(2027, 1, 7)).length === 0 && wanted([tricky], new Date(2027, 1, 6)).length === 1);
+
+  // The files in /cal, against the entries as they are today.
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const want = wanted(list, today);
+  const off = want.filter((w) => { const at = path.join(ROOT, w.file); return !fs.existsSync(at) || core(fs.readFileSync(at, "utf8")) !== core(ics(w.entry, w.occurrence, { stamp: "", sequence: "" })); }).map((w) => w.file);
+  check("each of the " + want.length + " dates still ahead has its file, and the file says what the entry says", off.length === 0, off);
+  check("every file was stamped when it was written", want.every((w) => { const at = path.join(ROOT, w.file); return fs.existsSync(at) && /\r\nDTSTAMP:\d{8}T\d{6}Z\r\nSEQUENCE:\d+\r\n/.test(fs.readFileSync(at, "utf8")); }));
+
+  // The rest of the wiring: the row draws the button, git leaves the files' line ends
+  // alone, and the site sends them as calendar files.
+  check("the row draws the button under its time and place, and names its event for a screen reader", ev.includes('"</div>" + calHtml(e) + "</div>" + feat + "</div>";') && ev.includes(`<details class="addcal"><summary aria-label="Add to calendar: ' + esc(e.title) + '">`));
+  check("the button starts closed", !/<details class="addcal" open/.test(ev));
+  check("git keeps the files' line ends as written", /^\/cal\/\*\.ics -text$/m.test(read(".gitattributes").replace(/\r\n/g, "\n")));
+  const sent = (JSON.parse(read("vercel.json")).headers || []).find((h) => h.source === "/cal/(.*)");
+  check("the site sends them as calendar files, and keeps them out of search", !!sent && sent.headers.some((h) => h.key === "Content-Type" && h.value === "text/calendar; charset=utf-8") && sent.headers.some((h) => h.key === "X-Robots-Tag" && h.value === "noindex"));
 }
 
 console.log(failed ? "\n" + failed + " FAILED" : "\nall community-events checks pass");

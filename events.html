@@ -178,6 +178,20 @@
 .cfeat p.chost{grid-column:1 / -1;font-size:var(--fs-note,13.5px);color:var(--muted);margin:0;}
 @media (min-width:600px){.cfeat{grid-template-columns:180px 1fr;}}
 
+/* ---- "Add to calendar", under a neighborhood event's time and place ----
+   One button that opens, in place, into its two choices. Google Calendar is a link the
+   page builds; the other is the event's own file in /cal, which Apple's and Outlook's
+   calendars open (see calLinks below). The rules name .evitem .what so the two choices
+   don't pick up the padding an event's title link is given further down. */
+.addcal{display:inline-block;margin-top:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);}
+.addcal:hover{border-color:var(--muted);}
+.addcal summary{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;list-style:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);border-radius:9px;}
+.addcal summary::-webkit-details-marker{display:none;}
+.addcal summary svg.ic{font-size:15px;color:var(--muted);}
+.addcal summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.evitem .what .addcal a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-top:1px solid var(--line-2);font-size:14px;font-weight:560;color:var(--ink);}
+.evitem .what .addcal a:focus-visible{outline-offset:-3px;}
+
 /* ---- Phone readability floor — see th.css ---- */
 .evsec .sechead .pill,.roundup .rhead .pill{font-size:11px;}
 .evmeta{font-size:var(--fs-note,13.5px);}
@@ -494,6 +508,45 @@
         if (e.host) h += '<p class="chost">' + esc(e.host) + "</p>";
         return h + "</div>";
       }
+      // "Add to calendar": the day and time on the row, as a Google Calendar link and as
+      // the row's file in /cal. scripts/make-calendar.mjs writes one file per date and
+      // follows the same rules, and the tests hold the two to each other. An entry's
+      // "end" is its closing time ("21:30"); without one the event is put down as two
+      // hours. A date with no time is an all-day event. A weekly repeat gets no button.
+      function calLinks(e) {
+        var m = /^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?$/.exec((e && e.date) || "");
+        if (!m || !e.title || e.repeat === "weekly") return null;
+        var pad = function (n) { return String(n).padStart(2, "0"); };
+        var day = function (d) { return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()); };
+        var slug = String(e.title).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "event";
+        var allDay = m[4] === undefined || (m[4] === "00" && m[5] === "00"), from, to;
+        // Date.UTC is only a clock calculator here. Google is told the zone (ctz), so the
+        // times are ours whatever zone the reader's phone is in.
+        if (allDay) {
+          from = m[1] + m[2] + m[3];
+          to = day(new Date(Date.UTC(+m[1], m[2] - 1, +m[3] + 1)));
+        } else {
+          var start = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]);
+          var end = /^\d\d:\d\d$/.test(e.end || "") ? Date.UTC(+m[1], m[2] - 1, +m[3], +e.end.slice(0, 2), +e.end.slice(3)) : start + 120 * 60000;
+          if (end <= start) end += 86400000;
+          var clock = function (ms) { var d = new Date(ms); return day(d) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00"; };
+          from = clock(start); to = clock(end);
+        }
+        return {
+          file: "/cal/" + slug + "-" + m[1] + "-" + m[2] + "-" + m[3] + ".ics",
+          google: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.title) +
+            "&dates=" + from + "/" + to + (allDay ? "" : "&ctz=America/Los_Angeles") +
+            (e.place ? "&location=" + encodeURIComponent(e.place) : "") +
+            "&details=" + encodeURIComponent((e.note ? e.note + "\n\n" : "") + "https://tesorohighlands.com/events#community")
+        };
+      }
+      function calHtml(e) {
+        var c = calLinks(e);
+        if (!c) return "";
+        // Every row's button reads the same, so a screen reader is also told which event.
+        return '<details class="addcal"><summary aria-label="Add to calendar: ' + esc(e.title) + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-calendar"/></svg>Add to calendar</summary>' +
+          '<a href="' + esc(c.google) + '" target="_blank" rel="noopener">Google Calendar</a><a href="' + esc(c.file) + '">Apple or Outlook</a></details>';
+      }
       el.innerHTML = up.map(function (e) {
         var w = parseStart(e.date), feat = featHtml(e);
         var title = (e.emoji ? esc(String(e.emoji).slice(0, 4)) + " " : "") + esc(e.title);
@@ -502,7 +555,7 @@
             /^\/[a-z]/i.test(e.url || "") ? '<a href="' + esc(e.url) + '">' + title + "</a>" : title) +
           (w.isToday ? '<span class="chip today">Today</span>' : "") +
           // A featured row says its note in the body below, not squeezed into the sub line.
-          '<div class="sub">' + esc([e.time, e.place, feat ? "" : e.note].filter(Boolean).join(" · ")) + "</div></div>" + feat + "</div>";
+          '<div class="sub">' + esc([e.time, e.place, feat ? "" : e.note].filter(Boolean).join(" · ")) + "</div>" + calHtml(e) + "</div>" + feat + "</div>";
       }).join("");
 
       // A featured neighborhood event outranks the valley feed: lift this whole

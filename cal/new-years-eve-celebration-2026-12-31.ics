@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//tesorohighlands.com//Neighborhood events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:new-years-eve-celebration-20261231@tesorohighlands.com
+DTSTAMP:20261229T232753Z
+SEQUENCE:0
+DTSTART:20270101T020000Z
+DTEND:20270101T053000Z
+SUMMARY:New Year’s Eve Celebration
+LOCATION:The Retreat
+DESCRIPTION:Ring in 2027 with friends and neighbors. New York ball drop and
+  champagne toast at 9 PM. Bring a beverage\, such as champagne\, and a des
+ sert or favorite dish to share. Music\, dancing and socializing.\n\nhttps:
+ //tesorohighlands.com/events#community
+END:VEVENT
+END:VCALENDAR
