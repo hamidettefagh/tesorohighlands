@@ -1,25 +1,59 @@
 {
-  "generatedAt": "2026-12-29T20:52:20.466Z",
+  "generatedAt": "2026-12-30T20:18:57.723Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
+      "title": "Holiday in the Park",
+      "url": "https://www.sixflags.com/magicmountain/events/new-year-s-eve-at-six-flags-magic-mountain",
+      "start": "2026-12-31T00:30",
+      "venue": "Six Flags Magic Mountain",
+      "city": "Valencia",
+      "free": false,
+      "price": "Included with park admission",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Six Flags Magic Mountain",
+      "added": "2026-12-30T20:18:57.723Z"
+    },
+    {
+      "title": "New Year's Eve Celebration with Live Music, DJs, and Fireworks",
+      "url": "https://www.sixflags.com/magicmountain/events/new-year-s-eve-at-six-flags-magic-mountain",
+      "start": "2026-12-31T20:00",
+      "venue": "Six Flags Magic Mountain",
+      "city": "Valencia",
+      "free": false,
+      "price": "Included with park admission",
+      "audience": [
+        "kids",
+        "teens",
+        "adults"
+      ],
+      "source": "Web (AI)",
+      "via": "Six Flags Magic Mountain",
+      "added": "2026-12-30T20:18:57.723Z"
+    },
+    {
       "title": "Old Town Newhall Farmers Market",
-      "url": "https://oldtownnewhall.com/old-town-newhall-farmers-market/",
+      "url": "https://www.scvfarmersmarkets.com/locations/newhall/",
       "start": "2027-01-02T08:30",
       "venue": "Old Town Newhall Library parking lot",
-      "city": "Santa Clarita (Newhall)",
+      "city": "Newhall",
       "free": true,
       "price": "Free",
       "audience": [
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Parks & Recreation",
+      "via": "SCV Farmers Markets",
       "added": "2026-12-29T20:52:20.466Z"
     },
     {
-      "title": "Free Claw Machine Bank kids workshop: Home Depot Kids Workshop",
+      "title": "Free Claw Machine Bank Kids Workshop",
       "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
       "start": "2027-01-02T09:00",
       "venue": "The Home Depot, Newhall Ranch Rd",
@@ -31,89 +65,116 @@
       ],
       "source": "Web (AI)",
       "via": "The Home Depot",
-      "added": "2026-12-29T20:52:20.466Z"
+      "added": "2026-12-30T20:18:57.723Z"
     },
     {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2027-01-02T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with admission",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-29T20:52:20.466Z"
-    },
-    {
-      "title": "Weekly Thursday Storytime",
-      "url": "https://stores.barnesandnoble.com/store/2642",
-      "start": "2027-01-07T15:00",
-      "venue": "Barnes & Noble, Valencia Blvd",
-      "city": "Santa Clarita (Valencia)",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers",
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
-      "added": "2026-12-29T20:52:20.466Z"
-    },
-    {
-      "title": "Weekly Saturday Storytime",
-      "url": "https://stores.barnesandnoble.com/store/2642",
-      "start": "2027-01-09T11:00",
-      "venue": "Barnes & Noble, Valencia Blvd",
-      "city": "Santa Clarita (Valencia)",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "toddlers",
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble Valencia",
-      "added": "2026-12-29T20:52:20.466Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-15T18:00",
-      "venue": "Lucky Luke Brewing",
+      "title": "DEAF & ASL Social Gathering",
+      "url": "https://deafcal.org/venue/pocock-brewing-company/",
+      "start": "2027-01-02T17:00",
+      "venue": "Pocock Brewing Company",
       "city": "Santa Clarita",
-      "free": false,
-      "price": null,
+      "free": true,
+      "price": "Free",
       "audience": [
         "adults"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-29T20:52:20.466Z"
+      "via": "Deaf Cal",
+      "added": "2026-12-30T20:18:57.723Z"
     },
     {
-      "title": "Old Town Newhall Farmers Market",
-      "url": "https://oldtownnewhall.com/old-town-newhall-farmers-market/",
-      "start": "2027-01-16T08:30",
-      "venue": "Old Town Newhall Library parking lot",
-      "city": "Santa Clarita (Newhall)",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-03T08:00",
+      "venue": "College of the Canyons Valencia Campus",
+      "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Parks & Recreation",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-30T20:18:57.723Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-06T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-30T20:18:57.723Z"
+    },
+    {
+      "title": "Old Town Newhall Farmers Market",
+      "url": "https://www.scvfarmersmarkets.com/locations/newhall/",
+      "start": "2027-01-09T08:30",
+      "venue": "Old Town Newhall Library parking lot",
+      "city": "Newhall",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "SCV Farmers Markets",
       "added": "2026-12-29T20:52:20.466Z"
     },
     {
-      "title": "Free Winter Play Lodge kids workshop: Lowe's Kids Workshop",
-      "url": "https://thekrazycouponlady.com/tips/store-hacks/lowes-kids-workshop-kits",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-10T08:00",
+      "venue": "College of the Canyons Valencia Campus",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-30T20:18:57.723Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-13T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-30T20:18:57.723Z"
+    },
+    {
+      "title": "Old Town Newhall Farmers Market",
+      "url": "https://www.scvfarmersmarkets.com/locations/newhall/",
+      "start": "2027-01-16T08:30",
+      "venue": "Old Town Newhall Library parking lot",
+      "city": "Newhall",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "SCV Farmers Markets",
+      "added": "2026-12-29T20:52:20.466Z"
+    },
+    {
+      "title": "Free Winter Play Lodge Kids Workshop",
+      "url": "https://www.lowes.com/diy-projects-and-ideas/workshops",
       "start": "2027-01-16T10:00",
       "venue": "Lowe's, Bouquet Canyon Rd",
       "city": "Santa Clarita",
@@ -124,28 +185,13 @@
       ],
       "source": "Web (AI)",
       "via": "Lowe's",
-      "added": "2026-12-29T20:52:20.466Z"
+      "added": "2026-12-30T20:18:57.723Z"
     },
     {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-22T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-29T20:52:20.466Z"
-    },
-    {
-      "title": "Pet Adoption Event: Find Your New Best Friend",
-      "url": "https://www.valenciatowncenter.com/events",
-      "start": "2027-01-23",
-      "venue": "Valencia Town Center",
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-17T08:00",
+      "venue": "College of the Canyons Valencia Campus",
       "city": "Valencia",
       "free": true,
       "price": "Free",
@@ -153,88 +199,102 @@
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Valencia Town Center",
-      "added": "2026-12-29T20:52:20.466Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-30T20:18:57.723Z"
     },
     {
-      "title": "Old Town Newhall Farmers Market",
-      "url": "https://oldtownnewhall.com/old-town-newhall-farmers-market/",
-      "start": "2027-01-23T08:30",
-      "venue": "Old Town Newhall Library parking lot",
-      "city": "Santa Clarita (Newhall)",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-20T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
       "free": true,
       "price": "Free",
       "audience": [
         "everyone"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Parks & Recreation",
-      "added": "2026-12-29T20:52:20.466Z"
-    },
-    {
-      "title": "Live Music at Lucky Luke Brewing",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
-      "start": "2027-01-29T18:00",
-      "venue": "Lucky Luke Brewing",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-29T20:52:20.466Z"
+      "added": "2026-12-30T20:18:57.723Z"
     },
     {
       "title": "Old Town Newhall Farmers Market",
-      "url": "https://oldtownnewhall.com/old-town-newhall-farmers-market/",
+      "url": "https://www.scvfarmersmarkets.com/locations/newhall/",
+      "start": "2027-01-23T08:30",
+      "venue": "Old Town Newhall Library parking lot",
+      "city": "Newhall",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "SCV Farmers Markets",
+      "added": "2026-12-29T20:52:20.466Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-01-27T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-30T20:18:57.723Z"
+    },
+    {
+      "title": "Old Town Newhall Farmers Market",
+      "url": "https://www.scvfarmersmarkets.com/locations/newhall/",
       "start": "2027-01-30T08:30",
       "venue": "Old Town Newhall Library parking lot",
-      "city": "Santa Clarita (Newhall)",
+      "city": "Newhall",
       "free": true,
       "price": "Free",
       "audience": [
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Parks & Recreation",
+      "via": "SCV Farmers Markets",
       "added": "2026-12-29T20:52:20.466Z"
     },
     {
-      "title": "Rodgers & Hammerstein's South Pacific",
-      "url": "https://www.canyontheatre.org/rodgersandhammersteinssouthpacific",
-      "start": "2027-01-31T14:00",
-      "venue": "Canyon Theatre Guild",
-      "city": "Santa Clarita (Newhall)",
-      "free": false,
-      "price": "$24 adults, $20 seniors, $15 students",
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-02-03T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
       "audience": [
-        "adults",
-        "teens"
+        "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Canyon Theatre Guild",
-      "added": "2026-12-29T20:52:20.466Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-30T20:18:57.723Z"
     },
     {
       "title": "Old Town Newhall Farmers Market",
-      "url": "https://oldtownnewhall.com/old-town-newhall-farmers-market/",
+      "url": "https://www.scvfarmersmarkets.com/locations/newhall/",
       "start": "2027-02-06T08:30",
       "venue": "Old Town Newhall Library parking lot",
-      "city": "Santa Clarita (Newhall)",
+      "city": "Newhall",
       "free": true,
       "price": "Free",
       "audience": [
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Parks & Recreation",
+      "via": "SCV Farmers Markets",
       "added": "2026-12-29T20:52:20.466Z"
     },
     {
-      "title": "Free Candy Party Cart kids workshop: Home Depot Kids Workshop",
-      "url": "https://www.homedepot.com/c/kids-workshop",
+      "title": "Free Candy Party Cart Kids Workshop",
+      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
       "start": "2027-02-06T09:00",
       "venue": "The Home Depot, Newhall Ranch Rd",
       "city": "Valencia",
@@ -245,7 +305,22 @@
       ],
       "source": "Web (AI)",
       "via": "The Home Depot",
-      "added": "2026-12-29T20:52:20.466Z"
+      "added": "2026-12-30T20:18:57.723Z"
+    },
+    {
+      "title": "Canyon Country Farmers Market",
+      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
+      "start": "2027-02-10T16:00",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2026-12-30T20:18:57.723Z"
     }
   ]
 }
