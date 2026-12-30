@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:04:25.302Z",
+  "generatedAt": "2026-12-30T22:04:13.657Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -1490,6 +1490,20 @@
       "added": "2026-12-19T17:44:48.077Z"
     },
     {
+      "title": "Bring Home Your New Best Friend: Pet Adoption Event",
+      "url": "https://www.valenciatowncenter.com/event/47234-bring-home-your-new-best-friend-pet-adoption-event",
+      "start": "2027-01-23T11:00",
+      "venue": "Valencia Town Center",
+      "city": "Valencia",
+      "free": false,
+      "price": null,
+      "audience": [
+        "everyone"
+      ],
+      "source": "Valencia Town Center",
+      "added": "2026-12-30T22:04:13.656Z"
+    },
+    {
       "title": "Adult 101 Life Skills For Teens: The Courage to Be Cringe",
       "url": "https://visit.lacountylibrary.org/event/17902153",
       "start": "2027-01-25T15:30",
@@ -1626,30 +1640,6 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Shrek",
-      "url": "https://app.arts-people.com/index.php?show=379781",
-      "start": "2027-01-28T15:00",
-      "dates": [
-        "2027-01-28T15:00",
-        "2027-01-28T19:30",
-        "2027-01-29T19:00",
-        "2027-01-30T14:00",
-        "2027-01-30T19:00",
-        "2027-01-31T14:00",
-        "2027-01-31T19:00"
-      ],
-      "repeats": 6,
-      "venue": "Santa Clarita Performing Arts Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$23–$28",
-      "audience": [
-        "everyone"
-      ],
-      "source": "ESCAPE Theatre",
-      "added": "2026-12-19T17:42:21.159Z"
     },
     {
       "title": "Adult 101: Budgeting Basics",
@@ -1822,6 +1812,20 @@
       ],
       "source": "SC Performing Arts Center",
       "added": "2026-08-23T03:24:58.764Z"
+    },
+    {
+      "title": "SoCal Etsy Guild Market",
+      "url": "https://www.valenciatowncenter.com/event/47637-socal-etsy-guild-market",
+      "start": "2027-03-20T11:00",
+      "venue": "Valencia Town Center",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Valencia Town Center",
+      "added": "2026-12-30T22:04:13.656Z"
     },
     {
       "title": "Frankie Avalon",
