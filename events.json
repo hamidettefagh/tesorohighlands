@@ -1,13 +1,12 @@
 {
-  "generatedAt": "2026-12-30T06:22:18.445Z",
+  "generatedAt": "2026-12-30T16:04:25.302Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
       "title": "Winter Camp Youth Adventures 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-youth-adventures-2026",
-      "start": "2026-12-29T08:00",
+      "start": "2026-12-30T08:00",
       "dates": [
-        "2026-12-29T08:00",
         "2026-12-30T08:00",
         "2027-01-04T08:00",
         "2027-01-05T08:00",
@@ -15,7 +14,7 @@
         "2027-01-07T08:00",
         "2027-01-08T08:00"
       ],
-      "repeats": 6,
+      "repeats": 5,
       "venue": "Newhall Community Center",
       "city": "Santa Clarita",
       "free": false,
@@ -29,9 +28,8 @@
     {
       "title": "Winter Camp Teen Experience 2026/2027 at Newhall Community Center",
       "url": "https://calendar.santaclarita.gov/event/winter-camp-teen-experience-20262027-at-newhall-community-center",
-      "start": "2026-12-29T09:00",
+      "start": "2026-12-30T09:00",
       "dates": [
-        "2026-12-29T09:00",
         "2026-12-30T09:00",
         "2027-01-04T09:00",
         "2027-01-05T09:00",
@@ -39,7 +37,7 @@
         "2027-01-07T09:00",
         "2027-01-08T09:00"
       ],
-      "repeats": 6,
+      "repeats": 5,
       "venue": "Newhall Community Center",
       "city": "Santa Clarita",
       "free": false,
@@ -50,38 +48,6 @@
       ],
       "source": "City of Santa Clarita",
       "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Santa Clarita Shuffle Scavenger Hunt",
-      "url": "https://www.eventbrite.com/e/santa-clarita-shuffle-scavenger-hunt-tickets-1994864408145",
-      "start": "2026-12-29T13:00",
-      "venue": "Coffee Kiosk",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": "$25",
-      "audience": [
-        "everyone"
-      ],
-      "source": "Eventbrite",
-      "added": "2026-12-29T22:13:28.631Z"
-    },
-    {
-      "title": "Open Mic Night @ Route 66",
-      "url": "https://calendar.santaclarita.gov/event/open-mic-night-route-66",
-      "start": "2026-12-29T18:00",
-      "dates": [
-        "2026-12-29T18:00"
-      ],
-      "repeats": 0,
-      "venue": "Route 66 Classic Grill",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
     },
     {
       "title": "Hart Mansion Group Tour 11:00a.m.",
@@ -708,8 +674,10 @@
       ],
       "source": "SC Library",
       "dates": [
-        "2027-01-05T17:30"
+        "2027-01-05T17:30",
+        "2027-01-19T17:30"
       ],
+      "repeats": 1,
       "added": "2026-12-18T15:00:01.561Z"
     },
     {
@@ -1682,6 +1650,40 @@
       ],
       "source": "ESCAPE Theatre",
       "added": "2026-12-19T17:42:21.159Z"
+    },
+    {
+      "title": "Adult 101: Budgeting Basics",
+      "url": "https://visit.lacountylibrary.org/event/18194576",
+      "start": "2027-01-28T17:00",
+      "venue": "Stevenson Ranch Library",
+      "city": "Stevenson Ranch",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "teens"
+      ],
+      "source": "LA County Library",
+      "dates": [
+        "2027-01-28T17:00"
+      ],
+      "added": "2026-12-30T16:04:25.301Z"
+    },
+    {
+      "title": "Between the Lines Book Club",
+      "url": "https://visit.lacountylibrary.org/event/18194577",
+      "start": "2027-01-28T18:00",
+      "venue": "Castaic Library",
+      "city": "Castaic",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "LA County Library",
+      "dates": [
+        "2027-01-28T18:00"
+      ],
+      "added": "2026-12-30T16:04:25.301Z"
     },
     {
       "title": "Ballet Folklórico (Ages 12-17)",
