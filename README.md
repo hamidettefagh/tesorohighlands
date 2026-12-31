@@ -58,7 +58,8 @@ functions (some need repo secrets on Vercel).
 /events      community events + auto-built local feed + AI-found extras (merged into
              one list) + the Friday AI weekend roundup with Copy-for-WhatsApp
 /living      utilities, trash, schools, health, fire-zone insurance, amenities,
-             neighbor-recommended local pros
+             neighbor-recommended local pros, new California laws, what's coming to
+             Santa Clarita
 /trails      the trail map: point at a trail or its name (or tap it) and it lights up and
              says how long it is. Linked from Living Here (see "Trail map")
 /hoa         the association's contacts, its notices to residents (summarized), CA
@@ -119,6 +120,10 @@ scripts/make-flyer.mjs  draws a one-time neighborhood event's picture from its e
 scripts/make-wine-down.mjs  draws the Wine Down Wednesday picture from that event's
                       dates, in the same look
 scripts/flyer-kit.mjs  what the two share: the size, the hills, the typefaces, the camera
+scripts/make-coming.mjs  draws the pictures in "What's coming to Santa Clarita" on
+                      /living (img/coming/): small 3D models of the published designs,
+                      built in scripts/coming/scenes.js, with no logos and nobody's
+                      rendering copied
 scripts/make-calendar.mjs  writes the files behind "Add to calendar" on Events, one for
                       each date of each neighborhood event (see the schema below)
 cal/                  those files (.ics): written by the script, never by hand
