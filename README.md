@@ -70,11 +70,10 @@ functions (some need repo secrets on Vercel).
              Hidden until it launches: unlinked, out of the sitemap, noindex
 /treats      Halloween treat map for the houses behind the gate: neighbors-only
              (needs the code), not in the nav, noindex (see "Halloween treat map")
-/holidays    Holidays 2026: the lights map, a neighbor's guide to family outings near home,
-             and Santa phone lines. Seasonal; items hide themselves after their date (data-until).
-             In season it has its own tab in the nav (dates in nav.js: HOLIDAYS)
-/lights      Holiday lights map, Nov 1 through New Year's Day: the same houses, no
-             code needed, a tree instead of a pumpkin (see "Holiday lights map")
+/holidays    the season's guide: the lights map, family outings near home, Santa phone lines
+/lights      holiday lights map, Nov 1 through New Year's Day (see "Holiday lights map")
+             Both are put away between seasons, with the steps to bring them back in
+             archive/README.md; until then their links lead to /events
 ```
 
 ## Project layout
@@ -302,12 +301,13 @@ event that doesn't exist.
 ```
 
 `url` is a full `https://` link (opens in a new tab) or a page on this site such as
-`/treats` (same tab). Past-dated entries drop off automatically; keeping history in
-the file is fine.
+`/treats` (same tab). Past-dated entries drop off the page by themselves. Every so often
+move them, and any flyer they had, to `archive/`.
 
-Optional, for a featured neighborhood event (the Halloween party entry is the worked
-example): `featured` (true lifts the Community section to the top of /events and pins
-the event atop the home page's "Coming up" card until its date passes), `emoji`,
+Optional, for a featured neighborhood event (the Halloween party in
+`archive/2026-events/community-events.json` is the worked example): `featured` (true lifts
+the Community section to the top of /events and pins the event atop the home page's
+"Coming up" card until its date passes), `emoji`,
 `flyer` (a same-site image under `/img/`, plus `flyerW` / `flyerH` / `flyerAlt`),
 `price`, `priceNote`, `rsvpBy` (YYYY-MM-DD) or, with no deadline, `rsvpHead` (a short
 urgency line such as "Space is limited — RSVP soon"), `zelle`, `rsvp`, `detailsLabel`,
@@ -489,6 +489,9 @@ Camino Oceano gate and the Camino Los Robles entrance.
 - **Test:** `node scripts/treats.test.mjs`.
 
 ## Holiday lights map
+
+**Away since Dec 31, 2026.** The page is in `archive/2026-holidays/` with the Holidays page,
+and `archive/README.md` has the steps to bring both back. This is how it works in season.
 
 `/lights` is the treat map's December cousin: houses behind the gate mark themselves
 **lights** or **lights + display** (inflatables, figures, a show), say whether the

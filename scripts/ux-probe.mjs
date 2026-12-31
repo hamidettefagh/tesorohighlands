@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Measured UX check for one page, using the installed Chrome. No dependencies.
 //
-//   node scripts/ux-probe.mjs <url> [width]     e.g. node scripts/ux-probe.mjs http://localhost:3100/holidays
+//   node scripts/ux-probe.mjs <url> [width]     e.g. node scripts/ux-probe.mjs http://localhost:3100/events
 //
 // Opens the page at phone width (390 unless given) in the light and the dark theme, opens
 // every <details>, and reports:

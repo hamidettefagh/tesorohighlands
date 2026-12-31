@@ -1,7 +1,7 @@
 // Tell IndexNow (Bing, DuckDuckGo, Yandex and others) that pages are new or changed.
 //
 //   node scripts/indexnow.mjs              every URL in sitemap.xml
-//   node scripts/indexnow.mjs /holidays    just these paths
+//   node scripts/indexnow.mjs /about       just these paths
 //
 // Run it after the change is live. The key below is public by design: the same value is
 // served at /<key>.txt, which is how the search engines confirm the site sent the ping.

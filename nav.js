@@ -65,11 +65,13 @@
     { href: "/events", label: "Events", on: path === "/events" },
     { href: "/hoa", label: "HOA", on: path === "/hoa" }
   ];
-  // Holidays joins the tabs for the season and leaves by itself. The page is written for
-  // one winter (its dates and prices), so the season is spelled out here instead of "every
-  // December": if nobody updates these two dates, next year the tab simply stays away.
-  // Pacific dates. The lights map (/lights) is part of it, so the tab is lit there too.
-  var HOLIDAYS = { from: "2026-11-01", until: "2027-01-03" };
+  // Holidays joins the tabs for the season. The page is written for one winter (its dates
+  // and prices), so its season is spelled out here instead of "every December", and between
+  // seasons this is null and there is no tab. It has been away since Dec 31, 2026, with the
+  // page and the lights map; archive/README.md has the steps to bring them back.
+  // In season: { from: "2027-11-01", until: "2028-01-02" }, Pacific dates. The lights map
+  // (/lights) is part of it, so the tab is lit there too.
+  var HOLIDAYS = null;
   var pacificDay = (function () {
     try {
       var o = {};
@@ -79,7 +81,7 @@
     } catch (e) { return ""; }
   })();
   var isHolidays = path === "/holidays";
-  if (isHolidays || (pacificDay >= HOLIDAYS.from && pacificDay <= HOLIDAYS.until)) {
+  if (HOLIDAYS && (isHolidays || (pacificDay >= HOLIDAYS.from && pacificDay <= HOLIDAYS.until))) {
     NAV.push({ href: "/holidays", label: "Holidays", on: isHolidays, near: path === "/lights", cls: "tabhol",
       icon: '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg>' });
   }

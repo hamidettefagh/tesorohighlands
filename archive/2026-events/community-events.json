@@ -1,0 +1,116 @@
+[
+  {
+    "title": "Burgers & Brews — Dads",
+    "short": "Burgers & Brews",
+    "emoji": "🍔",
+    "featured": true,
+    "date": "2026-10-03T16:00",
+    "time": "4:00 PM",
+    "place": "Gardens Park",
+    "note": "Dads: bring your kids and give moms the night off. The host is bringing the basics for Costco burgers and as much beer as fits in a single cooler, and cooking until they're all gone. Feel free to bring sides or drinks to share.",
+    "url": "",
+    "flyer": "/img/burgers-brews-2026.webp",
+    "flyerW": 1200,
+    "flyerH": 1600,
+    "flyerAlt": "Flyer for Burgers & Brews: October 3rd, 4:00 p.m. at Gardens Park. Bring your kids, give moms the night off. Costco burgers, cooking till they're gone. Feel free to bring sides or drinks to share. All families welcome, free to join.",
+    "price": "Free to join — all families welcome"
+  },
+  {
+    "title": "Toy Drive for Families in Need",
+    "short": "Toy Drive",
+    "emoji": "🎁",
+    "featured": true,
+    "date": "2026-10-17",
+    "time": "By Sat, Oct 17",
+    "place": "Drop-off details in the group chat",
+    "note": "A neighbor is collecting brand-new toys for Milestone Nonprofit Org’s community giveaway, where families in need each pick up a free toy. The giveaway itself is for those families; our part is the toys.",
+    "url": "https://milestonenonprofit.org",
+    "flyer": "/img/toy-giveaway-2026.png",
+    "flyerW": 843,
+    "flyerH": 1095,
+    "flyerAlt": "The flyer for the giveaway these toys are for: a special community giveaway hosted by Milestone Nonprofit Org, with free toys and collectibles on October 18, 10 AM to 3 PM, at the Los Angeles County Sheriff’s Department in Santa Clarita. The details are written out in the text beside it.",
+    "rsvpHead": "Brand-new toys only, by Sat, Oct 17",
+    "rsvp": "Brand-new, unopened toys, by Saturday, Oct 17. Used toys can’t be accepted, because some of these go to hospitals. A neighbor is collecting them and making the drop-offs, so you don’t have to: her address is in the community group chat.",
+    "detailsLabel": "🎁 Where the toys go",
+    "details": [
+      [
+        "🎁 The giveaway",
+        "At Milestone Nonprofit Org’s booth during the SCV Sheriff’s Station Halloween Carnival: Sunday, Oct 18, 10 AM – 3 PM, 26201 Golden Valley Road. The toys at the booth are for families in need."
+      ],
+      [
+        "🤝 Supported by",
+        "AMC Thousand Oaks, Sprouts Farmers Market – Valencia, and Farmer Boys – Valencia."
+      ]
+    ],
+    "host": "A neighbor is collecting the donations; the giveaway is run by Milestone Nonprofit Org. This site only shares the details."
+  },
+  {
+    "title": "2nd Annual Community Halloween Party",
+    "short": "Halloween Party",
+    "emoji": "🎃",
+    "featured": true,
+    "date": "2026-10-30T18:00",
+    "time": "6:00 – 10:00 PM",
+    "place": "Gardens Park",
+    "note": "Neighbors, families and good times at Gardens Park on Avenida Sierra Madre: a jumper for the kids, ice cream, pizza for everyone, beer & wine for the adults, and a DJ for music and dancing.",
+    "url": "",
+    "price": "Adults $25 · Children $10 · Under 2 free",
+    "priceNote": "Your contribution covers the food, drinks, entertainment and activities for the evening.",
+    "rsvpHead": "Space is limited — RSVP soon",
+    "rsvp": "The limit is the park’s capacity. In the Zelle memo, include your family’s last name and how many adults and children are coming, so the committee can plan the right amount of food and drinks for each age group.",
+    "detailsLabel": "🏆 Costume contest · 🙋 Volunteer or bring something",
+    "details": [
+      [
+        "🏆 Costume contest",
+        "Come dressed to impress! Prizes for Best Family/Group Costume, Scariest Costume, Most Creative Costume, and Best Kids' Costume."
+      ],
+      [
+        "🙋 Volunteers welcome",
+        "Help is welcome: Halloween decor, a dish to share (a charcuterie board, cupcakes and the like), tables, chairs, or anything else that helps the evening. Message the organizer directly; they’re in the community group chat."
+      ]
+    ],
+    "host": "Run by the Tesoro Highlands event committee. This site only shares the details — payments and the guest list go through the committee."
+  },
+  {
+    "title": "Trick-or-Treat Night",
+    "short": "Trick-or-treat",
+    "emoji": "🍬",
+    "date": "2026-10-31",
+    "time": "Evening",
+    "place": "Behind the gate",
+    "note": "Handing out treats? Put your house on the neighbors-only treat map (knock or ring, or candy out front) and flip it to out of candy when you're done. The code is in the community WhatsApp group.",
+    "url": "/treats"
+  },
+  {
+    "title": "The Retreat opens",
+    "short": "The Retreat opens",
+    "emoji": "🏡",
+    "featured": true,
+    "date": "2026-12-21T06:00",
+    "time": "From 6:00 AM",
+    "place": "The Retreat",
+    "note": "Our new clubhouse opens to homeowners. The fitness center is open around the clock, and the clubhouse, pavilion, fire pits and BBQ grills from 6 AM to 10 PM. The pool and spa stay closed for now, and the ribbon-cutting will be in January.",
+    "url": "/hoa#notices",
+    "detailsLabel": "What’s open, and when",
+    "details": [
+      ["Fitness center", "Open to homeowners 24 hours a day, seven days a week."],
+      ["Clubhouse and pavilion", "6 AM to 10 PM, every day. The fire pits and BBQ grills keep the same hours."],
+      ["Restrooms", "The ones outside the fenced pool area stay open around the clock."],
+      ["Pool and spa", "Closed until the approvals are in. The association will announce the opening."],
+      ["Private events", "Homeowners will be able to rent the clubhouse or the pavilion, in March 2027 at the earliest."],
+      ["Ribbon-cutting", "In January, with details to follow."]
+    ],
+    "host": "From the association’s Dec 17 and Dec 18 notices to residents. This site only shares them."
+  },
+  {
+    "title": "Monday Night Football: Giants vs. Lions",
+    "short": "Monday Night Football",
+    "emoji": "🏈",
+    "featured": true,
+    "date": "2026-12-28T17:15",
+    "time": "5:15 PM",
+    "place": "The Retreat",
+    "note": "Game night with friends and neighbors. Wear your jersey, bring refreshments, cheer on your team and be a good sport.",
+    "url": ""
+  }
+]

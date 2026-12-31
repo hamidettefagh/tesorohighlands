@@ -280,7 +280,7 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
   .thnav .links .lg{display:none;}
 }
 
-/* ---- The Holidays tab and its door on Home (seasonal, 2026-11-19) ----
+/* ---- The Holidays tab (seasonal, 2026-11-19; away between seasons, see archive/README.md) ----
    nav.js adds a seventh tab from November to early January. It is evergreen so it reads
    as the seasonal one, and the phone row tightens (class n7) so all seven tabs still fit
    without a sideways scroll down to a 360px screen; at 320px the row scrolls, as it
@@ -298,20 +298,6 @@ a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible,[tabindex]:
 }
 @media(max-width:399px){.thnav .links a.tabhol svg.ic{display:none;}}
 @media(max-width:374px){.thnav.n7 .links a{font-size:12.5px;padding:0 2px;}}
-/* Home's door to the Holidays page: the night blue of the page it opens, under a wire of bulbs. */
-.holdoor{position:relative;display:flex;align-items:center;gap:12px;margin-top:12px;padding:20px 14px 14px;border-radius:var(--radius);overflow:hidden;
-  background:linear-gradient(180deg,#07102b,#16306a);border:1px solid #1e3a6e;box-shadow:var(--shadow);color:#fff;text-decoration:none;}
-.holdoor::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;
-  background:radial-gradient(circle at 12px 6px,#ff6b6b 3px,transparent 3.7px),radial-gradient(circle at 36px 8px,#ffd166 3px,transparent 3.7px),
-    radial-gradient(circle at 60px 6px,#5fe08f 3px,transparent 3.7px),radial-gradient(circle at 84px 8px,#6cb6ff 3px,transparent 3.7px),
-    linear-gradient(rgba(243,227,176,.5),rgba(243,227,176,.5));
-  background-size:96px 13px,96px 13px,96px 13px,96px 13px,100% 1px;background-position:0 0,0 0,0 0,0 0,0 2px;background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,no-repeat;}
-.holdoor::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 0 2px;border-top:2px solid rgba(255,255,255,.85);border-right:2px solid rgba(255,255,255,.85);transform:rotate(45deg);}
-.holdoor:hover{border-color:#fde68a;}
-.holdoor svg.ic{font-size:26px;color:#fde68a;}
-.holdoor .hd{flex:1;min-width:0;}
-.holdoor b{display:block;font-family:var(--font-head);font-size:16.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;}
-.holdoor .hd span{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:rgba(255,255,255,.9);}
 /* Home's highlight for The Retreat while it is new. It reads like the sign on a door: the
    place, a dotted leader, its hours. A plain surface card on purpose: green, amber and red
    stay reserved for safety status on this page, so the words say open and closed. The link

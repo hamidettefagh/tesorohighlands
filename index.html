@@ -85,7 +85,6 @@
     <symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
     <symbol id="i-air" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
     <symbol id="i-new" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
-    <symbol id="i-tree" viewBox="0 0 24 24"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></symbol>
   </svg>
   <main id="main" tabindex="-1" class="thwrap">
     <div class="hub-head photo">
@@ -124,11 +123,6 @@
       <script>
         (function () {
           var now = Date.now();
-          // Until the doors open, say when.
-          if (now < Date.parse("2026-12-21T06:00:00-08:00")) {
-            document.getElementById("rtHead").textContent = "The Retreat opens today at 6\u00a0AM";
-            document.getElementById("rtLead").textContent = "Our new clubhouse opens this morning. Here is what homeowners can use.";
-          }
           if (now >= Date.parse("2027-02-01T00:00:00-08:00")) document.getElementById("rtCard").hidden = true;
         })();
       </script>
@@ -137,10 +131,6 @@
     <a class="tcell season" id="treatLink" href="/treats" hidden>
       <span class="tico">🎃</span><span class="tlab">Halloween treat map</span>
       <span class="tval"><b>See which houses are handing out treats</b>, or add yours. Neighbors only: the code is in the community WhatsApp group.</span>
-    </a>
-    <a class="holdoor" id="lightsLink" href="/holidays" hidden>
-      <svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg>
-      <span class="hd"><b>Holidays 2026</b><span>Family outings near home, our lights map and Santa’s phone number.</span></span>
     </a>
 
     <div class="week" id="wkCard">
@@ -217,14 +207,6 @@
     var el = document.getElementById("treatLink"), now = Date.now(), y = new Date().getFullYear();
     if (el && now >= Date.parse(y + "-10-01T00:00:00-07:00") && now < Date.parse(y + "-11-01T00:00:00-07:00")) el.hidden = false;
   })();
-  // Holidays card (it leads to /holidays, which opens on the lights map): Nov 1 (daylight time) until midnight after New Year's Day
-  // (standard time), the same season as api/lights.js. In January the season is
-  // last year's.
-  (function () {
-    var el = document.getElementById("lightsLink"), now = Date.now(), y = new Date().getFullYear();
-    var open = now >= Date.parse(y + "-11-01T00:00:00-07:00") || now < Date.parse(y + "-01-02T00:00:00-08:00");
-    if (el && open) el.hidden = false;
-  })();
   // A link to /#about (the "New on this site" list, say) opens the section instead of
   // landing on its closed header.
   (function () {
@@ -233,7 +215,7 @@
     window.addEventListener("hashchange", openAbout);
   })();
   </script>
-  <script src="/nav.js?v=31" defer></script>
+  <script src="/nav.js?v=32" defer></script>
   <script>
   // "Today" digest: air, fire weather, next events — small live glances.
   (function () {
