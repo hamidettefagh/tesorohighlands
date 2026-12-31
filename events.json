@@ -1,232 +1,7 @@
 {
-  "generatedAt": "2026-12-31T06:18:01.648Z",
+  "generatedAt": "2026-12-31T16:23:47.245Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
-    {
-      "title": "Winter Camp Youth Adventures 2026/2027 at Newhall Community Center",
-      "url": "https://calendar.santaclarita.gov/event/winter-camp-youth-adventures-2026",
-      "start": "2026-12-30T08:00",
-      "dates": [
-        "2026-12-30T08:00",
-        "2027-01-04T08:00",
-        "2027-01-05T08:00",
-        "2027-01-06T08:00",
-        "2027-01-07T08:00",
-        "2027-01-08T08:00"
-      ],
-      "repeats": 5,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Winter Camp Teen Experience 2026/2027 at Newhall Community Center",
-      "url": "https://calendar.santaclarita.gov/event/winter-camp-teen-experience-20262027-at-newhall-community-center",
-      "start": "2026-12-30T09:00",
-      "dates": [
-        "2026-12-30T09:00",
-        "2027-01-04T09:00",
-        "2027-01-05T09:00",
-        "2027-01-06T09:00",
-        "2027-01-07T09:00",
-        "2027-01-08T09:00"
-      ],
-      "repeats": 5,
-      "venue": "Newhall Community Center",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "teens"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:39:02.513Z"
-    },
-    {
-      "title": "Hart Mansion Group Tour 11:00a.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-group-tour-1100am-36640",
-      "start": "2026-12-30T11:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-30T11:00",
-        "2026-12-31T11:00",
-        "2027-01-06T11:00",
-        "2027-01-07T11:00",
-        "2027-01-08T11:00",
-        "2027-01-13T11:00",
-        "2027-01-14T11:00",
-        "2027-01-15T11:00"
-      ],
-      "repeats": 7,
-      "added": "2026-12-13T00:06:31.164Z"
-    },
-    {
-      "title": "English Conversation Club",
-      "url": "https://santaclarita.librarycalendar.com/event/placeholder-english-conversation-club-36290",
-      "start": "2026-12-30T11:00",
-      "venue": "Old Town Newhall Library",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "adults"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-30T11:00",
-        "2027-01-06T11:00",
-        "2027-01-13T11:00"
-      ],
-      "repeats": 2,
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Hart Mansion Tour 12:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1200pm-36750",
-      "start": "2026-12-30T12:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-30T12:00",
-        "2027-01-02T12:00",
-        "2027-01-03T12:00",
-        "2027-01-06T12:00",
-        "2027-01-07T12:00",
-        "2027-01-08T12:00",
-        "2027-01-09T12:00",
-        "2027-01-10T12:00",
-        "2027-01-13T12:00",
-        "2027-01-14T12:00",
-        "2027-01-15T12:00",
-        "2027-01-16T12:00",
-        "2027-01-17T12:00"
-      ],
-      "repeats": 12,
-      "added": "2026-07-25T09:59:46.269Z"
-    },
-    {
-      "title": "Hart Mansion Tour 1:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-100pm-36827",
-      "start": "2026-12-30T13:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-30T13:00",
-        "2027-01-02T13:00",
-        "2027-01-03T13:00",
-        "2027-01-06T13:00",
-        "2027-01-07T13:00",
-        "2027-01-08T13:00",
-        "2027-01-09T13:00",
-        "2027-01-10T13:00",
-        "2027-01-13T13:00",
-        "2027-01-14T13:00",
-        "2027-01-15T13:00",
-        "2027-01-16T13:00",
-        "2027-01-17T13:00"
-      ],
-      "repeats": 12,
-      "added": "2026-10-20T13:32:46.873Z"
-    },
-    {
-      "title": "Hart Mansion Tour 2:00p.m.",
-      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-200pm-36903",
-      "start": "2026-12-30T14:00",
-      "venue": "William S. Hart Museum",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "everyone"
-      ],
-      "source": "SC Library",
-      "dates": [
-        "2026-12-30T14:00",
-        "2027-01-02T14:00",
-        "2027-01-03T14:00",
-        "2027-01-06T14:00",
-        "2027-01-07T14:00",
-        "2027-01-08T14:00",
-        "2027-01-09T14:00",
-        "2027-01-10T14:00",
-        "2027-01-13T14:00",
-        "2027-01-14T14:00",
-        "2027-01-15T14:00",
-        "2027-01-16T14:00",
-        "2027-01-17T14:00"
-      ],
-      "repeats": 12,
-      "added": "2026-10-20T13:32:46.873Z"
-    },
-    {
-      "title": "Karaoke Wednesdays at Oggi's",
-      "url": "https://calendar.santaclarita.gov/event/karaoke-wednesdays-at-oggis",
-      "start": "2026-12-30T18:00",
-      "dates": [
-        "2026-12-30T18:00",
-        "2027-01-06T18:00",
-        "2027-01-13T18:00",
-        "2027-01-20T18:00",
-        "2027-01-27T18:00",
-        "2027-02-03T18:00",
-        "2027-02-10T18:00",
-        "2027-02-17T18:00"
-      ],
-      "repeats": 7,
-      "venue": "Oggi's | Sports, Brewhouse & Pizza",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
-    {
-      "title": "Salsa on One presents Latin Wednesdays",
-      "url": "https://calendar.santaclarita.gov/event/salsa-on-one-presents-latin-wednesdays",
-      "start": "2026-12-30T19:00",
-      "dates": [
-        "2026-12-30T19:00"
-      ],
-      "repeats": 0,
-      "venue": "El Patron Mexican Bar and Grill!",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "everyone"
-      ],
-      "source": "City of Santa Clarita",
-      "added": "2026-12-13T09:31:44.426Z"
-    },
     {
       "title": "Hart Mansion Group Tour 10:00a.m.",
       "url": "https://santaclarita.librarycalendar.com/event/copy-hart-mansion-group-tour-1000am-36562",
@@ -264,6 +39,31 @@
       ],
       "source": "Neighbor tip",
       "added": "2026-12-19T17:44:48.077Z"
+    },
+    {
+      "title": "Hart Mansion Group Tour 11:00a.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-group-tour-1100am-36641",
+      "start": "2026-12-31T11:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2026-12-31T11:00",
+        "2027-01-06T11:00",
+        "2027-01-07T11:00",
+        "2027-01-08T11:00",
+        "2027-01-13T11:00",
+        "2027-01-14T11:00",
+        "2027-01-15T11:00",
+        "2027-01-20T11:00"
+      ],
+      "repeats": 7,
+      "added": "2026-12-13T00:06:31.164Z"
     },
     {
       "title": "Greater Thursdays & Saturdays at Greater Pacific Restaurant",
@@ -522,6 +322,96 @@
       "added": "2026-12-19T17:44:48.077Z"
     },
     {
+      "title": "Hart Mansion Tour 12:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-1200pm-40639",
+      "start": "2027-01-02T12:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2027-01-02T12:00",
+        "2027-01-03T12:00",
+        "2027-01-06T12:00",
+        "2027-01-07T12:00",
+        "2027-01-08T12:00",
+        "2027-01-09T12:00",
+        "2027-01-10T12:00",
+        "2027-01-13T12:00",
+        "2027-01-14T12:00",
+        "2027-01-15T12:00",
+        "2027-01-16T12:00",
+        "2027-01-17T12:00",
+        "2027-01-20T12:00"
+      ],
+      "repeats": 12,
+      "added": "2026-07-25T09:59:46.269Z"
+    },
+    {
+      "title": "Hart Mansion Tour 1:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-100pm-40701",
+      "start": "2027-01-02T13:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2027-01-02T13:00",
+        "2027-01-03T13:00",
+        "2027-01-06T13:00",
+        "2027-01-07T13:00",
+        "2027-01-08T13:00",
+        "2027-01-09T13:00",
+        "2027-01-10T13:00",
+        "2027-01-13T13:00",
+        "2027-01-14T13:00",
+        "2027-01-15T13:00",
+        "2027-01-16T13:00",
+        "2027-01-17T13:00",
+        "2027-01-20T13:00"
+      ],
+      "repeats": 12,
+      "added": "2026-10-20T13:32:46.873Z"
+    },
+    {
+      "title": "Hart Mansion Tour 2:00p.m.",
+      "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-200pm-40763",
+      "start": "2027-01-02T14:00",
+      "venue": "William S. Hart Museum",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2027-01-02T14:00",
+        "2027-01-03T14:00",
+        "2027-01-06T14:00",
+        "2027-01-07T14:00",
+        "2027-01-08T14:00",
+        "2027-01-09T14:00",
+        "2027-01-10T14:00",
+        "2027-01-13T14:00",
+        "2027-01-14T14:00",
+        "2027-01-15T14:00",
+        "2027-01-16T14:00",
+        "2027-01-17T14:00",
+        "2027-01-20T14:00"
+      ],
+      "repeats": 12,
+      "added": "2026-10-20T13:32:46.873Z"
+    },
+    {
       "title": "Hart Mansion Tour 3:00p.m.",
       "url": "https://santaclarita.librarycalendar.com/event/hart-mansion-tour-300pm-40825",
       "start": "2027-01-02T15:00",
@@ -627,6 +517,51 @@
       "added": "2026-12-13T09:39:02.513Z"
     },
     {
+      "title": "Winter Camp Youth Adventures 2026/2027 at Newhall Community Center",
+      "url": "https://calendar.santaclarita.gov/event/winter-camp-youth-adventures-2026",
+      "start": "2027-01-04T08:00",
+      "dates": [
+        "2027-01-04T08:00",
+        "2027-01-05T08:00",
+        "2027-01-06T08:00",
+        "2027-01-07T08:00",
+        "2027-01-08T08:00"
+      ],
+      "repeats": 4,
+      "venue": "Newhall Community Center",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "kids"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
+      "title": "Winter Camp Teen Experience 2026/2027 at Newhall Community Center",
+      "url": "https://calendar.santaclarita.gov/event/winter-camp-teen-experience-20262027-at-newhall-community-center",
+      "start": "2027-01-04T09:00",
+      "dates": [
+        "2027-01-04T09:00",
+        "2027-01-05T09:00",
+        "2027-01-06T09:00",
+        "2027-01-07T09:00",
+        "2027-01-08T09:00"
+      ],
+      "repeats": 4,
+      "venue": "Newhall Community Center",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "kids",
+        "teens"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:39:02.513Z"
+    },
+    {
       "title": "Winter Sensory Room",
       "url": "https://santaclarita.librarycalendar.com/event/hold-winter-sensory-room-34881",
       "start": "2027-01-05T11:00",
@@ -681,6 +616,26 @@
       "added": "2026-12-18T15:00:01.561Z"
     },
     {
+      "title": "English Conversation Club",
+      "url": "https://santaclarita.librarycalendar.com/event/placeholder-english-conversation-club-36291",
+      "start": "2027-01-06T11:00",
+      "venue": "Old Town Newhall Library",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "SC Library",
+      "dates": [
+        "2027-01-06T11:00",
+        "2027-01-13T11:00",
+        "2027-01-20T11:00"
+      ],
+      "repeats": 2,
+      "added": "2026-12-13T09:31:44.426Z"
+    },
+    {
       "title": "Spanish Conversation Club",
       "url": "https://santaclarita.librarycalendar.com/event/placeheld-spanish-conversation-club-38354",
       "start": "2027-01-06T12:00",
@@ -693,8 +648,10 @@
       ],
       "source": "SC Library",
       "dates": [
-        "2027-01-06T12:00"
+        "2027-01-06T12:00",
+        "2027-01-20T12:00"
       ],
+      "repeats": 1,
       "added": "2026-12-18T15:00:01.561Z"
     },
     {
@@ -766,6 +723,30 @@
         "2027-01-06T18:00"
       ],
       "added": "2026-12-29T22:13:28.631Z"
+    },
+    {
+      "title": "Karaoke Wednesdays at Oggi's",
+      "url": "https://calendar.santaclarita.gov/event/karaoke-wednesdays-at-oggis",
+      "start": "2027-01-06T18:00",
+      "dates": [
+        "2027-01-06T18:00",
+        "2027-01-13T18:00",
+        "2027-01-20T18:00",
+        "2027-01-27T18:00",
+        "2027-02-03T18:00",
+        "2027-02-10T18:00",
+        "2027-02-17T18:00"
+      ],
+      "repeats": 6,
+      "venue": "Oggi's | Sports, Brewhouse & Pizza",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults"
+      ],
+      "source": "City of Santa Clarita",
+      "added": "2026-12-13T09:31:44.426Z"
     },
     {
       "title": "Community Passport Fair at the Old Town Newhall Library",
