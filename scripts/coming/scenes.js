@@ -376,58 +376,103 @@ function flats(m, x, z, a, w, d, floors, wall, { roof = M.tile } = {}) {
 }
 
 // ---------------------------------------------------------------- Via Princessa Park
-// From the City's concept plan: four full-size fields in two pairs, a tree-lined walk between
-// the pairs, a loop path, a playground at the south, the river's cottonwoods to the north.
-// The plan shows no spot for the pickleball courts, so ours is a guess.
+// From the City's rendering and the park designer's drawings: two long lawns that hold four
+// lit fields, a pale path winding round them like water, and along the railway a plaza with
+// a green-roofed building, blue shade sails on timber posts and blue hoops, a play place of
+// logs and boulders under red-flowering trees, and four blue pickleball courts in a row.
 function park() {
-  const m = new Model(26), FW = 62, FL = 96, gap = 6, mid = 9, X = [-(mid + FW * 1.5 + gap), -(mid + FW * 0.5), mid + FW * 0.5, mid + FW * 1.5 + gap], path = mat("#d8c8a8", "paving", 3);
+  const m = new Model(26), FW = 62, FL = 96, gap = 6, mid = 9, X = [-(mid + FW * 1.5 + gap), -(mid + FW * 0.5), mid + FW * 0.5, mid + FW * 1.5 + gap];
+  const pale = mat("#ddd3c0", "paving", 3), soil = mat("#a98a66", "hill"), log = mat("#a9794c", "wood", 0.1), stone = mat("#d3bf9d", "stucco"), blue = mat("#456fb4", "paint", 0.6), RED = [lin("#a94a58"), lin("#dd8f95")];
   m.earth(() => {
-    m.sheet([[-600, 260], [600, 260], [600, -300], [-600, -300]], -0.03, mat("#86955c", "turf"));
+    m.sheet([[-600, 300], [600, 300], [600, -300], [-600, -300]], -0.05, mat("#bda27a", "hill")); m.sheet([[-170, 93], [170, 93], [170, -72], [-170, -72]], -0.03, soil);
+    for (const s of [1, -1]) for (let i = 0; i < 16; i++) { const a = s > 0 ? mid - 3 : X[0] - FW / 2 - 5, b = s > 0 ? X[3] + FW / 2 + 5 : -mid + 3, z = -51 + i * 6.4; m.sheet([[a, z], [b, z], [b, z + 6.4], [a, z + 6.4]], 0.02, mat(i % 2 ? "#6e8f55" : "#7c9c63", "turf")); }
     for (const x of X) {
-      const a = x - FW / 2, b = x + FW / 2, h = FL / 2, L = (pts) => m.strip(pts, 0.42, 0.05, M.line); for (let i = 0; i < 12; i++) m.sheet([[a - 2, -h + (i * FL) / 12], [b + 2, -h + (i * FL) / 12], [b + 2, -h + ((i + 1) * FL) / 12], [a - 2, -h + ((i + 1) * FL) / 12]], 0.02, mat(i % 2 ? "#67904c" : "#79a35c", "turf"));
+      const a = x - FW / 2, b = x + FW / 2, h = FL / 2, L = (pts) => m.strip(pts, 0.4, 0.05, M.line);
       L([[a, -h + 2], [b, -h + 2]]); L([[a, h - 2], [b, h - 2]]); L([[a, -h + 2], [a, h - 2]]); L([[b, -h + 2], [b, h - 2]]); L([[a, 0], [b, 0]]);
-      const ring = Array.from({ length: 33 }, (_, i) => [x + Math.cos((i / 32) * TAU) * 9, Math.sin((i / 32) * TAU) * 9]); L(ring); for (const s of [1, -1]) { L([[x - 18, s * (h - 2)], [x - 18, s * (h - 17)], [x + 18, s * (h - 17)], [x + 18, s * (h - 2)]]); L([[x - 8, s * (h - 2)], [x - 8, s * (h - 7.5)], [x + 8, s * (h - 7.5)], [x + 8, s * (h - 2)]]); }
+      L(Array.from({ length: 33 }, (_, i) => [x + Math.cos((i / 32) * TAU) * 9, Math.sin((i / 32) * TAU) * 9])); for (const s of [1, -1]) { L([[x - 18, s * (h - 2)], [x - 18, s * (h - 17)], [x + 18, s * (h - 17)], [x + 18, s * (h - 2)]]); L([[x - 8, s * (h - 2)], [x - 8, s * (h - 7.5)], [x + 8, s * (h - 7.5)], [x + 8, s * (h - 2)]]); }
     }
-    // the walks: between the pairs, round the outside, and to the playground
-    m.sheet([[-3, 62], [3, 62], [3, -60], [-3, -60]], 0.03, path); const O = mid + FW * 2 + gap + 7; m.strip([[-O, 58], [O, 58]], 4.4, 0.03, path); m.strip([[-O, -58], [O, -58]], 4.4, 0.03, path); m.strip([[-O, 60], [-O, -60]], 4.4, 0.03, path); m.strip([[O, 60], [O, -60]], 4.4, 0.03, path);
+    // the winding path, and the walk between the lawns
+    m.strip(curve([[-150, 58], [-110, 56], [-70, 57], [-30, 55.5], [10, 57], [50, 55.5], [95, 58], [128, 55], [150, 46], [154, 26], [146, 8], [153, -14], [148, -38], [132, -56], [90, -59], [40, -57], [0, -60], [-60, -57], [-120, -60], [-150, -50], [-155, -10], [-148, 30], [-150, 58]]), 6.4, 0.04, pale); m.strip([[0, 58], [0, -58]], 4.6, 0.035, pale);
   });
   for (const x of X) for (const s of [1, -1]) goal(m, x, s * (FL / 2 - 2), s);
-  // the lights, tall and thin, six to a pair
   for (const x of [X[0] - FW / 2 - 4.5, -mid + 2.4, mid - 2.4, X[3] + FW / 2 + 4.5]) for (const z of [-34, 34]) { m.rod([x, 0, z], [x, 23, z], 0.24, M.steel, 8, 0.14); m.at(x, 23, z, 0, () => { for (let r = 0; r < 2; r++) { m.box(-1.9, r * 0.9 - 0.1, -0.12, 1.9, r * 0.9, 0.12, M.steel); for (let k = -2; k <= 2; k++) m.ball(k * 0.85, r * 0.9 + 0.3, 0.1, 0.34, 0.3, 0.26, mat("#fff8e4", "glow", 1.5), 8); } }); }
-  for (let z = 52; z > -54; z -= 11) for (const s of [1, -1]) m.tree(s * 5.6, z + (s > 0 ? 4 : 0), m.range(7.4, 8.8), { cols: GREEN.street, w: 0.36, n: 900 });
-  // games on every field
-  X.forEach((x, f) => { const kits = [["#c8322b", "#f2f0ea"], ["#2b5fb0", "#f0b32c"], ["#e8782a", "#23548a"], ["#7a3f98", "#f2f0ea"]][f]; for (let i = 0; i < 18; i++) m.person(x + m.range(-24, 24), m.range(-34, 38), m.rnd() * TAU, { top: kits[i % 2], legs: i % 2 ? "#2a3140" : "#f0eee8", h: 1.75, stride: 0.42 }); m.ball(x + 4, 0.2, 12, 0.22, 0.22, 0.22, mat("#ffffff"), 8); });
-  // the playground: soft blue and orange ground, a fort with slides, a climbing dome, shade sails
+  X.forEach((x, f) => { const kits = [["#c8322b", "#f2f0ea"], ["#2b5fb0", "#f0b32c"], ["#e8782a", "#23548a"], ["#7a3f98", "#f2f0ea"]][f]; for (let i = 0; i < 18; i++) m.person(x + m.range(-24, 24), m.range(-34, 38), m.rnd() * TAU, { top: kits[i % 2], legs: i % 2 ? "#2a3140" : "#f0eee8", h: 1.75, stride: 0.42 }); });
+
+  // the plaza: bands of white, tan and grey concrete that run like a stream
+  const flow = m.paint(880, 360, (c, w, h) => { c.fillStyle = "#cbb291"; c.fillRect(0, 0, w, h); const band = (y, t, a, col, p) => { c.fillStyle = col; c.beginPath(); for (let x = 0; x <= w; x += 8) c.lineTo(x, y + a * Math.sin(x / 118 + p)); for (let x = w; x >= 0; x -= 8) c.lineTo(x, y + t + a * 0.8 * Math.sin(x / 104 + p + 0.8)); c.fill(); }; band(26, 62, 24, "#ece5d8", 0.4); band(118, 58, 30, "#a79d92", 1.2); band(196, 64, 26, "#ece5d8", 2.0); band(292, 52, 20, "#a79d92", 3.0); });
+  m.earth(() => m.mark(-23, 74, 0, 80, 34, flow, 0.05));
+  // the building: tan walls on stone, a green metal roof with a gable over the door
+  m.at(-47, 0, 81.5, 0, () => {
+    const roof = mat("#477f63", "paint", 0.3), seam = mat("#3c6f56", "paint", 0.3), wallM = mat("#d9b98c", "stucco"), rock = mat("#cfc8ba", "brick"); m.box(-9, 0, -5, 9, 3.6, 5, wallM); m.box(-9.12, 0, -5.12, 9.12, 1.15, 5.12, rock); for (const x of [-9, -3, 3, 9]) for (const z of [-5, 5]) m.box(x - 0.5, 0, z - 0.5, x + 0.5, 3.6, z + 0.5, rock);
+    m.gable(-9, -5, 9, 5, 3.6, 3.1, roof, { along: "x", o: 1.5, e: 0.24, under: M.white, end: wallM }); for (let x = -10.2; x < 10.4; x += 0.85) for (const s of [1, -1]) m.rod([x, 3.9, s * 6.45], [x, 6.96, 0], 0.045, seam, 4); m.rod([-10.4, 6.96, 0], [10.4, 6.96, 0], 0.12, seam, 6);
+    m.gable(-3.4, -9.4, 3.4, 0, 3.6, 2.2, roof, { along: "z", o: 0.8, e: 0.24, under: M.white, end: wallM }); for (const x of [-3, 3]) m.box(x - 0.42, 0, -9.2, x + 0.42, 3.6, -8.4, rock);
+    for (const x of [-6, 0, 6]) m.box(x - 0.9, 2.2, 5, x + 0.9, 3.0, 5.08, M.glassDark); m.box(8.99, 0, -1.2, 9.16, 2.3, 0.2, M.iron);
+  });
+  // blue shade sails, each a square of cloth pulled tight between four timber posts
+  const cloth = mat("#86b6c2"), sail = (x, z, a, w, d, H) => m.at(x, 0, z, a, () => {
+    const C = [[-w, -d], [w, -d], [w, d], [-w, d]], n = 10, P = (i, j) => { let u = (i / n) * 2 - 1, v = (j / n) * 2 - 1; const y = ((1 - u) * (1 - v) * H[0] + (1 + u) * (1 - v) * H[1] + (1 + u) * (1 + v) * H[2] + (1 - u) * (1 + v) * H[3]) / 4 - 0.35 * (1 - u * u) * (1 - v * v), a2 = 1 - 0.17 * (1 - v * v), b2 = 1 - 0.17 * (1 - u * u); return [u * w * a2, y, v * d * b2]; };
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const p = P(i, j), q = P(i + 1, j), r = P(i + 1, j + 1), s = P(i, j + 1); m.quad(s, r, q, p, cloth); m.quad(p, q, r, s, cloth); }
+    C.forEach(([p, q], k) => m.rod([p * 1.05, 0, q * 1.05], [p * 1.03, H[k] + 0.35, q * 1.03], 0.2, M.timber, 8));
+  });
+  sail(-26, 79.5, 0.12, 6.4, 5.0, [6.2, 4.4, 5.8, 4.2]); sail(-12.4, 81, -0.1, 5.8, 4.6, [4.4, 6.2, 4.4, 5.9]); sail(-43, 65.5, 0.2, 5.4, 4.2, [5.6, 4.2, 5.8, 4.3]); sail(6.5, 67, -0.25, 5.2, 4.2, [4.4, 5.8, 4.2, 5.6]);
+  const hoop = (x, z, a, r, k) => m.at(x, 0, z, a, () => { for (let i = 0; i < 16; i++) { const p = (t) => [Math.cos((t / 16) * Math.PI) * r, Math.sin((t / 16) * Math.PI) * r * k, 0]; m.rod(p(i), p(i + 1), 0.17, blue, 7); } });
+  for (let i = 0; i < 3; i++) { hoop(-1.5 + i * 1.1, 74, 1.15, 3.4 - i * 0.35, 1.15); hoop(-57 + i * 1.1, 68, 1.35, 3.2 - i * 0.35, 1.15); }
+  // the low walls of the ramps that lead to the tunnel under the tracks
+  for (const [z, h, x0, x1] of [[90.2, 0.9, -20, 12], [87.6, 0.7, -16, 12]]) { m.box(x0, 0, z - 0.2, x1, h, z + 0.2, M.slab); for (let x = x0; x <= x1; x += 2) m.rod([x, h, z], [x, h + 0.9, z], 0.035, M.iron, 5); m.rod([x0, h + 0.9, z], [x1, h + 0.9, z], 0.035, M.iron, 5); }
+  // the play place: a treehouse with a slide, hoops shrinking like a fish's ribs, logs, boulders
   const blob = (cx, cz, rx, rz, y, c, k = 3, w = 0.12) => m.earth(() => m.sheet(Array.from({ length: 48 }, (_, i) => { const t = (i / 48) * TAU, r = 1 + w * Math.sin(k * t + 0.6); return [cx + Math.cos(t) * rx * r, cz + Math.sin(t) * rz * r]; }), y, mat(c)));
-  blob(0, 79, 27, 14.5, 0.04, "#d8cbb0"); blob(0, 79, 25.4, 13, 0.06, "#3f94a8"); blob(-9, 80, 11, 8, 0.08, "#e59a3c", 4); blob(12, 78, 8.4, 7, 0.08, "#8fc2a0", 3);
-  fort(m, -9, 78.5); m.at(12.4, 0, 78.4, 0, () => { const R = 4.1, C = mat("#d8432f", "paint", 0.5), P = (i, j) => { const t = (i / 10) * TAU + (j % 2) * 0.314, f = (j / 4) * (Math.PI / 2); return [Math.cos(t) * Math.cos(f) * R, Math.sin(f) * R * 0.86 + 0.08, Math.sin(t) * Math.cos(f) * R]; }; for (let j = 0; j < 4; j++) for (let i = 0; i < 10; i++) { m.rod(P(i, j), P(i + 1, j), 0.07, C, 5); m.rod(P(i, j), P(i, j + 1), 0.07, C, 5); m.rod(P(i, j), P(i + (j % 2 ? 1 : -1), j + 1), 0.07, C, 5); } });
-  for (const [x, z, c] of [[1.6, 71.5, "#f0b12e"], [20.6, 83.4, "#e8622d"], [-21.5, 73.5, "#f0b12e"]]) { const T = mat(c), H = [5.6, 4.0, 5.4, 4.2], P = [[-4.4, -3.6], [4.4, -3.6], [4.4, 3.6], [-4.4, 3.6]].map((p, i) => [x + p[0], H[i], z + p[1]]); P.forEach((p) => m.rod([p[0], 0, p[2]], p, 0.12, M.steel, 7)); m.tri(P[3], P[2], P[1], T); m.tri(P[3], P[1], P[0], T); m.tri(P[1], P[2], P[3], T); m.tri(P[0], P[1], P[3], T); }
-  for (let i = 0; i < 22; i++) { const t = m.rnd() * TAU, r = Math.sqrt(m.rnd()); m.person(Math.cos(t) * r * 22, 79 + Math.sin(t) * r * 11, m.rnd() * TAU, { top: m.pick(["#e2483a", "#f2c14e", "#3c7fc0", "#5fae62", "#f0eee6", "#b05fb0"]), h: m.range(1.05, 1.7) }); }
-  // pickleball: four blue courts
-  for (let i = 0; i < 4; i++) { const x = 45 + (i % 2) * 19, z = 72 + Math.floor(i / 2) * 12.4; court(m, x, z); }
-  m.earth(() => m.sheet([[34, 64.6], [74.6, 64.6], [74.6, 91.8], [34, 91.8]], 0.035, mat("#3e7d58"))); for (let x = 34; x <= 74.7; x += 2.9) for (const z of [64.6, 91.8]) m.rod([x, 0, z], [x, 3, z], 0.045, M.iron, 5); for (const z of [64.6, 91.8]) for (const y of [1.5, 3]) m.rod([34, y, z], [74.6, y, z], 0.035, M.iron, 5);
-  // picnic roofs and cars to the west
-  m.earth(() => m.sheet([[-104, 66], [-38, 66], [-38, 92], [-104, 92]], 0.03, M.asphalt)); for (const [z, a] of [[70, SOUTH], [84, NORTH]]) for (let x = -101; x < -40; x += 2.9) { m.earth(() => m.strip([[x, z - 2.6], [x, z + 2.8]], 0.1, 0.05, M.line)); if (m.rnd() < 0.7) m.car(x + 1.45, z, a, m.pick(CARS), { kind: m.pick(["car", "suv"]) }); }
-  for (const [x, z] of [[-31, 66], [29, 66.4]]) { for (const p of [[-3.4, -2.6], [3.4, -2.6], [3.4, 2.6], [-3.4, 2.6]]) m.rod([x + p[0], 0, z + p[1]], [x + p[0], 2.8, z + p[1]], 0.13, M.timber, 6); m.hip(x - 3.6, z - 2.8, x + 3.6, z + 2.8, 2.8, 1.5, M.tileBrown, { o: 0.7, e: 0.2, under: M.wood }); }
-  for (const [x, z] of [[-34, 76], [-33, 90], [30, 90], [31, 77], [-22, 65], [22, 65], [-108, 80], [-70, 77], [-56, 77], [-88, 77], [80, 72], [82, 84], [90, 76], [96, 88], [108, 72], [-118, 70], [-122, 86], [120, 84]]) m.tree(x, z, m.range(6.6, 8.6), { cols: m.pick([GREEN.street, GREEN.oak]), w: 0.38, n: 1100 });
-  for (let x = -150; x < 160; x += 12.5) m.tree(x + m.range(-2, 2), -65 + m.range(-1.5, 1.5), m.range(7, 10), { cols: m.pick([GREEN.street, GREEN.oak]), w: 0.4, n: 420 });
-  // the river: pale sand and cottonwoods, then the hills
-  m.earth(() => m.sheet([[-600, -78], [600, -88], [600, -124], [-600, -116]], 0.02, mat("#d9c7a2", "hill"))); for (let i = 0; i < 110; i++) m.tree(m.range(-300, 320), m.range(-150, -112) + (i % 5 ? 0 : 30), m.range(6, 12), { cols: m.pick([GREEN.street, GREEN.sage, GREEN.oak]), n: 200, w: 0.46 });
-  hills(m, { rise: 30, z1: -170, dots: 130 });
-  for (const [x, z, a, c] of [[-1, 58, 1.4, "#c94f3d"], [-14, 58.4, 1.5, "#3f6f9e"], [16, 57.6, -1.6, "#e2b04a"], [0.8, 34, SOUTH, "#6b8f5a"], [-1.2, 20, NORTH, "#8f4a6b"], [58, 58, 1.6, "#e7e2d6"]]) m.person(x, z, a, { top: c }); m.bike(-40, 58, EAST, { top: "#f2c14e" });
-  return { model: m, shot: { eye: [-30, 42, 178], to: [13, 6, 28], fov: 28, sun: [-38, 42], around: [2, 0, 30], reach: 150, map: 4096, fog: 0.00065, puff: [5.2, 0.6] } };
+  blob(-20, 66, 13, 5.6, 0.07, "#d9c39c", 3); blob(-21, 66.4, 10.5, 2.0, 0.085, "#4f9fc4", 4, 0.3); treehouse(m, -25.5, 65.2); for (let i = 0; i < 7; i++) hoop(-15.8 + i * 1.05, 66, Math.PI / 2, 1.9 - Math.abs(i - 2) * 0.27, 1.05);
+  const logs = (x, z, k) => { for (let i = 0; i < k; i++) { const a = m.rnd() * TAU, l = m.range(1.8, 3.2), y = m.range(0.3, 1.1), d = [Math.cos(a) * l, Math.sin(a) * l], o = [m.range(-1.6, 1.6), m.range(-1.4, 1.4)]; m.rod([x + o[0] - d[0], 0.3, z + o[1] - d[1]], [x + o[0] + d[0], y, z + o[1] + d[1]], 0.3, log, 9); } }, rocks = (x, z, k, s = 1) => { for (let i = 0; i < k; i++) { const r = m.range(0.5, 1.15) * s; m.ball(x + m.range(-3, 3) * s, r * 0.35, z + m.range(-2, 2) * s, r * m.range(0.9, 1.4), r * 0.8, r, stone, 8); } };
+  logs(-9.5, 64, 4); rocks(-34, 63.4, 5);
+  // four pickleball courts in a row beside the railway, in one tall fence
+  m.earth(() => m.sheet([[18.6, 65], [62.4, 65], [62.4, 87], [18.6, 87]], 0.06, mat("#52688f"))); for (let i = 0; i < 4; i++) court(m, 25.1 + i * 10.3, 76, i);
+  for (let x = 18.6; x <= 62.5; x += 2.92) for (const z of [65, 87]) m.rod([x, 0, z], [x, 3, z], 0.05, M.iron, 5); for (let z = 67.75; z < 87; z += 2.75) for (const x of [18.6, 62.4]) m.rod([x, 0, z], [x, 3, z], 0.05, M.iron, 5); for (const y of [0.15, 1.5, 3]) m.rod([18.6, y, 65], [62.4, y, 65], 0.035, M.iron, 5), m.rod([18.6, y, 87], [62.4, y, 87], 0.035, M.iron, 5), m.rod([18.6, y, 65], [18.6, y, 87], 0.035, M.iron, 5), m.rod([62.4, y, 65], [62.4, y, 87], 0.035, M.iron, 5);
+
+  // planting: sage, grasses and boulders, red-flowering trees by the play places
+  const beds = [[-8, 60.6, 17, 62.8], [11.5, 64, 17.6, 92], [64, 62, 146, 91], [-56, 88.6, 11, 93], [18, 88.4, 64, 93], [-140, 62, -66, 91]];
+  for (const [x0, z0, x1, z1] of beds) for (let i = 0; i < ((x1 - x0) * (z1 - z0)) / 11; i++) { const x = m.range(x0, x1), z = m.range(z0, z1), q = m.rnd(); if (q < 0.4) m.blades(x, z, 0.6, m.range(0.8, 1.3), GREEN.grass, { n: 34, w: 0.05, lean: 0.55 }); else if (q < 0.7) m.bush(x, z, m.range(0.6, 1.1), m.pick([GREEN.sage, GREEN.shrub]), { n: 90 }); else if (q < 0.9) m.bloom(x, z, m.range(0.6, 0.95), m.pick([FLOWER.purple, FLOWER.purple, FLOWER.white]), { n: 70 }); else rocks(x, z, 1, 0.8); }
+  for (const [x, z, h, c] of [[-6, 62.4, 7, RED], [-33.5, 60.8, 6.6, RED], [14.6, 62.8, 6.8, RED], [-58, 61, 7.4, GREEN.street], [14.6, 86, 6.6, GREEN.oak], [-33, 90, 5.6, GREEN.street], [1.5, 82.6, 6.2, GREEN.street], [-67, 86, 8, GREEN.oak], [-74, 74, 8, GREEN.street], [-84, 66, 8, GREEN.oak], [-98, 82, 8, GREEN.street], [68, 69, 8, GREEN.street], [74, 84, 8.6, GREEN.oak], [88, 66, 7, RED], [96, 78, 8, GREEN.street], [106, 88, 8.4, GREEN.oak], [116, 68, 7, RED], [128, 80, 8, GREEN.street]]) m.tree(x, z, h, { cols: c, w: 0.4, n: 1500 });
+  for (let z = 46; z > -56; z -= 15) for (const s of [1, -1]) m.tree(s * 4.6, z + (s > 0 ? 6 : 0), m.range(6.4, 7.8), { cols: GREEN.street, w: 0.36, n: 700 });
+  for (let x = -150; x < 160; x += 12.5) m.tree(x + m.range(-3, 3), -66 + m.range(-2, 2), m.range(7, 10), { cols: m.pick([GREEN.street, GREEN.oak]), w: 0.4, n: 420 });
+
+  // the railway: gravel, ties, rails, a low fence, and a train in at the platform
+  m.earth(() => { m.sheet([[-600, 96], [600, 96], [600, 104.4], [-600, 104.4]], 0.12, mat("#8f877c", "hill")); m.sheet([[-170, 105], [2, 105], [2, 111], [-170, 111]], 0.9, mat("#c6bfb2", "paving", 3)); m.sheet([[-170, 105.2], [2, 105.2], [2, 105.9], [-170, 105.9]], 0.92, M.yellow); }); m.box(-170, 0, 105, 2, 0.89, 111, M.slab);
+  for (let x = -150; x < 150; x += 0.72) m.box(x - 0.12, 0.12, 98.9, x + 0.12, 0.2, 101.5, mat("#57483c")); for (const z of [99.48, 100.92]) m.box(-600, 0.2, z - 0.04, 600, 0.36, z + 0.04, M.steel);
+  for (let x = -150; x < 150; x += 3) m.rod([x, 0, 94.6], [x, 1.3, 94.6], 0.05, M.iron, 5); for (const y of [0.7, 1.3]) m.rod([-150, y, 94.6], [150, y, 94.6], 0.035, M.iron, 5);
+  train(m, -13, 100.2);
+
+  // everyone else
+  for (let i = 0; i < 26; i++) m.person(m.range(-62, 14), m.range(59, 84), m.rnd() * TAU, { top: m.pick(["#e2483a", "#f2c14e", "#3c7fc0", "#5fae62", "#f0eee6", "#b05fb0"]), h: m.range(1.2, 1.76) }); for (const [x, z, a, c] of [[-1, 40, 1.4, "#c94f3d"], [22, 57, 1.5, "#3f6f9e"], [58, 56.6, -1.6, "#e2b04a"], [0.8, 14, SOUTH, "#6b8f5a"], [84, 58, 1.6, "#e7e2d6"]]) m.person(x, z, a, { top: c }); m.bike(40, 56.6, WEST, { top: "#f2c14e" });
+  // the river: pale sand and cottonwoods, then the far side of town and the hills
+  m.earth(() => m.sheet([[-600, -78], [600, -88], [600, -136], [-600, -126]], 0.02, mat("#d9c7a2", "hill"))); for (let i = 0; i < 90; i++) m.tree(m.range(-300, 320), m.range(-150, -132) + (i % 5 ? 0 : 40), m.range(6, 11), { cols: m.pick([GREEN.street, GREEN.sage, GREEN.oak]), n: 200, w: 0.46 });
+  for (let i = 0; i < 120; i++) { const x = -330 + (i % 30) * 23 + m.range(-3, 3), z = -160 - Math.floor(i / 30) * 24 + m.range(-3, 3); m.at(x, 0, z, m.range(-0.1, 0.1), () => { const w = m.range(5, 8), h = m.range(3.4, 6); m.box(-w, 0, -5, w, h, 5, m.pick([M.cream, M.tan, M.sand])); m.hip(-w, -5, w, 5, h, 2, m.pick([M.tile, M.tileBrown, M.tileRed]), { o: 0.6, e: 0.2, under: M.wood }); }); }
+  hills(m, { rise: 34, z1: -250, dots: 130 });
+  return { model: m, shot: { eye: [45, 41, 186], to: [-3, 9.5, 48], fov: 31, sun: [-42, 42], around: [0, 0, 30], reach: 150, map: 4096, fog: 0.00065, puff: [5.2, 0.6] } };
 }
 function goal(m, x, z, s) { const W = mat("#ffffff"); for (const e of [-3.66, 3.66]) { m.rod([x + e, 0, z], [x + e, 2.6, z], 0.12, W, 6); m.rod([x + e, 2.6, z], [x + e, 0, z + s * 2], 0.06, W, 5); } m.rod([x - 3.66, 2.6, z], [x + 3.66, 2.6, z], 0.12, W, 6); }
-function court(m, x, z) {
-  m.earth(() => { const R = (a, b, y, mt) => m.sheet([[x - a, z - b], [x + a, z - b], [x + a, z + b], [x - a, z + b]], y, mt); R(8.4, 4.9, 0.05, mat("#3e7d58")); R(6.7, 3.05, 0.07, mat("#2f63a8")); const L = (p) => m.strip(p, 0.12, 0.09, M.line); L([[x - 6.7, z - 3.05], [x + 6.7, z - 3.05], [x + 6.7, z + 3.05], [x - 6.7, z + 3.05], [x - 6.7, z - 3.05]]); for (const s of [1, -1]) { L([[x + s * 2.1, z - 3.05], [x + s * 2.1, z + 3.05]]); L([[x + s * 2.1, z], [x + s * 6.7, z]]); } });
-  m.box(x - 0.02, 0.1, z - 3.3, x + 0.02, 0.9, z + 3.3, mat("#1d2228")); m.box(x - 0.03, 0.84, z - 3.3, x + 0.03, 0.94, z + 3.3, M.line); for (const s of [1, -1]) { m.rod([x, 0, z + s * 3.35], [x, 0.98, z + s * 3.35], 0.05, M.iron, 6); m.person(x + s * 4.4, z + 1.5, s > 0 ? WEST : EAST, { top: s > 0 ? "#f2c14e" : "#e8582e", stride: 0.3 }); m.person(x + s * 3.0, z - 1.5, s > 0 ? WEST : EAST, { top: s > 0 ? "#f0eee6" : "#5fae62", stride: 0.3 }); }
+// One pickleball court, its net across x.
+function court(m, x, z, i = 0) {
+  m.earth(() => { m.sheet([[x - 3.05, z - 6.7], [x + 3.05, z - 6.7], [x + 3.05, z + 6.7], [x - 3.05, z + 6.7]], 0.08, mat("#7597bb")); const L = (p) => m.strip(p, 0.14, 0.1, M.line); L([[x - 3.05, z - 6.7], [x + 3.05, z - 6.7], [x + 3.05, z + 6.7], [x - 3.05, z + 6.7], [x - 3.05, z - 6.7]]); for (const s of [1, -1]) { L([[x - 3.05, z + s * 2.1], [x + 3.05, z + s * 2.1]]); L([[x, z + s * 2.1], [x, z + s * 6.7]]); } });
+  m.box(x - 3.3, 0.1, z - 0.02, x + 3.3, 0.9, z + 0.02, mat("#1d2228")); m.box(x - 3.3, 0.84, z - 0.03, x + 3.3, 0.94, z + 0.03, M.line); for (const s of [1, -1]) { m.rod([x + s * 3.35, 0, z], [x + s * 3.35, 0.98, z], 0.05, M.iron, 6); const c = [["#f2c14e", "#f0eee6"], ["#e8582e", "#5fae62"], ["#f0eee6", "#d8432f"], ["#5fae62", "#f2c14e"]][i % 4]; m.person(x + 1.5, z + s * 4.4, s > 0 ? NORTH : SOUTH, { top: c[0], stride: 0.3 }); m.person(x - 1.5, z + s * 3.0, s > 0 ? NORTH : SOUTH, { top: c[1], stride: 0.3 }); }
 }
-function fort(m, x, z) {
-  const post = mat("#2f63a8", "paint", 0.5), deck = mat("#8a5a34", "wood", 0.2), red = mat("#d8432f", "paint", 0.6), gold = mat("#f0b12e", "paint", 0.6);
-  const tower = (a, b, h, c) => { for (const [p, q] of [[-1.1, -1.1], [1.1, -1.1], [1.1, 1.1], [-1.1, 1.1]]) m.rod([a + p, 0, b + q], [a + p, h + 2.3, b + q], 0.09, post, 7); m.box(a - 1.2, h - 0.15, b - 1.2, a + 1.2, h, b + 1.2, deck); m.cyl(a, b, h + 2.25, h + 3.7, 1.95, 0.05, c, 4); for (const s of [1, -1]) m.rod([a - 1.1, h + 0.85, b + s * 1.1], [a + 1.1, h + 0.85, b + s * 1.1], 0.05, gold, 5); };
-  const slide = (p, q, w, c) => { const n = 9, d = [q[0] - p[0], q[2] - p[2]], l = Math.hypot(...d), s = [(-d[1] / l) * w, (d[0] / l) * w], P = (t) => [p[0] + d[0] * t, p[1] + (q[1] - p[1]) * (t < 0.8 ? t * 1.16 : 0.928 + (t - 0.8) * 0.36), p[2] + d[1] * t]; for (let i = 0; i < n; i++) { const a = P(i / n), b = P((i + 1) / n), k = (v, e, y) => [v[0] + s[0] * e, v[1] + y, v[2] + s[1] * e]; m.quad(k(a, 1, 0), k(b, 1, 0), k(b, -1, 0), k(a, -1, 0), c); m.quad(k(a, -1, 0), k(b, -1, 0), k(b, 1, 0), k(a, 1, 0), c); for (const e of [1, -1]) m.rod(k(a, e, 0.16), k(b, e, 0.16), 0.08, c, 5); } };
-  tower(x - 2.6, z, 2.0, red); tower(x + 2.6, z - 0.8, 2.6, gold); m.box(x - 1.5, 1.95, z - 0.9, x + 1.5, 2.1, z + 0.3, deck); for (const e of [-0.9, 0.3]) m.rod([x - 1.5, 2.95, z + e], [x + 1.5, 3.3, z + e], 0.05, red, 5);
-  slide([x - 3.4, 2.0, z + 0.9], [x - 5.2, 0.2, z + 5.2], 0.42, gold); slide([x + 3.4, 2.6, z + 0.4], [x + 5.6, 0.2, z + 5.4], 0.42, red); m.rod([x + 3.9, 0, z - 1.9], [x + 3.9, 2.7, z - 1.9], 0.05, gold, 5);
+// A treehouse on timber posts: two decks, a green roof, a rail, a rope bridge's worth of
+// ladder and a blue slide down to the sand.
+function treehouse(m, x, z) {
+  const post = M.timber, deck = mat("#a9794c", "wood", 0.2), roof = mat("#477f63", "paint", 0.3), blue = mat("#4a7fb8", "paint", 0.6);
+  const tower = (a, b, h) => { for (const [p, q] of [[-1.3, -1.3], [1.3, -1.3], [1.3, 1.3], [-1.3, 1.3]]) m.rod([a + p, 0, b + q], [a + p, h + 2.2, b + q], 0.13, post, 7); m.box(a - 1.5, h - 0.18, b - 1.5, a + 1.5, h, b + 1.5, deck); m.at(a, h + 2.1, b, Math.PI / 4, () => m.cyl(0, 0, 0, 1.5, 2.5, 0.05, roof, 4)); for (const s of [1, -1]) for (const y of [0.45, 0.9]) { m.rod([a - 1.3, h + y, b + s * 1.3], [a + 1.3, h + y, b + s * 1.3], 0.05, post, 5); } };
+  tower(x - 2.9, z, 2.9); tower(x + 2.7, z - 0.4, 2.1); m.box(x - 1.6, 2.35, z - 0.8, x + 1.4, 2.5, z + 0.4, deck); m.rod([x - 2.9, 0, z], [x - 2.9, 6.2, z], 0.32, mat("#6b5140"), 9, 0.2); m.leaves(x - 2.9, 7.4, z, 2.6, 1.6, 2.6, 900, 0.2, GREEN.oak);
+  const p = [x + 3.6, 2.1, z + 0.9], q = [x + 6.4, 0.2, z + 3.6], n = 9, d = [q[0] - p[0], q[2] - p[2]], l = Math.hypot(...d), s = [(-d[1] / l) * 0.45, (d[0] / l) * 0.45], P = (t) => [p[0] + d[0] * t, p[1] + (q[1] - p[1]) * (t < 0.8 ? t * 1.16 : 0.928 + (t - 0.8) * 0.36), p[2] + d[1] * t], k = (v, e, y) => [v[0] + s[0] * e, v[1] + y, v[2] + s[1] * e];
+  for (let i = 0; i < n; i++) { const a = P(i / n), b = P((i + 1) / n); m.quad(k(a, 1, 0), k(b, 1, 0), k(b, -1, 0), k(a, -1, 0), blue); m.quad(k(a, -1, 0), k(b, -1, 0), k(b, 1, 0), k(a, 1, 0), blue); for (const e of [1, -1]) m.rod(k(a, e, 0.16), k(b, e, 0.16), 0.09, blue, 5); }
+}
+// A commuter train along x, its nose at x: an engine and double-deck coaches, white and blue.
+function train(m, x, z) {
+  const body = mat("#dfe2e4", "paint", 0.7), blue = mat("#3c5c98", "paint", 0.6), G = M.glassDark, K = mat("#2a2b2d"), side = (pts, w, k) => m.at(0, 0, 0, 0, () => m.slab(pts.map(([a, b]) => [a, -b]), -w / 2, w / 2, k), 1, Math.PI / 2);
+  const wheels = (a) => { m.box(a - 1.7, 0.5, -1.2, a + 1.7, 0.95, 1.2, K); for (const e of [-1.1, 1.1]) m.rod([a + e, 0.82, -0.85], [a + e, 0.82, 0.85], 0.46, K, 14); };
+  m.at(x, 0, z, 0, () => {
+    side([[0, 1.0], [0, 2.2], [-0.5, 2.9], [-1.9, 4.5], [-2.6, 4.75], [-17.6, 4.75], [-18, 4.5], [-18, 1.0]], 3.0, body); m.box(-17.9, 1.0, 1.5, -0.1, 1.9, 1.52, blue); m.box(-0.02, 1.0, -1.5, 0.03, 2.2, 1.5, blue); m.quad([-0.62, 3.05, 1.2], [-0.62, 3.05, -1.2], [-1.75, 4.36, -1.2], [-1.75, 4.36, 1.2], G); m.box(-3.7, 3.0, 1.5, -2.5, 4.0, 1.53, G); for (let i = 0; i < 4; i++) m.box(-15.8 + i * 2.8, 2.6, 1.5, -14 + i * 2.8, 3.9, 1.53, mat("#8f959a")); m.box(-12, 4.75, -0.8, -5, 5.0, 0.8, mat("#9aa0a4")); for (const s of [1, -1]) m.ball(0.02, 1.9, s * 0.95, 0.08, 0.16, 0.16, mat("#fff8e4", "glow", 1.4), 8); wheels(-3.6); wheels(-14.4);
+    for (let c = 0; c < 4; c++) m.at(-19 - c * 26.6, 0, 0, 0, () => {
+      side([[0, 1.0], [0, 4.6], [-0.4, 4.95], [-25.4, 4.95], [-25.8, 4.6], [-25.8, 1.0]], 3.0, body); m.box(-25.7, 2.72, 1.5, -0.1, 3.12, 1.52, blue); for (let i = 0; i < 9; i++) if (i !== 2 && i !== 6) for (const y of [1.55, 3.4]) m.box(-24.6 + i * 2.7, y, 1.5, -22.5 + i * 2.7, y + 0.95, 1.53, G); for (const i of [2, 6]) m.box(-24.3 + i * 2.7, 1.1, 1.5, -22.7 + i * 2.7, 3.2, 1.54, mat("#b9bfc4", "paint", 0.6)); wheels(-3.4); wheels(-22.4); });
+  });
 }
 
 // ---------------------------------------------------------------- the warehouse store west of I-5
