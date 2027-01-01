@@ -1,46 +1,14 @@
 {
-  "generatedAt": "2026-12-31T20:36:39.292Z",
+  "generatedAt": "2027-01-01T20:55:46.440Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Holiday in the Park 2026",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2027-01-01",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Holiday in the Park 2026",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2027-01-02",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Free Claw Machine Bank: Home Depot Kids Workshop",
+      "title": "Free Claw Machine Bank Kids Workshop",
       "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
       "start": "2027-01-02T09:00",
-      "venue": "The Home Depot, 28033 Newhall Ranch Rd",
-      "city": "Santa Clarita",
+      "venue": "The Home Depot, Newhall Ranch Rd location",
+      "city": "Valencia",
       "free": true,
       "price": "Free",
       "audience": [
@@ -48,187 +16,138 @@
       ],
       "source": "Web (AI)",
       "via": "The Home Depot",
-      "added": "2026-12-31T20:36:39.292Z"
+      "added": "2027-01-01T20:55:46.440Z"
     },
     {
-      "title": "Children's Saturday Storytime",
-      "url": "https://www.antelopevalley.com/events.html",
-      "start": "2027-01-02T11:00",
-      "venue": "Barnes & Noble, 23630 Valencia Blvd",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Antelope Valley Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Mission Opera Presents: Gift of the Magi",
-      "url": "https://www.onthestage.tickets/show/mission-opera/6abd58bd44487bdaf0551161/about",
-      "start": "2027-01-02T16:00",
-      "venue": "Santa Clarita United Methodist Church, 26640 Bouquet Canyon Rd",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "On The Stage Tickets",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Holiday in the Park 2026",
-      "url": "https://www.sixflags.com/magicmountain/events",
-      "start": "2027-01-03",
+      "title": "Holiday in the Park at Six Flags Magic Mountain",
+      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
+      "start": "2027-01-02T10:30",
       "venue": "Six Flags Magic Mountain",
       "city": "Valencia",
       "free": false,
-      "price": null,
+      "price": "Included with park admission",
       "audience": [
         "kids",
+        "teens",
         "adults"
       ],
       "source": "Web (AI)",
       "via": "Six Flags Magic Mountain",
-      "added": "2026-12-31T20:36:39.292Z"
+      "added": "2027-01-01T20:55:46.440Z"
     },
     {
-      "title": "Santa Clarita Certified Farmers' Market",
-      "url": "https://www.antelopevalley.com/events.html",
-      "start": "2027-01-03T08:00",
-      "venue": "College of the Canyons Parking Lot, Valencia Blvd & Rockwell Canyon Rd",
+      "title": "Weekly Saturday Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
+      "start": "2027-01-02T11:00",
+      "venue": "Barnes & Noble, Valencia Town Center",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
         "kids",
-        "adults"
+        "toddlers"
       ],
       "source": "Web (AI)",
-      "via": "Antelope Valley Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
+      "via": "Barnes & Noble",
+      "added": "2027-01-01T20:55:46.440Z"
+    },
+    {
+      "title": "Mission Opera Presents Gift of the Magi",
+      "url": "https://www.onthestage.tickets/show/mission-opera/6abd58bd44487bdaf0551161/about",
+      "start": "2027-01-02T16:00",
+      "venue": "Santa Clarita United Methodist Church",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults",
+        "teens"
+      ],
+      "source": "Web (AI)",
+      "via": "Mission Opera",
+      "added": "2027-01-01T20:55:46.440Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers' Market",
+      "url": "https://www.antelopevalley.com/events/santa-clarita-certified-farmers-market-3/",
+      "start": "2027-01-03T08:00",
+      "venue": "College Of The Canyons, Parking Lot 5",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Events",
+      "added": "2027-01-01T20:55:46.440Z"
+    },
+    {
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-03T08:30",
+      "venue": "The Porch at FivePoint Valencia",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "everyone"
+      ],
+      "source": "Web (AI)",
+      "via": "City of Santa Clarita",
+      "added": "2027-01-01T20:55:46.440Z"
     },
     {
       "title": "Canyon Country Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
       "start": "2027-01-06T15:00",
-      "venue": "Canyon Country Community Center, 18410 Sierra Hwy",
-      "city": "Santa Clarita",
+      "venue": "Canyon Country Community Center",
+      "city": "Canyon Country",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
+      "via": "City of Santa Clarita",
+      "added": "2027-01-01T20:55:46.440Z"
     },
     {
-      "title": "Children's Saturday Storytime",
-      "url": "https://www.antelopevalley.com/events.html",
-      "start": "2027-01-09T11:00",
-      "venue": "Barnes & Noble, 23630 Valencia Blvd",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "Antelope Valley Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Mission Opera Presents: Gift of the Magi",
+      "title": "Mission Opera Presents Gift of the Magi",
       "url": "https://www.onthestage.tickets/show/mission-opera/6abd58bd44487bdaf0551161/about",
       "start": "2027-01-09T16:00",
-      "venue": "St. Kateri Tekakwitha Catholic Church, 22508 Copper Hill Dr",
+      "venue": "St. Kateri Tekakwitha Catholic Church",
       "city": "Santa Clarita",
       "free": false,
       "price": null,
       "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "On The Stage Tickets",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Santa Clarita Certified Farmers' Market",
-      "url": "https://www.antelopevalley.com/events.html",
-      "start": "2027-01-10T08:00",
-      "venue": "College of the Canyons Parking Lot, Valencia Blvd & Rockwell Canyon Rd",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Antelope Valley Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Candlelight: Vivaldi's Four Seasons",
-      "url": "https://santaclaritaconcerts.com/candlelight/",
-      "start": "2027-01-10T18:00",
-      "venue": "Hyatt Regency Valencia",
-      "city": "Valencia",
-      "free": false,
-      "price": "$33",
-      "audience": [
         "adults",
         "teens"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Candlelight Concerts",
-      "added": "2026-12-31T20:36:39.292Z"
+      "via": "Mission Opera",
+      "added": "2027-01-01T20:55:46.440Z"
     },
     {
-      "title": "Candlelight: Coldplay vs. Imagine Dragons",
-      "url": "https://santaclaritaconcerts.com/candlelight/",
-      "start": "2027-01-10T20:15",
-      "venue": "Hyatt Regency Valencia",
+      "title": "Valencia FivePoint Farmers' Market",
+      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
+      "start": "2027-01-10T08:30",
+      "venue": "The Porch at FivePoint Valencia",
       "city": "Valencia",
-      "free": false,
-      "price": "$36",
-      "audience": [
-        "adults",
-        "teens"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Candlelight Concerts",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-13T15:00",
-      "venue": "Canyon Country Community Center, 18410 Sierra Hwy",
-      "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "everyone"
       ],
       "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
+      "via": "City of Santa Clarita",
+      "added": "2027-01-01T20:55:46.440Z"
     },
     {
-      "title": "Free Winter Play Lodge: Lowe's Kids Workshop",
+      "title": "Free Winter Play Lodge Kids Workshop",
       "url": "https://www.lowes.com/diy-projects-and-ideas/workshops",
       "start": "2027-01-16T10:00",
-      "venue": "Lowe's (select stores, call ahead)",
+      "venue": "Lowe's, Bouquet Canyon Rd or Golden Valley Rd (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -237,157 +156,29 @@
       ],
       "source": "Web (AI)",
       "via": "Lowe's",
-      "added": "2026-12-31T20:36:39.292Z"
+      "added": "2027-01-01T20:55:46.440Z"
     },
     {
-      "title": "Santa Clarita Certified Farmers' Market",
-      "url": "https://www.antelopevalley.com/events.html",
-      "start": "2027-01-17T08:00",
-      "venue": "College of the Canyons Parking Lot, Valencia Blvd & Rockwell Canyon Rd",
+      "title": "Storytime for children ages 5 and under",
+      "url": "https://dailysantaclarita.com/events/evt_WDVaghHzyojy",
+      "start": "2027-01-20T09:30",
+      "venue": "Valencia Public Library",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids",
-        "adults"
+        "toddlers",
+        "kids"
       ],
       "source": "Web (AI)",
-      "via": "Antelope Valley Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
+      "via": "Santa Clarita Public Library",
+      "added": "2027-01-01T20:55:46.440Z"
     },
     {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-20T15:00",
-      "venue": "Canyon Country Community Center, 18410 Sierra Hwy",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Candlelight: Tribute to Juan Gabriel on Strings",
-      "url": "https://santaclaritaconcerts.com/candlelight/",
-      "start": "2027-01-23T18:00",
-      "venue": "Hyatt Regency Valencia",
-      "city": "Valencia",
-      "free": false,
-      "price": "$42",
-      "audience": [
-        "adults",
-        "teens"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Candlelight Concerts",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Candlelight: Queen vs. ABBA",
-      "url": "https://santaclaritaconcerts.com/candlelight/",
-      "start": "2027-01-23T18:45",
-      "venue": "Hyatt Regency Valencia",
-      "city": "Valencia",
-      "free": false,
-      "price": "$34",
-      "audience": [
-        "adults",
-        "teens"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Candlelight Concerts",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Santa Clarita Certified Farmers' Market",
-      "url": "https://www.antelopevalley.com/events.html",
-      "start": "2027-01-24T08:00",
-      "venue": "College of the Canyons Parking Lot, Valencia Blvd & Rockwell Canyon Rd",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Antelope Valley Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-01-27T15:00",
-      "venue": "Canyon Country Community Center, 18410 Sierra Hwy",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Lunar New Year Celebration",
-      "url": "https://scvnews.com/jan-30-celebrate-lunar-new-year-at-placerita-canyon-nature-center/",
-      "start": "2027-01-30T15:00",
-      "venue": "Placerita Canyon Nature Center, Acorn Amphitheater, 19152 Placerita Canyon Rd",
-      "city": "Newhall",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "SCVNews.com",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Santa Clarita Certified Farmers' Market",
-      "url": "https://www.antelopevalley.com/events.html",
-      "start": "2027-01-31T08:00",
-      "venue": "College of the Canyons Parking Lot, Valencia Blvd & Rockwell Canyon Rd",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Antelope Valley Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Canyon Country Farmers Market",
-      "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
-      "start": "2027-02-03T15:00",
-      "venue": "Canyon Country Community Center, 18410 Sierra Hwy",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Santa Clarita Community Calendar",
-      "added": "2026-12-31T20:36:39.292Z"
-    },
-    {
-      "title": "Free Claw Machine Bank: Home Depot Kids Workshop",
-      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
+      "title": "Free Candy Party Cart Kids Workshop",
+      "url": "https://www.homedepot.com/c/kids-workshop",
       "start": "2027-02-06T09:00",
-      "venue": "The Home Depot, Golden Triangle Rd",
+      "venue": "The Home Depot, Golden Triangle Rd or Newhall Ranch Rd (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -396,7 +187,7 @@
       ],
       "source": "Web (AI)",
       "via": "The Home Depot",
-      "added": "2026-12-31T20:36:39.292Z"
+      "added": "2027-01-01T20:55:46.440Z"
     }
   ]
 }
