@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:23:47.245Z",
+  "generatedAt": "2027-01-01T01:23:07.796Z",
   "note": "Attendable events in the Santa Clarita Valley, auto-built from Eventbrite, the Santa Clarita Public Library calendar, LA County Library's Castaic and Stevenson Ranch branches, the City of Santa Clarita calendar, the Performing Arts Center, the Canyon Theatre Guild and ESCAPE Theatre ticket pages and Valencia Town Center, plus neighbor tips (event-tips.json), by scripts/fetch-events.mjs. Listings belong to their organizers; details can change — always check the source link.",
   "events": [
     {
@@ -953,6 +953,23 @@
         "2027-01-09T10:30"
       ],
       "added": "2026-12-21T07:14:21.389Z"
+    },
+    {
+      "title": "Awesome Auroras",
+      "url": "https://visit.lacountylibrary.org/event/18120572",
+      "start": "2027-01-09T14:30",
+      "venue": "Castaic Library",
+      "city": "Castaic",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults"
+      ],
+      "source": "LA County Library",
+      "dates": [
+        "2027-01-09T14:30"
+      ],
+      "added": "2027-01-01T01:23:07.795Z"
     },
     {
       "title": "Candlelight: Coldplay vs. Imagine Dragons",
