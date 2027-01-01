@@ -1,63 +1,63 @@
 {
-  "generatedAt": "2026-12-25T20:42:47.558Z",
-  "weekendOf": "2026-12-25",
+  "generatedAt": "2027-01-01T21:44:35.932Z",
+  "weekendOf": "2027-01-01",
   "model": "claude-haiku-4-5",
-  "intro": "Here's what's happening around Santa Clarita this weekend.",
+  "intro": "Here's what's worth checking out in Santa Clarita this weekend.",
   "picks": [
     {
-      "emoji": "🏍️",
+      "emoji": "🥾",
+      "day": "Fri",
+      "time": "9:45 AM",
+      "title": "Sole Sistah Hike: New Year's Day Celebration",
+      "price": "$23.18–$44.52",
+      "note": "New Year's Day hike at Vasquez Rocks with naturalist guides",
+      "url": "https://www.eventbrite.com/e/sole-sistah-hike-new-years-day-celebration-tickets-2005622716535"
+    },
+    {
+      "emoji": "🎮",
+      "day": "Sat",
+      "time": "9 AM",
+      "title": "Free Claw Machine Bank Kids Workshop",
+      "price": "free",
+      "note": "Free kids' workshop, hands-on building fun",
+      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055"
+    },
+    {
+      "emoji": "☕",
       "day": "Sat",
       "time": "9 AM",
       "title": "Motorcycles and Coffee",
       "price": "free",
-      "note": "Free morning hangout with coffee and bikes.",
+      "note": "Free morning gathering for car and coffee lovers",
       "url": "https://calendar.santaclarita.gov/event/motorcycles-and-coffee"
     },
     {
-      "emoji": "🏛️",
-      "day": "Sat",
-      "time": "10 AM",
-      "title": "Hart Mansion Group Tour 10:00a.m.",
-      "price": "free",
-      "note": "Historic mansion tours, free and kid-friendly.",
-      "url": "https://santaclarita.librarycalendar.com/event/copy-hart-mansion-group-tour-1000am-36561"
-    },
-    {
-      "emoji": "🦙",
-      "day": "Sun",
-      "time": "",
-      "title": "Visit The Gentle Barn",
-      "price": "from $15",
-      "note": "Animal sanctuary visit; discounted kids admission.",
-      "url": "https://calendar.santaclarita.gov/event/visit_the_gentle_barn_5048"
-    },
-    {
-      "emoji": "🎵",
-      "day": "Fri",
-      "time": "6 PM",
-      "title": "Live Music at Lucky Luke Brewing",
-      "price": "",
-      "note": "Live music at a local brewery Friday night.",
-      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing"
-    },
-    {
       "emoji": "🍽️",
-      "day": "Sat",
+      "day": "Fri",
       "time": "7 PM",
-      "title": "Foodies & New Friends: Santa Clarita | 30's Edition",
-      "price": "$23.18",
-      "note": "Social dinner for 30-somethings, Saturday evening.",
-      "url": "https://www.eventbrite.com/e/foodies-new-friends-santa-clarita-30s-edition-tickets-1986371017184"
+      "title": "Santa Clarita Social Club Monthly | Foodies + New Friends",
+      "price": "$12.51",
+      "note": "Meet neighbors over food at rotating local restaurant",
+      "url": "https://www.eventbrite.com/e/santa-clarita-social-club-monthly-foodies-new-friends-tickets-1992160277016"
+    },
+    {
+      "emoji": "📚",
+      "day": "Sat",
+      "time": "11 AM",
+      "title": "Weekly Saturday Storytime",
+      "price": "free",
+      "note": "Free Saturday morning storytime for little ones",
+      "url": "https://stores.barnesandnoble.com/store/2642"
     },
     {
       "emoji": "🎭",
-      "day": "Sun",
+      "day": "Sat",
       "time": "4 PM",
-      "title": "The Gift of the Magi @ Newhall Mansion",
+      "title": "Gift of the Magi @ Santa Clarita UMC",
       "price": "from $20",
-      "note": "Festive performance at a historic venue, $20–$25.",
-      "url": "https://calendar.santaclarita.gov/event/the-gift-of-the-magi-newhall-mansion"
+      "note": "Musical performance of classic holiday tale",
+      "url": "https://calendar.santaclarita.gov/event/gift-of-the-magi-santa-clarita-umc"
     }
   ],
-  "waText": "🌵 *This weekend near Tesoro Highlands*\nHere's what's happening around Santa Clarita this weekend.\n\n🏍️ *Sat 9 AM* — Motorcycles and Coffee (free)\n   Free morning hangout with coffee and bikes.\n🏛️ *Sat 10 AM* — Hart Mansion Group Tour 10:00a.m. (free)\n   Historic mansion tours, free and kid-friendly.\n🦙 *Sun* — Visit The Gentle Barn (from $15)\n   Animal sanctuary visit; discounted kids admission.\n🎵 *Fri 6 PM* — Live Music at Lucky Luke Brewing\n   Live music at a local brewery Friday night.\n🍽️ *Sat 7 PM* — Foodies & New Friends: Santa Clarita | 30's Edition ($23.18)\n   Social dinner for 30-somethings, Saturday evening.\n🎭 *Sun 4 PM* — The Gift of the Magi @ Newhall Mansion (from $20)\n   Festive performance at a historic venue, $20–$25.\n\nFull list → https://tesorohighlands.com/events"
+  "waText": "🌵 *This weekend near Tesoro Highlands*\nHere's what's worth checking out in Santa Clarita this weekend.\n\n🥾 *Fri 9:45 AM* — Sole Sistah Hike: New Year's Day Celebration ($23.18–$44.52)\n   New Year's Day hike at Vasquez Rocks with naturalist guides\n🎮 *Sat 9 AM* — Free Claw Machine Bank Kids Workshop (free)\n   Free kids' workshop, hands-on building fun\n☕ *Sat 9 AM* — Motorcycles and Coffee (free)\n   Free morning gathering for car and coffee lovers\n🍽️ *Fri 7 PM* — Santa Clarita Social Club Monthly | Foodies + New Friends ($12.51)\n   Meet neighbors over food at rotating local restaurant\n📚 *Sat 11 AM* — Weekly Saturday Storytime (free)\n   Free Saturday morning storytime for little ones\n🎭 *Sat 4 PM* — Gift of the Magi @ Santa Clarita UMC (from $20)\n   Musical performance of classic holiday tale\n\nFull list → https://tesorohighlands.com/events"
 }
