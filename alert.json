@@ -1,10 +1,12 @@
 {
   "active": true,
-  "sig": "order-near:US-CA-XLA-SCL-NORLAND-A",
+  "sig": "order-near:US-CA-XLA-SCL-NORLAND-A|outage:SCE 137217495",
   "level": "caution",
   "title": "Evacuation order ~7 mi east-southeast of us",
   "text": "⚠️ Evacuation ORDER ~7 mi east-southeast of us — not our zone, but close. Worth knowing tonight.\nLive map: https://tesorohighlands.com/fire",
   "waText": "⚠️ *Evacuation ORDER ~7 mi east-southeast of us* — not our zone, but close. Worth knowing tonight.\nLive map: https://tesorohighlands.com/fire",
-  "others": [],
-  "updatedAt": "2027-01-02T01:23:20.512Z"
+  "others": [
+    "Large SCE outage ~3 mi southwest of us"
+  ],
+  "updatedAt": "2027-01-02T14:59:10.054Z"
 }
