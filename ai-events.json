@@ -1,77 +1,13 @@
 {
-  "generatedAt": "2027-01-01T20:55:46.440Z",
+  "generatedAt": "2027-01-02T18:59:33.304Z",
   "model": "claude-haiku-4-5",
   "note": "AI-assisted event discovery via Claude web search. A supplement to the verified feeds — every item links to the page it was found on. Details can be wrong; always confirm at the source before relying on it.",
   "events": [
     {
-      "title": "Free Claw Machine Bank Kids Workshop",
-      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
-      "start": "2027-01-02T09:00",
-      "venue": "The Home Depot, Newhall Ranch Rd location",
-      "city": "Valencia",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids"
-      ],
-      "source": "Web (AI)",
-      "via": "The Home Depot",
-      "added": "2027-01-01T20:55:46.440Z"
-    },
-    {
-      "title": "Holiday in the Park at Six Flags Magic Mountain",
-      "url": "https://www.sixflags.com/magicmountain/events/holiday-in-the-park",
-      "start": "2027-01-02T10:30",
-      "venue": "Six Flags Magic Mountain",
-      "city": "Valencia",
-      "free": false,
-      "price": "Included with park admission",
-      "audience": [
-        "kids",
-        "teens",
-        "adults"
-      ],
-      "source": "Web (AI)",
-      "via": "Six Flags Magic Mountain",
-      "added": "2027-01-01T20:55:46.440Z"
-    },
-    {
-      "title": "Weekly Saturday Storytime",
-      "url": "https://stores.barnesandnoble.com/store/2642",
-      "start": "2027-01-02T11:00",
-      "venue": "Barnes & Noble, Valencia Town Center",
-      "city": "Santa Clarita",
-      "free": true,
-      "price": "Free",
-      "audience": [
-        "kids",
-        "toddlers"
-      ],
-      "source": "Web (AI)",
-      "via": "Barnes & Noble",
-      "added": "2027-01-01T20:55:46.440Z"
-    },
-    {
-      "title": "Mission Opera Presents Gift of the Magi",
-      "url": "https://www.onthestage.tickets/show/mission-opera/6abd58bd44487bdaf0551161/about",
-      "start": "2027-01-02T16:00",
-      "venue": "Santa Clarita United Methodist Church",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
-      "audience": [
-        "adults",
-        "teens"
-      ],
-      "source": "Web (AI)",
-      "via": "Mission Opera",
-      "added": "2027-01-01T20:55:46.440Z"
-    },
-    {
-      "title": "Santa Clarita Certified Farmers' Market",
-      "url": "https://www.antelopevalley.com/events/santa-clarita-certified-farmers-market-3/",
-      "start": "2027-01-03T08:00",
-      "venue": "College Of The Canyons, Parking Lot 5",
+      "title": "Free Polar Plunge - All Ages",
+      "url": "https://santaclaritaevents.com/events/",
+      "start": "2027-01-02",
+      "venue": "Santa Clarita Aquatic Center",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -80,59 +16,104 @@
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Events",
-      "added": "2027-01-01T20:55:46.440Z"
+      "added": "2027-01-02T18:59:33.304Z"
     },
     {
-      "title": "Valencia FivePoint Farmers' Market",
-      "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
-      "start": "2027-01-03T08:30",
-      "venue": "The Porch at FivePoint Valencia",
+      "title": "Free Claw Machine Bank build: Home Depot Kids Workshop",
+      "url": "https://www.homedepot.com/l/Newhall/CA/Santa-Clarita/91355/1055",
+      "start": "2027-01-02T09:00",
+      "venue": "The Home Depot, 28033 Newhall Ranch Rd",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids"
+      ],
+      "source": "Web (AI)",
+      "via": "The Home Depot",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Free Weekly Saturday Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
+      "start": "2027-01-02T11:00",
+      "venue": "Barnes & Noble, 23630 Valencia Blvd",
       "city": "Valencia",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids"
+      ],
+      "source": "Web (AI)",
+      "via": "Barnes & Noble",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Santa Clarita Certified Farmers Market",
+      "url": "https://calendar.santa-clarita.com/event/santa-clarita-certified-farmers-market",
+      "start": "2027-01-03T08:00",
+      "venue": "Santa Clarita Certified Farmers Market, 6455 Rockwell Canyon Rd",
+      "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "City of Santa Clarita",
-      "added": "2027-01-01T20:55:46.440Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Fun at the Gilchrist Farm - Arts, Crafts & Animals",
+      "url": "https://scvnews.com/teen-kids-events-happening-at-scv-libraries-this-january/",
+      "start": "2027-01-05T15:30",
+      "venue": "Gilchrist Farm, 30116 Bouquet Canyon Rd",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "toddlers"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Public Libraries",
+      "added": "2027-01-02T18:59:33.304Z"
     },
     {
       "title": "Canyon Country Farmers Market",
       "url": "https://calendar.santaclarita.gov/event/canyon_country_farmers_market",
       "start": "2027-01-06T15:00",
-      "venue": "Canyon Country Community Center",
-      "city": "Canyon Country",
+      "venue": "Canyon Country Community Center, 18410 Sierra Hwy",
+      "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "City of Santa Clarita",
-      "added": "2027-01-01T20:55:46.440Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2027-01-02T18:59:33.304Z"
     },
     {
-      "title": "Mission Opera Presents Gift of the Magi",
-      "url": "https://www.onthestage.tickets/show/mission-opera/6abd58bd44487bdaf0551161/about",
-      "start": "2027-01-09T16:00",
-      "venue": "St. Kateri Tekakwitha Catholic Church",
-      "city": "Santa Clarita",
-      "free": false,
-      "price": null,
+      "title": "Free Weekly Thursday Storytime",
+      "url": "https://stores.barnesandnoble.com/store/2642",
+      "start": "2027-01-07T15:00",
+      "venue": "Barnes & Noble, 23630 Valencia Blvd",
+      "city": "Valencia",
+      "free": true,
+      "price": "Free",
       "audience": [
-        "adults",
-        "teens"
+        "kids"
       ],
       "source": "Web (AI)",
-      "via": "Mission Opera",
-      "added": "2027-01-01T20:55:46.440Z"
+      "via": "Barnes & Noble",
+      "added": "2027-01-02T18:59:33.304Z"
     },
     {
       "title": "Valencia FivePoint Farmers' Market",
       "url": "https://calendar.santaclarita.gov/event/valencia-fivepoint-farmers-market",
       "start": "2027-01-10T08:30",
-      "venue": "The Porch at FivePoint Valencia",
+      "venue": "Valencia FivePoint Farmers' Market, 27426 Navigation Ave",
       "city": "Valencia",
       "free": true,
       "price": "Free",
@@ -140,14 +121,46 @@
         "everyone"
       ],
       "source": "Web (AI)",
-      "via": "City of Santa Clarita",
-      "added": "2027-01-01T20:55:46.440Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2027-01-02T18:59:33.304Z"
     },
     {
-      "title": "Free Winter Play Lodge Kids Workshop",
-      "url": "https://www.lowes.com/diy-projects-and-ideas/workshops",
+      "title": "Candlelight: Vivaldi's Four Seasons",
+      "url": "https://allevents.in/santa-clarita/concerts",
+      "start": "2027-01-10T18:00",
+      "venue": "Hyatt Regency Valencia, 24500 Town Center Dr",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": "$33",
+      "audience": [
+        "adults",
+        "teens"
+      ],
+      "source": "Web (AI)",
+      "via": "AllEvents",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Live Music at Lucky Luke Brewing",
+      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
+      "start": "2027-01-15T18:00",
+      "venue": "Lucky Luke Brewing, 25108 Rye Canyon Loop",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults",
+        "teens"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Free Winter Play Lodge build: Lowe's Kids Workshop",
+      "url": "https://www.lowes.com/l/workshops/kids-workshops",
       "start": "2027-01-16T10:00",
-      "venue": "Lowe's, Bouquet Canyon Rd or Golden Valley Rd (select stores, call ahead)",
+      "venue": "Lowe's (select stores, call ahead)",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -156,13 +169,29 @@
       ],
       "source": "Web (AI)",
       "via": "Lowe's",
-      "added": "2027-01-01T20:55:46.440Z"
+      "added": "2027-01-02T18:59:33.304Z"
     },
     {
-      "title": "Storytime for children ages 5 and under",
+      "title": "South Pacific - Canyon Theatre Guild",
+      "url": "https://signalscv.com/2026/01/take-time-to-recover-with-healing-art-friendly-gatherings-live-theater-and-improv/",
+      "start": "2027-01-17",
+      "venue": "Canyon Theatre Guild, Old Town Newhall",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults",
+        "teens"
+      ],
+      "source": "Web (AI)",
+      "via": "Signal SCV News",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Storytime at Valencia Public Library",
       "url": "https://dailysantaclarita.com/events/evt_WDVaghHzyojy",
       "start": "2027-01-20T09:30",
-      "venue": "Valencia Public Library",
+      "venue": "Valencia Public Library, 23743 Valencia Boulevard",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
@@ -172,22 +201,87 @@
       ],
       "source": "Web (AI)",
       "via": "Santa Clarita Public Library",
-      "added": "2027-01-01T20:55:46.440Z"
+      "added": "2027-01-02T18:59:33.304Z"
     },
     {
-      "title": "Free Candy Party Cart Kids Workshop",
-      "url": "https://www.homedepot.com/c/kids-workshop",
-      "start": "2027-02-06T09:00",
-      "venue": "The Home Depot, Golden Triangle Rd or Newhall Ranch Rd (select stores, call ahead)",
+      "title": "Live Music at Lucky Luke Brewing",
+      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
+      "start": "2027-01-22T18:00",
+      "venue": "Lucky Luke Brewing, 25108 Rye Canyon Loop",
       "city": "Santa Clarita",
       "free": true,
       "price": "Free",
       "audience": [
-        "kids"
+        "adults",
+        "teens"
       ],
       "source": "Web (AI)",
-      "via": "The Home Depot",
-      "added": "2027-01-01T20:55:46.440Z"
+      "via": "Santa Clarita Community Calendar",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Candlelight: Queen vs. ABBA",
+      "url": "https://allevents.in/santa-clarita/music",
+      "start": "2027-01-24T18:45",
+      "venue": "Hyatt Regency Valencia, 24500 Town Center Dr",
+      "city": "Santa Clarita",
+      "free": false,
+      "price": null,
+      "audience": [
+        "adults",
+        "teens"
+      ],
+      "source": "Web (AI)",
+      "via": "AllEvents",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Puppet Show",
+      "url": "https://scvnews.com/teen-kids-events-happening-at-scv-libraries-this-january/",
+      "start": "2027-01-27T16:00",
+      "venue": "Old Town Newhall Library Community Room, 24500 Main St",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "kids",
+        "toddlers"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Public Libraries",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Live Music at Lucky Luke Brewing",
+      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
+      "start": "2027-01-29T18:00",
+      "venue": "Lucky Luke Brewing, 25108 Rye Canyon Loop",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults",
+        "teens"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2027-01-02T18:59:33.304Z"
+    },
+    {
+      "title": "Live Music at Lucky Luke Brewing",
+      "url": "https://calendar.santaclarita.gov/event/live-music-at-lucky-luke-brewing",
+      "start": "2027-02-05T18:00",
+      "venue": "Lucky Luke Brewing, 25108 Rye Canyon Loop",
+      "city": "Santa Clarita",
+      "free": true,
+      "price": "Free",
+      "audience": [
+        "adults",
+        "teens"
+      ],
+      "source": "Web (AI)",
+      "via": "Santa Clarita Community Calendar",
+      "added": "2027-01-02T18:59:33.304Z"
     }
   ]
 }
